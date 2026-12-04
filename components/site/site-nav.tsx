@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { OUTPUT_PARADOX_PATH, SOCIAL } from "@/lib/site";
 
 const KEYNOTE_LINKS = [
-  { href: OUTPUT_PARADOX_PATH, label: "The Human Edge" },
+  { href: OUTPUT_PARADOX_PATH, label: "How to Future" },
   { href: `${OUTPUT_PARADOX_PATH}#enquire`, label: "Enquire" },
 ];
 

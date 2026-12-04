@@ -21,7 +21,7 @@ export default function NotFound() {
               Home
             </a>
             <a className="btn ghost" href="/keynotes/output-paradox-reengage-teams">
-              The Output Paradox
+              How to Future
             </a>
             <a className="btn ghost" href="/contact">
               Enquire

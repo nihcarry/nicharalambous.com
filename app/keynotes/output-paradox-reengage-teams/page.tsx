@@ -28,21 +28,21 @@ const PATH = "/keynotes/output-paradox-reengage-teams";
 const URL = `https://www.nicharalambous.com${PATH}`;
 
 export const metadata: Metadata = {
-  title: { absolute: "The Human Edge | Nic Haralambous" },
-  description: `The Human Edge is Nic Haralambous's keynote on why AI is making your team faster but feel less responsible for the work they deliver. Lunch and share at ${LUNCH_AND_LEARN_FACTS.priceLine}. Keynotes from €4,500.`,
+  title: { absolute: "How to Future | Nic Haralambous" },
+  description: `How to Future is Nic Haralambous's keynote on why AI is making your team faster but feel less responsible for the work they deliver. Lunch and share at ${LUNCH_AND_LEARN_FACTS.priceLine}. Keynotes from €4,500.`,
   alternates: { canonical: URL },
   openGraph: {
-    title: "The Human Edge | Nic Haralambous",
+    title: "How to Future | Nic Haralambous",
     description:
-      "The future of work has someone's name on it. A keynote for C-suite and leadership teams on why AI is making your team faster but feel less responsible for the work they deliver.",
+      "Timeless principles to prepare teams for tomorrow. A keynote for C-suite and leadership teams on why AI is making your team faster but feel less responsible for the work they deliver.",
     url: URL,
     images: [{ url: "/og/output-paradox.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Human Edge | Nic Haralambous",
+    title: "How to Future | Nic Haralambous",
     description:
-      "The future of work has someone's name on it. Keynote for C-suite and leadership teams.",
+      "Timeless principles to prepare teams for tomorrow. Keynote for C-suite and leadership teams.",
     images: ["/og/output-paradox.png"],
   },
 };
@@ -57,7 +57,7 @@ export default function OutputParadoxPage() {
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Keynotes", path: PATH },
-          { name: "The Human Edge", path: PATH },
+          { name: "How to Future", path: PATH },
         ])}
       />
 
