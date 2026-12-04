@@ -9,7 +9,7 @@ const URL = "https://www.nicharalambous.com/contact";
 export const metadata: Metadata = {
   title: { absolute: "Enquire | Nic Haralambous" },
   description:
-    `Tell Nic about your team and your event. Keynotes in person or on Zoom, Teams or Meet. The Output Paradox lunch and learn is a 45-minute slot at ${LUNCH_AND_LEARN_FACTS.priceLine}, booked on its own calendar.`,
+    `Tell Nic about your team and your event. Keynotes in person or on Zoom, Teams or Meet. How to Future lunch and learn is a 45-minute slot at ${LUNCH_AND_LEARN_FACTS.priceLine}, booked on its own calendar.`,
   alternates: { canonical: URL },
   openGraph: {
     title: "Enquire | Nic Haralambous",
@@ -69,7 +69,7 @@ export default function ContactPage() {
               <ul className="next">
                 <li>
                   <span className="mono">€</span>
-                  The Output Paradox lunch and learn: {LUNCH_AND_LEARN_LABEL}. {LUNCH_AND_LEARN_FACTS.priceLine}. You send the call link.
+                  How to Future lunch and learn: {LUNCH_AND_LEARN_LABEL}. {LUNCH_AND_LEARN_FACTS.priceLine}. You send the call link.
                 </li>
                 <li>
                   <span className="mono">01</span>

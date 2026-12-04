@@ -3107,6 +3107,11 @@ html[data-nh-consent] .consent {
     text-wrap: wrap;
   }
 
+  /* "How to Future" is 1px over the 316px column at 36px, which leaves Future alone. */
+  .v3.human-edge .hero.op h1 {
+    font-size: 35px;
+  }
+
   .v3 .logos .wmk {
     font-size: 16px;
   }
