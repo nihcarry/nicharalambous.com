@@ -29,7 +29,7 @@ const URL = `https://www.nicharalambous.com${PATH}`;
 
 export const metadata: Metadata = {
   title: { absolute: "How to Future | Nic Haralambous" },
-  description: `How to Future is Nic Haralambous's keynote on why AI is making your team faster but feel less responsible for the work they deliver. Lunch and share at ${LUNCH_AND_LEARN_FACTS.priceLine}. Keynotes from €4,500.`,
+  description: `How to Future is Nic Haralambous's keynote on why AI is making your team faster but feel less responsible for the work they deliver. Lunch and share at ${LUNCH_AND_LEARN_FACTS.priceLine}.`,
   alternates: { canonical: URL },
   openGraph: {
     title: "How to Future | Nic Haralambous",

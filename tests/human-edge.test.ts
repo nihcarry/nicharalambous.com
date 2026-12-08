@@ -48,14 +48,32 @@ test("How to Future hero copy is locked and contains no em dashes", () => {
   assert.equal(HUMAN_EDGE_HERO.forLine, "For C-suite and leadership teams.");
   assert.equal(HUMAN_EDGE_INFO_BAR.responseText, "Replies within 1 business day");
   assert.equal(HUMAN_EDGE_INFO_BAR.deliveryText, "Live, in person, or on demand");
-  assert.equal(HUMAN_EDGE_DETAILS.length, 6);
-  assert.equal(HUMAN_EDGE_DETAILS[1].value, "From €4,500");
+  assert.equal(HUMAN_EDGE_DETAILS.length, 5);
+  assert.equal(HUMAN_EDGE_DETAILS.some((item) => item.label === "Price"), false);
+  assert.equal(allStrings.includes("4,500"), false);
+  assert.equal(allStrings.includes("4500"), false);
+  assert.equal(
+    KEYNOTE_ENQUIRY_FORMATS.find((item) => item.value === "in-person")?.note,
+    "Travel extra. 45 minutes, in your room.",
+  );
+  assert.match(
+    KEYNOTE_ENQUIRY_FORMATS.find((item) => item.value === "lunch-and-learn")?.note ?? "",
+    /^€399 ex VAT\./,
+  );
   assert.equal(HUMAN_EDGE_ENQUIRE_COPY.successMessage, "Thanks, I'll be in touch by email to confirm.");
   assert.match(HUMAN_EDGE_TESTIMONIALS[1].quote, /relateable/);
   assert.deepEqual(
     KEYNOTE_ENQUIRY_FORMATS.map((item) => item.label),
     ["Lunch and share €399", "Virtual keynote", "In-person keynote"],
   );
+});
+
+test("How to Future metadata keeps the lunch price and drops the keynote fee", () => {
+  const page = readFileSync("app/keynotes/output-paradox-reengage-teams/page.tsx", "utf8");
+  assert.match(page, /Lunch and share at \$\{LUNCH_AND_LEARN_FACTS\.priceLine\}\./);
+  assert.equal(page.includes("Keynotes from"), false);
+  assert.equal(page.includes("4,500"), false);
+  assert.equal(page.includes("4500"), false);
 });
 
 test("validates required inline enquiry fields", () => {
