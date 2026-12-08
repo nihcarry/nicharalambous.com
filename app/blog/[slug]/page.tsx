@@ -180,7 +180,7 @@ export default async function BlogPostPage({
   const hasVideo = post.videoEmbed && post.videoEmbed.trim().length > 0;
 
   return (
-    <div className="v3 p-quill">
+    <div className="v3 p-quill blog-post">
       {/* Article JSON-LD */}
       <JsonLd
         data={articleJsonLd({

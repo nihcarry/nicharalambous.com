@@ -2034,6 +2034,12 @@ html[data-nh-consent] .consent {
   }
 }
 
+/* Blog post pages only. The shared .p-quill tile stays at fill-opacity 0.072
+   (quill) and 0.040 (rules). A post uses 70% of that strength: 0.0504 and 0.028. */
+.v3.blog-post.p-quill {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='72' height='72'%3E%3Cg transform='rotate(-25 24 24)'%3E%3Crect x='23' y='18' width='2' height='9' rx='0.5' fill='%23000' fill-opacity='0.0504'/%3E%3Cpolygon points='23,27 24,30 25,27' fill='%23000' fill-opacity='0.0504'/%3E%3Crect x='19' y='28' width='10' height='0.8' rx='0.4' fill='%23000' fill-opacity='0.028'/%3E%3Crect x='19' y='30' width='7' height='0.8' rx='0.4' fill='%23000' fill-opacity='0.028'/%3E%3C/g%3E%3C/svg%3E") !important;
+}
+
 .v3 article h1 {
   font-size: clamp(28px, 4.15vw, 56px);
 }
