@@ -45,11 +45,6 @@ export const HUMAN_EDGE_DETAILS: readonly DetailsBlockItem[] = [
     icon: "clock",
   },
   {
-    label: "Price",
-    value: "From €4,500",
-    icon: "price",
-  },
-  {
     label: "Recording",
     value: "Recording available as an optional service, licensing included",
     icon: "recording",
@@ -227,7 +222,7 @@ export const KEYNOTE_ENQUIRY_FORMATS: readonly {
   {
     value: "in-person",
     label: "In-person keynote",
-    note: "From €4,500 ex VAT, travel extra. 45 minutes, in your room.",
+    note: "Travel extra. 45 minutes, in your room.",
   },
 ];
 

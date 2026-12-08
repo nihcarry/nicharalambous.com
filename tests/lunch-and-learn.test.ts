@@ -46,6 +46,9 @@ test("only the lunch and learn offer carries a price in structured data", () => 
   assert.equal(service.offers[0].valueAddedTaxIncluded, false);
   assert.match(service.offers[0].description, /€399 ex VAT/);
   assert.match(service.offers[0].description, /7 calendar days/);
+  const serialised = JSON.stringify(service);
+  assert.equal(serialised.includes("4,500"), false);
+  assert.equal(serialised.includes("4500"), false);
 
   const week = JSON.stringify(grokWeekJsonLd());
   const coaching = JSON.stringify(coachingJsonLd());
