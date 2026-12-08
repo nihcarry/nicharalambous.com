@@ -6,9 +6,9 @@ import type { DetailsBlockItem } from "@/components/site/details-block";
 import type { InfoBarLogo } from "@/components/site/info-bar";
 
 export const HUMAN_EDGE_HERO = {
-  titleBefore: "The Human",
-  titleEm: "Edge",
-  subtitle: "The future of work has someone's name on it.",
+  titleBefore: "How to",
+  titleEm: "Future",
+  subtitle: "Timeless principles to prepare teams for tomorrow.",
   talkLine:
     "A highly relevant keynote on why AI is making your team faster but feel less responsible for the work they deliver.",
   forLine: "For C-suite and leadership teams.",
@@ -275,7 +275,7 @@ export function validateKeynoteEnquiry(input: KeynoteEnquiryInput): KeynoteEnqui
 export function keynoteEnquiryPayload(input: KeynoteEnquiryInput): Record<string, string> {
   const dateIso = input.date.trim();
   return {
-    keynote: "The Human Edge",
+    keynote: "How to Future",
     format: input.format,
     organisation: input.company.trim(),
     date_from: dateIso,
@@ -283,7 +283,7 @@ export function keynoteEnquiryPayload(input: KeynoteEnquiryInput): Record<string
     name: input.name.trim(),
     email: input.email.trim(),
     message: input.message.trim(),
-    _subject: "Keynote enquiry: The Human Edge",
+    _subject: "Keynote enquiry: How to Future",
     _template: "table",
     _captcha: "false",
     _replyto: input.email.trim(),

@@ -233,7 +233,7 @@ export default function TeamWorkshopPage() {
             <details>
               <summary>How is this different from the lunch and learn?</summary>
               <p>
-                The lunch and learn is a 45-minute slot on the Output Paradox for a wider room: a 20-minute talk plus Q&amp;A. This is a half-day workshop for up to 10 senior leaders, where each person builds their own workflows on their own work.
+                The lunch and learn is a 45-minute slot on How to Future for a wider room: a 20-minute talk plus Q&amp;A. This is a half-day workshop for up to 10 senior leaders, where each person builds their own workflows on their own work.
               </p>
             </details>
             <details>

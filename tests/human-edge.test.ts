@@ -29,7 +29,7 @@ const validInput = {
   honey: "",
 };
 
-test("The Human Edge copy is verbatim from the mock and contains no em dashes", () => {
+test("How to Future hero copy is locked and contains no em dashes", () => {
   const allStrings = JSON.stringify({
     HUMAN_EDGE_HERO,
     HUMAN_EDGE_INFO_BAR,
@@ -43,8 +43,8 @@ test("The Human Edge copy is verbatim from the mock and contains no em dashes", 
     KEYNOTE_ENQUIRY_FORMATS,
   });
   assert.equal(allStrings.includes("\u2014"), false);
-  assert.equal(`${HUMAN_EDGE_HERO.titleBefore} ${HUMAN_EDGE_HERO.titleEm}`, "The Human Edge");
-  assert.equal(HUMAN_EDGE_HERO.subtitle, "The future of work has someone's name on it.");
+  assert.equal(`${HUMAN_EDGE_HERO.titleBefore} ${HUMAN_EDGE_HERO.titleEm}`, "How to Future");
+  assert.equal(HUMAN_EDGE_HERO.subtitle, "Timeless principles to prepare teams for tomorrow.");
   assert.equal(HUMAN_EDGE_HERO.forLine, "For C-suite and leadership teams.");
   assert.equal(HUMAN_EDGE_INFO_BAR.responseText, "Replies within 1 business day");
   assert.equal(HUMAN_EDGE_INFO_BAR.deliveryText, "Live, in person, or on demand");
@@ -73,7 +73,8 @@ test("validates required inline enquiry fields", () => {
 test("maps inline enquiry fields to the existing FormSubmit payload and mailto fallback", async () => {
   assert.equal(formatIsoToDmy("2027-04-16"), "16/04/2027");
   const payload = keynoteEnquiryPayload(validInput);
-  assert.equal(payload.keynote, "The Human Edge");
+  assert.equal(payload.keynote, "How to Future");
+  assert.equal(payload._subject, "Keynote enquiry: How to Future");
   assert.equal(payload.format, "lunch-and-learn");
   assert.equal(payload.organisation, "Analytical Engines Ltd");
   assert.equal(payload.date_from, "2027-04-16");

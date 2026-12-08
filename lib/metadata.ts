@@ -268,7 +268,7 @@ export function outputParadoxServiceJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "The Output Paradox",
+    name: "How to Future",
     serviceType: "Keynote speaking, in person or virtual",
     description:
       "A keynote on why AI makes teams busier and less engaged, and what leaders can do about it. Delivered in person or on Zoom, Teams or Meet.",

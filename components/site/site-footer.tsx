@@ -19,7 +19,7 @@ export function SiteFooter() {
             <h2>Keynotes</h2>
             <ul>
               <li>
-                <a href={OUTPUT_PARADOX_PATH}>The Output Paradox</a>
+                <a href={OUTPUT_PARADOX_PATH}>How to Future</a>
               </li>
               <li>
                 <a href={`${OUTPUT_PARADOX_PATH}#formats`}>Virtual lunch and learn</a>

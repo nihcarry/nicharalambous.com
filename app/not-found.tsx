@@ -3,7 +3,7 @@ import { bookOfferHref } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Page not found | Nic Haralambous" },
-  description: "That page is not on nicharalambous.com. Go home, read the Output Paradox keynote, or send an enquiry.",
+  description: "That page is not on nicharalambous.com. Go home, read the How to Future keynote, or send an enquiry.",
   robots: { index: false, follow: true },
 };
 
@@ -21,7 +21,7 @@ export default function NotFound() {
               Home
             </a>
             <a className="btn ghost" href="/keynotes/output-paradox-reengage-teams">
-              The Output Paradox
+              How to Future
             </a>
             <a className="btn ghost" href="/contact">
               Enquire
