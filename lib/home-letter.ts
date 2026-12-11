@@ -31,7 +31,6 @@ export const HOME_PHOTOS = {
 } as const;
 
 export const HERO_COPY = {
-  label: "How to Future",
   titleA: "Nobody can predict the future.",
   titleB: "Your business can still be ready for it.",
   subhead:

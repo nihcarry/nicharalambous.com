@@ -30,7 +30,6 @@ export function HomeLetter({ fontClassName }: { fontClassName: string }) {
       <section className="hero" id="top" aria-labelledby="hero-h">
         <div className="wrap">
           <div className="copy">
-            <p className="series">{HERO_COPY.label}</p>
             <h1 id="hero-h">
               <span className="h-a">{HERO_COPY.titleA}</span>
               <span className="h-b">{HERO_COPY.titleB}</span>
