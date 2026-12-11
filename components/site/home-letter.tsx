@@ -1,15 +1,19 @@
 /* eslint-disable @next/next/no-img-element -- static export uses plain img, same as the other v3 pages */
+import { IntroCallLink } from "@/components/site/checkout-cta";
 import { HomeLetterNewsletter } from "@/components/site/home-letter-newsletter";
 import {
-  ABOUT_COPY,
-  FINAL_COPY,
+  CLOSE_COPY,
+  FACTS_COLUMNS,
+  FACTS_COPY,
   HERO_COPY,
   HOME_LINKS,
   HOME_PHOTOS,
-  LETTER_COPY,
   LUNCH_COPY,
   NEWS_COPY,
-  ROOM_COPY,
+  OFFERS_COPY,
+  PRINCIPLES_COPY,
+  PROMISE_COPY,
+  PROOF_COPY,
 } from "@/lib/home-letter";
 
 function TextLink({ href, children }: { href: string; children: string }) {
@@ -23,22 +27,26 @@ function TextLink({ href, children }: { href: string; children: string }) {
 export function HomeLetter({ fontClassName }: { fontClassName: string }) {
   return (
     <div id="home-letter" className={`v3 home-letter ${fontClassName}`} data-no-orphan-opt-out="true">
-      <section className="hero" id="top">
+      <section className="hero" id="top" aria-labelledby="hero-h">
         <div className="wrap">
           <div className="copy">
-            <h1>
-              {HERO_COPY.titleBefore} <em>{HERO_COPY.titleEm}</em>
+            <p className="series">{HERO_COPY.label}</p>
+            <h1 id="hero-h">
+              <span className="h-a">{HERO_COPY.titleA}</span>
+              <span className="h-b">{HERO_COPY.titleB}</span>
             </h1>
-            <p className="lead">{HERO_COPY.lead1}</p>
-            <p className="lead">{HERO_COPY.lead2}</p>
-            <p className="start">{HERO_COPY.start}</p>
+            <p className="lead">{HERO_COPY.subhead}</p>
             <div className="cta">
-              <a className="btn" id="buy-lunch-and-learn-home" href={HOME_LINKS.book}>
-                {HERO_COPY.book}
+              <a className="btn" id="talk-home-hero" href={HOME_LINKS.contact}>
+                {HERO_COPY.primary}
               </a>
-              <TextLink href={HOME_LINKS.workshop}>{HERO_COPY.workshop}</TextLink>
+              <IntroCallLink label={HERO_COPY.intro} />
             </div>
-            <p className="fine mono">{HERO_COPY.fine}</p>
+            <p className="reassure">
+              {HERO_COPY.reassureBefore}
+              <a href={HOME_LINKS.facts}>{HERO_COPY.reassureLink}</a>
+              {HERO_COPY.reassureAfter}
+            </p>
           </div>
           <div className="photo">
             <img
@@ -53,49 +61,52 @@ export function HomeLetter({ fontClassName }: { fontClassName: string }) {
         </div>
       </section>
 
-      <section className="letter letter-a p-envelope" id="letter" aria-labelledby="letter-h">
+      <section className="sec promise p-pen" id="promise" aria-labelledby="promise-h">
         <div className="wrap">
-          <div className="stack">
-            <article className="sheet">
-              <img className="seal" src={HOME_PHOTOS.seal} alt="" width={34} height={34} />
-              <p className="greet">{LETTER_COPY.greet}</p>
-              <h2 className="subj" id="letter-h">
-                {LETTER_COPY.subjectBefore} <em>{LETTER_COPY.subjectEm}</em>
-              </h2>
-              <div className="body">
-                {LETTER_COPY.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-                <p>
-                  {LETTER_COPY.ahead}
-                  <mark>{LETTER_COPY.highlight}</mark>{" "}
-                </p>
-                <p>{LETTER_COPY.closing}</p>
-              </div>
-              <div className="sign">
-                <img
-                  className="face"
-                  src={HOME_PHOTOS.face}
-                  alt={HOME_PHOTOS.faceAlt}
-                  width={320}
-                  height={320}
-                />
-                <div>
-                  <span className="script" aria-hidden="true">
-                    {LETTER_COPY.signature}
-                  </span>
-                  <div className="pname">{LETTER_COPY.name}</div>
-                </div>
-              </div>
-              <div className="ps">
-                <TextLink href={HOME_LINKS.start}>{`${LETTER_COPY.seeHow} →`}</TextLink>
-              </div>
-            </article>
+          <h2 id="promise-h">{PROMISE_COPY.title}</h2>
+          <div className="prose">
+            {PROMISE_COPY.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="sec cream2 bio p-person" id="about">
+      <section className="sec cream2 principles p-lightbulb" id="principles" aria-labelledby="principles-h">
+        <div className="wrap">
+          <h2 id="principles-h">{PRINCIPLES_COPY.title}</h2>
+          <ol>
+            {PRINCIPLES_COPY.items.map((item) => (
+              <li key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="sec offers p-gear" id="offers" aria-labelledby="offers-h">
+        <div className="wrap">
+          <h2 id="offers-h">{OFFERS_COPY.title}</h2>
+          <ul className="offer-grid">
+            {OFFERS_COPY.items.map((item) => (
+              <li key={item.id}>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+                <a className="btn" id={item.id} href={item.href}>
+                  {OFFERS_COPY.book}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="unsure">
+            <IntroCallLink label={OFFERS_COPY.unsure} />
+          </p>
+        </div>
+      </section>
+
+      <section className="sec cream2 proof p-person" id="proof" aria-labelledby="proof-h">
         <div className="wrap">
           <div className="grid">
             <img
@@ -103,67 +114,93 @@ export function HomeLetter({ fontClassName }: { fontClassName: string }) {
               alt={HOME_PHOTOS.bioAlt}
               width={1000}
               height={1250}
+              loading="lazy"
+              decoding="async"
             />
-            <div>
-              <h2>{ABOUT_COPY.title}</h2>
-              <p>{ABOUT_COPY.p1}</p>
-              <p>{ABOUT_COPY.p2}</p>
-              <TextLink href={HOME_LINKS.about}>{ABOUT_COPY.link}</TextLink>
+            <div className="prose">
+              <h2 id="proof-h">{PROOF_COPY.title}</h2>
+              <p>{PROOF_COPY.p1}</p>
+              <p>{PROOF_COPY.p2}</p>
+              <TextLink href={HOME_LINKS.about}>{PROOF_COPY.link}</TextLink>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="sec dark lunch pd-calendar" id="lunch">
-        <div className="wrap">
-          <div className="card">
-            <div>
-              <h2>{LUNCH_COPY.title}</h2>
-              <p>
-                {LUNCH_COPY.body}
-                <span className="price-chip">{LUNCH_COPY.price}</span>
-              </p>
-            </div>
-            <div className="act">
-              <a className="btn" id="buy-lunch-and-learn-home-lunch" href={HOME_LINKS.book}>
-                {LUNCH_COPY.book}
-              </a>
-              <TextLink href={HOME_LINKS.contact}>{LUNCH_COPY.talk}</TextLink>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="sec room p-speech">
-        <div className="wrap">
-          <h2>{ROOM_COPY.title}</h2>
-          <div className="qs">
-            {ROOM_COPY.quotes.map((item) => (
+          <h3 id="room-h">{PROOF_COPY.roomTitle}</h3>
+          <div className="quotes">
+            {PROOF_COPY.quotes.map((item) => (
               <figure key={item.who}>
                 <blockquote>{item.quote}</blockquote>
                 <figcaption>{item.who}</figcaption>
               </figure>
             ))}
           </div>
-          <TextLink href={HOME_LINKS.more}>{ROOM_COPY.more}</TextLink>
+          <TextLink href={HOME_LINKS.more}>{PROOF_COPY.more}</TextLink>
         </div>
       </section>
 
-      <section className="sec dark final pd-cta">
+      <section className="sec dark facts pd-calendar" id="booking-facts" aria-labelledby="facts-h">
         <div className="wrap">
-          <h2>{FINAL_COPY.title}</h2>
-          <a className="btn" id="buy-lunch-and-learn-home-final" href={HOME_LINKS.book}>
-            {FINAL_COPY.book}
+          <h2 id="facts-h">{FACTS_COPY.title}</h2>
+          <p className="lead">{FACTS_COPY.lead}</p>
+          <table className="cmp" aria-labelledby="facts-h">
+            <thead>
+              <tr>
+                {FACTS_COLUMNS.map((column) => (
+                  <th key={column} scope="col">
+                    {column}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {FACTS_COPY.rows.map((row) => (
+                <tr key={row.format}>
+                  <td className="is-format" data-col={FACTS_COLUMNS[0]}>
+                    {row.format}
+                  </td>
+                  <td data-col={FACTS_COLUMNS[1]}>{row.length}</td>
+                  <td data-col={FACTS_COLUMNS[2]}>{row.who}</td>
+                  <td data-col={FACTS_COLUMNS[3]}>{row.where}</td>
+                  <td data-col={FACTS_COLUMNS[4]}>
+                    <TextLink href={row.href}>{FACTS_COPY.book}</TextLink>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="note">{FACTS_COPY.note}</p>
+          <a className="btn" id="talk-home-facts" href={HOME_LINKS.contact}>
+            {FACTS_COPY.button}
           </a>
-          <p className="price">{FINAL_COPY.price}</p>
-          <TextLink href={HOME_LINKS.workshop}>{FINAL_COPY.workshop}</TextLink>
         </div>
       </section>
 
-      <section className="news pd-envelope" id="newsletter">
+      <section className="sec lunch p-calendar" id="lunch" aria-labelledby="lunch-h">
+        <div className="wrap">
+          <div className="card">
+            <div>
+              <h2 id="lunch-h">{LUNCH_COPY.title}</h2>
+              <p>{LUNCH_COPY.body}</p>
+            </div>
+            <a className="btn ghost" id="book-lunch-home" href={HOME_LINKS.lunch}>
+              {LUNCH_COPY.book}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec dark close pd-cta" id="close" aria-labelledby="close-h">
+        <div className="wrap">
+          <h2 id="close-h">{CLOSE_COPY.title}</h2>
+          <a className="btn" id="talk-home-close" href={HOME_LINKS.contact}>
+            {CLOSE_COPY.button}
+          </a>
+        </div>
+      </section>
+
+      <section className="news pd-envelope" id="newsletter" aria-labelledby="news-h">
         <div className="wrap">
           <div>
-            <h2>{NEWS_COPY.title}</h2>
+            <h2 id="news-h">{NEWS_COPY.title}</h2>
             <p>{NEWS_COPY.body}</p>
           </div>
           <HomeLetterNewsletter />
