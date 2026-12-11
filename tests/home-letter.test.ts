@@ -66,14 +66,22 @@ test("homepage has the nine How to Future sections", () => {
     assert.match(source, new RegExp(`id="${id}"`));
     assert.ok(COPY.includes(heading), heading);
   }
-  assert.equal(HERO_COPY.label, "How to Future");
   assert.equal(
     `${HERO_COPY.titleA} ${HERO_COPY.titleB}`,
     "Nobody can predict the future. Your business can still be ready for it.",
   );
+  assert.equal(Object.hasOwn(HERO_COPY, "label"), false);
+  const copyOpen = source.indexOf('<div className="copy">');
+  const h1Open = source.indexOf('<h1 id="hero-h">', copyOpen);
+  assert.ok(copyOpen >= 0 && h1Open > copyOpen);
+  const aboveH1 = source.slice(copyOpen, h1Open);
+  assert.doesNotMatch(aboveH1, /How to Future|className="series"|HERO_COPY\.label/);
+  assert.match(aboveH1, /<div className="copy">\s*$/);
+  assert.doesNotMatch(source, /className="series"/);
+  assert.doesNotMatch(readFileSync("app/home-letter.css", "utf8"), /\.series\b/);
+  assert.equal(OFFERS_COPY.items[0].title, "How to Future (keynote)");
   assert.equal(PRINCIPLES_COPY.items.length, 6);
   assert.equal(OFFERS_COPY.items.length, 3);
-  assert.match(source, /className="series"/);
   assert.doesNotMatch(source, /eyebrow|section-kicker|uppercase|tracking-widest|tracking-wider/);
 });
 

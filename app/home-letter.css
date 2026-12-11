@@ -156,17 +156,6 @@
   max-width: 640px;
 }
 
-#home-letter .hero .series {
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: 20px;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--blue2);
-  margin: 0 0 12px;
-  text-wrap: balance;
-}
-
 #home-letter .hero h1 {
   font-size: clamp(30px, 3vw, 44px);
   line-height: 1.12;
@@ -699,10 +688,6 @@
 
   #home-letter .hero .copy {
     padding: 28px 0 16px;
-  }
-
-  #home-letter .hero .series {
-    font-size: 18px;
   }
 
   #home-letter .hero h1 {
