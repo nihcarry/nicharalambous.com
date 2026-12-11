@@ -47,14 +47,22 @@ test("How to Future hero copy is locked and contains no em dashes", () => {
   assert.equal(HUMAN_EDGE_HERO.subtitle, "Timeless principles to prepare teams for tomorrow.");
   assert.equal(HUMAN_EDGE_HERO.forLine, "For C-suite and leadership teams.");
   assert.equal(HUMAN_EDGE_INFO_BAR.responseText, "Replies within 1 business day");
-  assert.equal(HUMAN_EDGE_INFO_BAR.deliveryText, "Live, in person, or on demand");
+  assert.equal(HUMAN_EDGE_INFO_BAR.deliveryText, "Virtual only");
   assert.equal(HUMAN_EDGE_DETAILS.length, 5);
+  assert.equal(HUMAN_EDGE_DETAILS[0].value, "45 minutes, including Q&A");
+  assert.match(HUMAN_EDGE_DETAILS[4].value, /Virtual only/);
   assert.equal(HUMAN_EDGE_DETAILS.some((item) => item.label === "Price"), false);
   assert.equal(allStrings.includes("4,500"), false);
   assert.equal(allStrings.includes("4500"), false);
+  assert.equal(allStrings.includes("Vodacom"), false);
+  assert.match(HUMAN_EDGE_ABOUT.lead, /Vodafone/);
   assert.equal(
-    KEYNOTE_ENQUIRY_FORMATS.find((item) => item.value === "in-person")?.note,
-    "Travel extra. 45 minutes, in your room.",
+    KEYNOTE_ENQUIRY_FORMATS.find((item) => item.value === "in-person"),
+    undefined,
+  );
+  assert.match(
+    KEYNOTE_ENQUIRY_FORMATS.find((item) => item.value === "virtual")?.note ?? "",
+    /45 minutes, including Q&A/,
   );
   assert.match(
     KEYNOTE_ENQUIRY_FORMATS.find((item) => item.value === "lunch-and-learn")?.note ?? "",
@@ -64,8 +72,11 @@ test("How to Future hero copy is locked and contains no em dashes", () => {
   assert.match(HUMAN_EDGE_TESTIMONIALS[1].quote, /relateable/);
   assert.deepEqual(
     KEYNOTE_ENQUIRY_FORMATS.map((item) => item.label),
-    ["Lunch and share €399", "Virtual keynote", "In-person keynote"],
+    ["Lunch and share €399", "Virtual keynote"],
   );
+  assert.equal(allStrings.toLowerCase().includes("quietly"), false);
+  assert.equal(allStrings.toLowerCase().includes("in person"), false);
+  assert.equal(allStrings.toLowerCase().includes("hybrid"), false);
 });
 
 test("How to Future metadata keeps the lunch price and drops the keynote fee", () => {
@@ -125,6 +136,44 @@ test("maps inline enquiry fields to the existing FormSubmit payload and mailto f
   assert.match(decoded, /Format: Virtual lunch and learn.*\(€399 ex VAT\)/);
   assert.match(decoded, /Organisation: Analytical Engines Ltd/);
   assert.match(decoded, /Date from: 16\/04\/2027/);
+});
+
+test("keynote copy is virtual, 45 minutes, and names Vodafone", () => {
+  const files = [
+    "lib/human-edge.ts",
+    "lib/keynotes-data.ts",
+    "lib/metadata.ts",
+    "app/keynotes/output-paradox-reengage-teams/page.tsx",
+    "components/contextual-cta.tsx",
+    "components/site/site-footer.tsx",
+    "components/site/logo-strip.tsx",
+    "app/media/page.tsx",
+    "app/topics/[slug]/page.tsx",
+    "app/blog/page.tsx",
+    "app/blog/page/[page]/page.tsx",
+    "app/books/page.tsx",
+    "app/books/[slug]/page.tsx",
+  ];
+  for (const file of files) {
+    const text = readFileSync(file, "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, " ")
+      .replace(/(^|[^:])\/\/.*$/gm, "$1");
+    assert.doesNotMatch(text, /In-person keynote|in person or virtual|Up to 90 minutes/i, file);
+    assert.doesNotMatch(text, /quietly/i, file);
+    if (file !== "lib/metadata.ts") {
+      assert.doesNotMatch(text, /\u2014|&mdash;|&#8212;|&#x2014;/i, file);
+    }
+  }
+  const logos = readFileSync("components/site/logo-strip.tsx", "utf8");
+  assert.match(logos, /alt: "Vodafone"/);
+  assert.equal(logos.includes("Vodacom"), false);
+  const footer = readFileSync("components/site/site-footer.tsx", "utf8");
+  assert.match(footer, /\/contact\?interest=keynote/);
+  assert.equal(footer.includes("In-person"), false);
+  const about = readFileSync("app/about/page.tsx", "utf8");
+  assert.match(about, /Standard Bank, Vodafone, Old Mutual/);
+  assert.match(about, /Virtual keynotes/);
+  assert.match(about, /\/contact\?interest=keynote/);
 });
 
 test("inline keynote enquiry form reuses the existing enquiry handler", () => {

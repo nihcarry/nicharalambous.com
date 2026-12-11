@@ -226,7 +226,7 @@ export default async function BookPage({
       <ClosingCta
         className="pd-envelope"
         heading="The ideas in this book come alive in Nic's keynotes"
-        copy="Real stories, actionable frameworks, tailored to your team. In person or virtually."
+        copy="Real stories, actionable frameworks, tailored to your team. A virtual keynote, 45 minutes including Q&A."
         primaryHref="/keynotes/output-paradox-reengage-teams"
         primaryLabel="See the keynote"
         secondaryHref="/books"

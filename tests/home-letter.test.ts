@@ -103,7 +103,7 @@ test("homepage buttons use the live intro call, enquiry paths and lunch booking"
   assert.equal(HOME_LINKS.intro, INTRO_CALL_URL);
   assert.equal(HOME_LINKS.intro, "https://calendly.com/nharry/output-paradox-intro");
   assert.equal(HOME_LINKS.contact, "/contact");
-  assert.equal(HOME_LINKS.keynote, "/contact");
+  assert.equal(HOME_LINKS.keynote, "/contact?interest=keynote");
   assert.equal(HOME_LINKS.exec, "/workshops/request-a-session?offer=exec");
   assert.equal(HOME_LINKS.team, "/workshops/request-a-session?offer=team");
   assert.equal(HOME_LINKS.myWeek, "/workshops/request-a-session?offer=my-week");

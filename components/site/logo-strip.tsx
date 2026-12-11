@@ -1,9 +1,9 @@
 const LOGOS: Array<
-  | { kind: "img"; src: string; alt: string; height: number; width: number }
+  | { kind: "img"; src: string; alt: string; height: number; width: number; ink?: boolean }
   | { kind: "word"; name: string }
 > = [
   { kind: "img", src: "/v3/mono/standard-bank-ink.png", alt: "Standard Bank", height: 26, width: 102 },
-  { kind: "img", src: "/v3/mono/vodacom-ink.png", alt: "Vodacom", height: 26, width: 105 },
+  { kind: "img", src: "/v3/mono/vodafone.svg", alt: "Vodafone", height: 22, width: 89, ink: true },
   { kind: "word", name: "Old Mutual" },
   { kind: "word", name: "Nedbank" },
   { kind: "img", src: "/v3/mono/coronation-ink.png", alt: "Coronation", height: 17, width: 158 },
@@ -35,7 +35,10 @@ export function LogoStrip({ label = "Trusted by" }: { label?: string | null }) {
               alt={logo.alt}
               height={logo.height}
               width={logo.width}
-              style={{ height: logo.height }}
+              style={{
+                height: logo.height,
+                ...(logo.ink ? { filter: "grayscale(1) brightness(0)" } : {}),
+              }}
               loading="lazy"
             />
           ),

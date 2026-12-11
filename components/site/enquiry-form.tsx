@@ -4,25 +4,20 @@ import { useEffect, useState, type FormEvent } from "react";
 import { flushSync } from "react-dom";
 import { ENQUIRY_ENDPOINT, ENQUIRY_EMAIL } from "@/lib/site";
 import {
-  BUDGET_BANDS,
-  DECISION_MAKERS,
-  FORMATS,
-  TEAM_SIZES,
+  INTERESTS,
   enquiryPayload,
-  formatFromQuery,
+  interestFromQuery,
   validateEnquiry,
   type EnquiryErrors,
 } from "@/lib/enquiry";
 import { enquiryMailto, finishEnquiry, postEnquiry } from "@/lib/enquiry-submit";
 
 function EnquiryFields() {
-  const [format, setFormat] = useState("");
+  const [interest, setInterest] = useState("");
   useEffect(() => {
-    const next = formatFromQuery(new URLSearchParams(window.location.search).get("format"));
-    if (next) setFormat(next);
+    const next = interestFromQuery(new URLSearchParams(window.location.search));
+    if (next) setInterest(next);
   }, []);
-  const [budget, setBudget] = useState("");
-  const [decision, setDecision] = useState("");
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
@@ -68,15 +63,7 @@ function EnquiryFields() {
     const form = event.currentTarget;
     const data = new FormData(form);
     const input = {
-      format,
-      organisation: String(data.get("organisation") || ""),
-      teamSize: String(data.get("team_size") || ""),
-      audience: String(data.get("audience") || ""),
-      dateFrom: String(data.get("date_from_display") || ""),
-      dateTo: String(data.get("date_to_display") || ""),
-      budget,
-      decisionMaker: decision,
-      decisionRole: String(data.get("decision_role") || ""),
+      interest,
       name: String(data.get("name") || ""),
       email: String(data.get("email") || ""),
       message: String(data.get("message") || ""),
@@ -105,7 +92,7 @@ function EnquiryFields() {
   if (done) {
     return (
       <div className="card success" role="status">
-        <h2>Thanks, I will reply by email within two working days.</h2>
+        <h2>Thanks. I&apos;ll reply within one business day.</h2>
         <p>If it is urgent, email nic@nharry.com.</p>
         <a href="/keynotes/output-paradox-reengage-teams">Back to the keynote</a>
         <a href="/#newsletter">Get the weekly newsletter</a>
@@ -135,128 +122,38 @@ function EnquiryFields() {
       </div>
 
       <div className="grp">
-        <span className="lab" id="format-label">
-          Format
+        <span className="lab" id="interest-label">
+          What are you interested in?
         </span>
-        <div className="seg" role="radiogroup" aria-labelledby="format-label">
-          {FORMATS.map((item) => (
-            <label className="opt" key={item.value}>
+        <div
+          className="chips"
+          role="radiogroup"
+          aria-labelledby="interest-label"
+          aria-required="true"
+        >
+          {INTERESTS.map((item) => (
+            <label className={`chip${interest === item.value ? " is-on" : ""}`} key={item.value}>
               <input
                 type="radio"
-                name="format"
+                name="interest"
                 value={item.value}
-                checked={format === item.value}
-                onChange={() => setFormat(item.value)}
+                checked={interest === item.value}
+                onChange={() => setInterest(item.value)}
               />
-              <b>{item.title}</b>
-              {item.detail}
+              {item.title}
             </label>
           ))}
         </div>
-        {errors.format ? (
+        {errors.interest ? (
           <p className="form-error" role="alert">
-            {errors.format}
+            {errors.interest}
           </p>
         ) : null}
       </div>
 
       <div className="two">
         <div className="field">
-          <label htmlFor="organisation">Organisation</label>
-          <input
-            id="organisation"
-            name="organisation"
-            placeholder="Your organisation"
-            autoComplete="organization"
-            aria-invalid={errors.organisation ? true : undefined}
-            required
-          />
-          {errors.organisation ? (
-            <p className="form-error" role="alert">
-              {errors.organisation}
-            </p>
-          ) : null}
-        </div>
-        <div className="field">
-          <label htmlFor="team-size">Team size</label>
-          <select id="team-size" name="team_size" defaultValue="">
-            <option value="">Select a size</option>
-            {TEAM_SIZES.map((size) => (
-              <option key={size} value={size}>
-                {size} people
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="field">
-        <label htmlFor="audience">
-          Who is the audience? <small>(for example, all-hands, leadership team, conference delegates)</small>
-        </label>
-        <input
-          id="audience"
-          name="audience"
-          placeholder="All-hands for our product and engineering teams across three countries"
-        />
-      </div>
-
-      <div className="grp">
-        <span className="lab">
-          Date window <small>DD/MM/YYYY</small>
-        </span>
-        <div className="dates">
-          <DateField name="date_from_display" label="From" error={errors.dateFrom} />
-          <DateField name="date_to_display" label="To" error={errors.dateTo} />
-        </div>
-      </div>
-
-      <div className="grp">
-        <span className="lab" id="budget-label">
-          Budget band <small>in EUR, excluding VAT</small>
-        </span>
-        <div className="chips" role="radiogroup" aria-labelledby="budget-label">
-          {BUDGET_BANDS.map((band) => (
-            <label className="chip" key={band}>
-              <input
-                type="radio"
-                name="budget"
-                value={band}
-                checked={budget === band}
-                onChange={() => setBudget(band)}
-              />
-              {band}
-            </label>
-          ))}
-        </div>
-      </div>
-
-      <div className="grp">
-        <span className="lab" id="decision-label">
-          Are you the decision maker?
-        </span>
-        <div className="chips" role="radiogroup" aria-labelledby="decision-label">
-          {DECISION_MAKERS.map((option) => (
-            <label className="chip" key={option}>
-              <input
-                type="radio"
-                name="decision_maker"
-                value={option}
-                checked={decision === option}
-                onChange={() => setDecision(option)}
-              />
-              {option}
-            </label>
-          ))}
-        </div>
-        <input name="decision_role" placeholder="If not, what is their role? (optional)" />
-      </div>
-
-      <hr />
-
-      <div className="two">
-        <div className="field">
-          <label htmlFor="enquiry-name">Your name</label>
+          <label htmlFor="enquiry-name">Name</label>
           <input
             id="enquiry-name"
             name="name"
@@ -272,7 +169,7 @@ function EnquiryFields() {
           ) : null}
         </div>
         <div className="field">
-          <label htmlFor="enquiry-email">Work email</label>
+          <label htmlFor="enquiry-email">Email</label>
           <input
             id="enquiry-email"
             name="email"
@@ -291,15 +188,20 @@ function EnquiryFields() {
       </div>
 
       <div className="field">
-        <label htmlFor="enquiry-message">
-          Anything else I should know? <em>(optional)</em>
-        </label>
+        <label htmlFor="enquiry-message">Tell me a bit about your team or what you need</label>
         <textarea
           id="enquiry-message"
           name="message"
-          rows={3}
-          placeholder="Themes, the challenge your team is facing, the event agenda"
+          rows={5}
+          required
+          placeholder="Rough timing, audience, or whatever is on your mind."
+          aria-invalid={errors.message ? true : undefined}
         />
+        {errors.message ? (
+          <p className="form-error" role="alert">
+            {errors.message}
+          </p>
+        ) : null}
       </div>
 
       {deliveryError ? (
@@ -322,52 +224,11 @@ function EnquiryFields() {
           type="submit"
           disabled={sending}
           aria-busy={sending || undefined}
-          style={{ padding: "18px 30px" }}
         >
-          {sending ? "Sending..." : "Send my enquiry"}
+          {sending ? "Sending..." : "Send message"}
         </button>
       </div>
     </form>
-  );
-}
-
-function DateField({ name, label, error }: { name: string; label: string; error?: string }) {
-  const id = name;
-  return (
-    <div className="field">
-      <label htmlFor={id} className="hint">
-        {label}
-      </label>
-      <div className="in">
-        <input
-          id={id}
-          name={name}
-          inputMode="numeric"
-          lang="en-GB"
-          placeholder="DD/MM/YYYY"
-          autoComplete="off"
-          aria-invalid={error ? true : undefined}
-        />
-        <input
-          className="date-proxy"
-          type="date"
-          lang="en-GB"
-          aria-label={`Choose ${label.toLowerCase()} date`}
-          onChange={(event) => {
-            const value = event.target.value;
-            const text = event.target.previousElementSibling;
-            if (!(text instanceof HTMLInputElement) || !value) return;
-            const [year, month, day] = value.split("-");
-            text.value = `${day}/${month}/${year}`;
-          }}
-        />
-      </div>
-      {error ? (
-        <p className="form-error" role="alert">
-          {error}
-        </p>
-      ) : null}
-    </div>
   );
 }
 

@@ -2120,6 +2120,13 @@ html[data-nh-consent] .consent {
   color: #aeb3c0;
 }
 
+.v3 .top .lead a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
 .v3 .main {
   position: relative;
   margin-top: -140px;
@@ -2145,6 +2152,10 @@ html[data-nh-consent] .consent {
   grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
   gap: 40px;
   align-items: start;
+}
+
+.v3 .main .wrap > * {
+  min-width: 0;
 }
 
 .v3 .side {
@@ -2219,6 +2230,8 @@ html[data-nh-consent] .consent {
   gap: 30px;
   box-shadow: 0 30px 60px rgba(10, 12, 16, 0.12);
   border-radius: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .v3 .grp {
@@ -2294,6 +2307,30 @@ html[data-nh-consent] .consent {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.v3 form.enquiry .chips {
+  min-width: 0;
+}
+
+.v3 form.enquiry .chip {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 11px 16px;
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: left;
+  white-space: normal;
+}
+
+.v3 form.enquiry .chip.is-on,
+.v3 form.enquiry .chip:has(input:checked) {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
 }
 
 .v3 .chip {
