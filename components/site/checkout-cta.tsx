@@ -44,10 +44,10 @@ export function CheckoutButton({
   );
 }
 
-export function IntroCallLink() {
+export function IntroCallLink({ label = INTRO_CALL_LABEL }: { label?: string }) {
   return (
     <a className="quiet-link" href={INTRO_CALL_URL} target="_blank" rel="noopener noreferrer">
-      {INTRO_CALL_LABEL}
+      {label}
     </a>
   );
 }
