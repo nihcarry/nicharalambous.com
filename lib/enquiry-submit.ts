@@ -9,13 +9,16 @@
  * the caller shows a retry and a mailto link. The request is not aborted.
  */
 
-import { FORMATS } from "@/lib/enquiry";
+import { interestTitle } from "@/lib/enquiry";
+import { LUNCH_AND_LEARN_FACTS, LUNCH_AND_LEARN_LABEL } from "@/lib/lunch-and-learn";
 import { ENQUIRY_EMAIL } from "@/lib/site";
 
 /** Sits above measured fast failures and below FormSubmit's email hold. */
 export const ENQUIRY_SLOW_ACK_MS = 2000;
 
 const MAILTO_FIELDS = [
+  ["interest_label", "Interest"],
+  ["interest", "Interest code"],
   ["format", "Format"],
   ["organisation", "Organisation"],
   ["session", "Session"],
@@ -103,9 +106,12 @@ export function finishEnquiry(
 }
 
 function formatLabel(value: string): string {
-  const match = FORMATS.find((item) => item.value === value);
-  if (!match) return value;
-  return `${match.title} (${match.detail})`;
+  if (value === "virtual") return "Virtual keynote (Zoom, Teams or Meet)";
+  if (value === "lunch-and-learn") {
+    return `${LUNCH_AND_LEARN_LABEL} (${LUNCH_AND_LEARN_FACTS.priceLine})`;
+  }
+  const titled = interestTitle(value);
+  return titled === value ? value : titled;
 }
 
 /** A mailto link carrying the same answers, for when the POST fails. */

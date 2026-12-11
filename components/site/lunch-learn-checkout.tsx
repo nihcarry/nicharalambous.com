@@ -63,7 +63,7 @@ export function LunchLearnCheckout() {
               <a className="tlink" href={INTRO_CALL_URL} target="_blank" rel="noopener noreferrer">
                 Not sure yet? Book a free 20-minute intro call
               </a>
-              <a className="tlink" href="/contact">
+              <a className="tlink" href="/contact?interest=keynote">
                 Planning something bigger? Talk to me first
               </a>
             </div>

@@ -170,7 +170,7 @@ export function serviceJsonLd({
     description,
     url,
     provider: personJsonLd(),
-    serviceType: "Keynote speaking, in person or virtual",
+    serviceType: "Virtual keynote speaking",
     areaServed: "Worldwide",
   };
 }
@@ -231,7 +231,7 @@ export function contactPageJsonLd() {
     "@type": "ContactPage",
     name: "Contact Nic Haralambous",
     description:
-      "Book Nic Haralambous for your next keynote, in person or virtually. Enquire about speaking engagements, conferences, and corporate events.",
+      "Send a note about a virtual keynote, a workshop, or a lunch and learn. Nic replies within one business day.",
     url: `${SITE_URL}/contact`,
     mainEntity: personJsonLd(),
   };
@@ -269,9 +269,9 @@ export function outputParadoxServiceJsonLd() {
     "@context": "https://schema.org",
     "@type": "Service",
     name: "How to Future",
-    serviceType: "Keynote speaking, in person or virtual",
+    serviceType: "Virtual keynote speaking",
     description:
-      "A keynote on why AI makes teams busier and less engaged, and what leaders can do about it. Delivered in person or on Zoom, Teams or Meet.",
+      "A 45-minute virtual keynote, including Q&A, on why AI makes teams busier and less engaged, and what leaders can do about it. Delivered on Zoom, Teams or Meet.",
     url,
     provider: {
       "@type": "Person",
@@ -301,7 +301,7 @@ export function aboutPageJsonLd() {
     "@type": "AboutPage",
     name: "About Nic Haralambous",
     description:
-      "Entrepreneur, AI product builder, and keynote speaker, in person or virtually, with 4 startup exits, 3 books, and 20+ years building technology businesses.",
+      "Entrepreneur, AI product builder, and virtual keynote speaker, with 4 startup exits, 3 books, and 20+ years building technology businesses.",
     url: `${SITE_URL}/about`,
     mainEntity: personJsonLd(),
   };

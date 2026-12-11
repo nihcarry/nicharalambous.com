@@ -53,7 +53,7 @@ export default function AboutPage() {
             I built my first website when I was 11 years old, my first business at 16, and a band that didn&apos;t go as far as I wanted.
           </p>
           <p>
-            My career has taken me from student journalism to mobile product management at Vodacom, to co-founding and selling Motribe to Mxit, launching a sock brand with R5,000 that grew into five retail stores, and eventually to keynote stages around the world, including SXSW, Standard Bank, Vodacom, Old Mutual, and Nedbank.
+            My career has taken me from student journalism to mobile product management at Vodacom, to co-founding and selling Motribe to Mxit, launching a sock brand with R5,000 that grew into five retail stores, and eventually to keynote stages around the world, including SXSW, Standard Bank, Vodafone, Old Mutual, and Nedbank.
           </p>
           <p>
             Through it all, I&apos;ve learned that above all else, culture creates change. My work today focuses on helping businesses build more curious, entrepreneurial cultures, whether through{" "}
@@ -129,10 +129,10 @@ export default function AboutPage() {
       <ClosingCta
         className="pd-person"
         heading="Want Nic at your next event?"
-        copy="Keynotes for conferences, corporate events, team offsites, and webinars, in person or virtually. Worldwide."
+        copy="Virtual keynotes for conferences, corporate events, team offsites, and webinars. 45 minutes, including Q&A."
         primaryHref={OUTPUT_PARADOX_PATH}
         primaryLabel="See the keynote"
-        secondaryHref="/contact"
+        secondaryHref="/contact?interest=keynote"
         secondaryLabel="Book Nic"
       />
     </div>

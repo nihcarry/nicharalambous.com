@@ -3,7 +3,7 @@
  *
  * Both the keynotes listing page (/keynotes) and individual keynote
  * pages (/keynotes/[slug]) pull from this file. Sanity data is overlaid
- * on top when available — this file is the guaranteed fallback so pages
+ * on top when available. This file is the guaranteed fallback so pages
  * never 404 just because a keynote hasn't been published in the CMS yet.
  */
 
@@ -15,14 +15,14 @@ export interface KeynoteSlideData {
   keyTakeaways: string[];
   keyTakeawaysLabel?: string;
   closingLine?: string;
-  deliveryFormat: "in-person-or-virtual" | "virtual" | "hybrid" | "in-person";
+  deliveryFormat: "virtual";
   duration: string;
   audiences: string[];
 }
 
-/** Every keynote is offered in person and virtually. Older exclusive values still mean both. */
+/** Every keynote is virtual. Older venue formats are not offered. */
 export function deliveryFormatLabel(): string {
-  return "In person or virtual";
+  return "Virtual, 45 minutes including Q&A";
 }
 
 export const KEYNOTE_SLIDES: KeynoteSlideData[] = [
@@ -33,7 +33,7 @@ export const KEYNOTE_SLIDES: KeynoteSlideData[] = [
     description: [
       "Your teams are shipping more. They're also checking out. Productivity is up. Activity is up. Engagement is down. That's the Output Paradox.",
       "Nearly 1 in 4 of your employees is disengaged right now. You can't see it clearly because AI is masking the signal. More documents. Bigger roadmaps. More meetings about work nobody reads. Everything looks busy. Something still feels off.",
-      "This keynote maps the Apathy Trap — how curiosity erodes into indifference — and gives teams a structural fix: incentives, trust, and room to think. You can't outsource curiosity to a tool.",
+      "This keynote maps the Apathy Trap, how curiosity erodes into indifference, and gives teams a structural fix: incentives, trust, and room to think. You can't outsource curiosity to a tool.",
     ],
     keyTakeaways: [
       "A clear read on what your organisation actually rewards, versus what it says it values",
@@ -44,8 +44,8 @@ export const KEYNOTE_SLIDES: KeynoteSlideData[] = [
     keyTakeawaysLabel: "What your team leaves with:",
     closingLine:
       "You can't outsource curiosity to a tool. The fix is structural: incentives, trust, and room to think.",
-    deliveryFormat: "in-person-or-virtual",
-    duration: "45 minutes",
+    deliveryFormat: "virtual",
+    duration: "45 minutes, including Q&A",
     audiences: [
       "HR leaders and executive teams",
       "Innovation and transformation leaders",
@@ -58,7 +58,7 @@ export const KEYNOTE_SLIDES: KeynoteSlideData[] = [
     title: "Connected, Not Consumed",
     tagline: "Balancing Digital Life and Mental Health at Work",
     description: [
-      "Modern work rewards constant availability, fast replies, and full calendars while quietly destroying focus, decision quality, and health. Most teams aren't failing from lack of effort. They're drowning in reaction — jumping between Slack, email, and meetings without ever doing the work that actually matters.",
+      "Modern work rewards constant availability, fast replies, and full calendars while wearing down focus, decision quality, and health. Most teams aren't failing from lack of effort. They're drowning in reaction, jumping between Slack, email, and meetings without ever doing the work that actually matters.",
       "In this keynote, Nic draws on his own experience with corporate burnout and two decades of building companies to show how high-performing teams protect their attention without disconnecting from the work. He introduces practical frameworks for deciding what matters, filtering noise, and creating team norms that reward deep work over performative busyness.",
       "This isn't about going offline or abandoning technology. It's about building intentional habits that let your team stay connected to what matters and disconnected from what doesn't. Your team will leave with tools they can use Monday morning to reclaim their focus and their energy.",
     ],
@@ -69,11 +69,11 @@ export const KEYNOTE_SLIDES: KeynoteSlideData[] = [
       "The DIAL framework: Decide, Intend, Act, Loop back",
       "How to build team norms that protect deep work time",
     ],
-    deliveryFormat: "in-person-or-virtual",
-    duration: "45 minutes",
+    deliveryFormat: "virtual",
+    duration: "45 minutes, including Q&A",
     audiences: [
       "Corporate teams struggling with digital overload",
-      "Leadership groups building remote/hybrid work culture",
+      "Leadership groups building a remote work culture",
       "Conferences focused on wellbeing and performance",
       "Teams experiencing burnout or attention fragmentation",
     ],
@@ -83,10 +83,10 @@ export const KEYNOTE_SLIDES: KeynoteSlideData[] = [
     title: "Creating a Curious Company",
     tagline: "Why innovation stalls and how curiosity restarts it",
     description: [
-      "Most organisations don't have an innovation problem. They have a curiosity problem. When people stop asking questions, stop experimenting, and stop challenging assumptions, progress stalls — no matter how many hackathons or brainstorms you run.",
+      "Most organisations don't have an innovation problem. They have a curiosity problem. When people stop asking questions, stop experimenting, and stop challenging assumptions, progress stalls, no matter how many hackathons or brainstorms you run.",
       "In this keynote, Nic challenges the myths of \"innovation theatre\" and reactive change, and shows why real progress doesn't come from buzzwords or panic-driven ideas but from deliberately designing curiosity into how teams think, work, and experiment.",
       "Through powerful stories, research-backed insights, and live audience interaction, this talk helps leaders and teams break out of stagnation by replacing fear, efficiency obsession, and short-term thinking with curiosity, experimentation, and long-term perspective.",
-      "This is a highly interactive session, in person or virtually. Audiences don't just listen. They participate, reflect, and leave with frameworks they can apply immediately.",
+      "This is a highly interactive virtual session. Audiences don't just listen. They participate, reflect, and leave with frameworks they can apply immediately.",
     ],
     keyTakeaways: [
       "A clear understanding of why innovation stalls inside successful companies",
@@ -97,9 +97,9 @@ export const KEYNOTE_SLIDES: KeynoteSlideData[] = [
     ],
     keyTakeawaysLabel: "Audiences leave with:",
     closingLine:
-      "In person or virtually. Highly interactive. Built to spark action, not just ideas.",
-    deliveryFormat: "in-person-or-virtual",
-    duration: "45 minutes",
+      "Virtual and highly interactive. Built to spark action, not just ideas.",
+    deliveryFormat: "virtual",
+    duration: "45 minutes, including Q&A",
     audiences: [
       "Conferences and leadership summits",
       "C-suite retreats and strategy sessions",
@@ -122,7 +122,7 @@ export const KEYNOTE_BOOKING_OPTIONS = [
   "Custom / Not Sure Yet",
 ] as const;
 
-/** Contact page URL with the keynote pre-selected via ?keynote=slug */
+/** Contact page URL with the virtual keynote chip pre-selected. */
 export function getKeynoteBookingUrl(slug: string): string {
-  return `/contact?keynote=${encodeURIComponent(slug)}`;
+  return `/contact?interest=keynote&keynote=${encodeURIComponent(slug)}`;
 }

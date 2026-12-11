@@ -269,8 +269,8 @@ export default async function TopicHubPage({
       <ClosingCta
         className="pd-compass"
         heading={`Book a keynote on ${topic.title}`}
-        copy="Available in person or virtually. Customised for your audience."
-        primaryHref="/contact"
+        copy="A virtual keynote, 45 minutes including Q&A. Customised for your audience."
+        primaryHref="/contact?interest=keynote"
         primaryLabel="Enquire now"
         secondaryHref="/keynotes/output-paradox-reengage-teams"
         secondaryLabel="See the keynote"

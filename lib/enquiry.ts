@@ -1,48 +1,20 @@
 /**
- * Qualifying enquiry validation. Dates are entered as DD/MM/YYYY and stored as ISO.
+ * Contact form. Four fields: interest, name, email, message.
+ * The honeypot stays out of the payload. Dates and qualifying fields are gone.
  */
-import { LUNCH_AND_LEARN_FACTS, LUNCH_AND_LEARN_LABEL } from "@/lib/lunch-and-learn";
 
-export const TEAM_SIZES = [
-  "Under 50",
-  "50 to 200",
-  "200 to 1,000",
-  "1,000 to 5,000",
-  "5,000+",
+export const INTERESTS = [
+  { value: "keynote", title: "Virtual keynote (How to Future)" },
+  { value: "ceo-ai", title: "The CEO AI Session" },
+  { value: "senior-leaders", title: "Senior Leaders AI Lab" },
+  { value: "lunch-and-learn", title: "Virtual lunch and learn (€399)" },
+  { value: "other", title: "Something else / Not sure yet" },
 ] as const;
 
-export const BUDGET_BANDS = [
-  "Under €1,000",
-  "€1,000 to €2,500",
-  "€2,500 to €4,500",
-  "€4,500 to €8,000",
-  "€8,000+",
-  "Not set yet",
-] as const;
-
-export const FORMATS = [
-  { value: "lunch-and-learn", title: LUNCH_AND_LEARN_LABEL, detail: LUNCH_AND_LEARN_FACTS.priceLine },
-  { value: "virtual", title: "Virtual keynote", detail: "Zoom, Teams or Meet" },
-  { value: "in-person", title: "In-person keynote", detail: "At your venue" },
-  { value: "unsure", title: "Not sure yet", detail: "Help me choose" },
-] as const;
-
-export const DECISION_MAKERS = [
-  "Yes, I sign it off",
-  "I'll bring them in",
-  "Someone else decides",
-] as const;
+export type InterestValue = (typeof INTERESTS)[number]["value"];
 
 export type EnquiryInput = {
-  format: string;
-  organisation: string;
-  teamSize: string;
-  audience: string;
-  dateFrom: string;
-  dateTo: string;
-  budget: string;
-  decisionMaker: string;
-  decisionRole: string;
+  interest: string;
   name: string;
   email: string;
   message: string;
@@ -51,53 +23,89 @@ export type EnquiryInput = {
 
 export type EnquiryErrors = Partial<Record<keyof EnquiryInput, string>>;
 
-const DMY = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+const KEYNOTE_TOKENS = new Set([
+  "keynote",
+  "virtual",
+  "online",
+  "in-person",
+  "inperson",
+  "how-to-future",
+  "output-paradox",
+  "output-paradox-reengage-teams",
+]);
 
-/** Parse a DD/MM/YYYY string into YYYY-MM-DD, or null when it is not a real date. */
-export function parseDmy(value: string): string | null {
-  const match = DMY.exec(value.trim());
-  if (!match) return null;
-  const day = Number(match[1]);
-  const month = Number(match[2]);
-  const year = Number(match[3]);
-  if (year < 2024 || year > 2040) return null;
-  const date = new Date(Date.UTC(year, month - 1, day));
-  if (
-    date.getUTCFullYear() !== year ||
-    date.getUTCMonth() !== month - 1 ||
-    date.getUTCDate() !== day
-  ) {
-    return null;
-  }
-  return date.toISOString().slice(0, 10);
+const CEO_TOKENS = new Set([
+  "ceo-ai",
+  "ceo",
+  "exec",
+  "executive",
+  "executive-workflow-upgrade",
+  "the-ceo-ai-session",
+]);
+
+const LEADERS_TOKENS = new Set([
+  "senior-leaders",
+  "senior-leaders-ai-lab",
+  "team",
+  "team-workflow-upgrade",
+  "leaders",
+]);
+
+const LUNCH_TOKENS = new Set([
+  "lunch-and-learn",
+  "lunch",
+  "lunch-and-learn-20",
+  "lunch-and-share",
+]);
+
+const OTHER_TOKENS = new Set([
+  "other",
+  "unsure",
+  "not-sure",
+  "not-sure-yet",
+  "something-else",
+]);
+
+function normaliseToken(value: string | null | undefined): string {
+  return (value ?? "").trim().toLowerCase().replace(/[_\s]+/g, "-");
 }
 
-export function formatFromQuery(value: string | null | undefined): string {
-  if (!value) return "";
-  const normalised = value.toLowerCase().replace(/[_\s]+/g, "-");
-  if (
-    normalised === "lunch" ||
-    normalised === "lunch-and-learn" ||
-    normalised === "lunch-and-learn-20"
-  ) {
-    return "lunch-and-learn";
-  }
-  if (normalised === "virtual" || normalised === "online") return "virtual";
-  if (normalised === "in-person" || normalised === "inperson") return "in-person";
-  if (normalised === "unsure" || normalised === "not-sure" || normalised === "not-sure-yet") {
-    return "unsure";
-  }
+/** Map a query token onto an interest chip. Unknown tokens return "". */
+export function interestFromToken(value: string | null | undefined): string {
+  const token = normaliseToken(value);
+  if (!token) return "";
+  if (KEYNOTE_TOKENS.has(token)) return "keynote";
+  if (CEO_TOKENS.has(token)) return "ceo-ai";
+  if (LEADERS_TOKENS.has(token)) return "senior-leaders";
+  if (LUNCH_TOKENS.has(token)) return "lunch-and-learn";
+  if (OTHER_TOKENS.has(token)) return "other";
   return "";
+}
+
+/**
+ * Pre-select a chip from the URL.
+ * `interest` wins, then legacy `format` and `offer`, then any `keynote` slug.
+ * In-person keynote links land on the virtual keynote chip.
+ */
+export function interestFromQuery(params: { get(name: string): string | null }): string {
+  const interest = interestFromToken(params.get("interest"));
+  if (interest) return interest;
+  const format = interestFromToken(params.get("format"));
+  if (format) return format;
+  const offer = interestFromToken(params.get("offer"));
+  if (offer) return offer;
+  if (normaliseToken(params.get("keynote"))) return "keynote";
+  return "";
+}
+
+export function interestTitle(value: string): string {
+  return INTERESTS.find((item) => item.value === value)?.title ?? value;
 }
 
 export function validateEnquiry(input: EnquiryInput): EnquiryErrors {
   const errors: EnquiryErrors = {};
-
-  if (!FORMATS.some((item) => item.value === input.format)) {
-    errors.format = "Choose a format.";
-  }
-  if (!input.organisation.trim()) {
-    errors.organisation = "Add your organisation.";
+  if (!INTERESTS.some((item) => item.value === input.interest)) {
+    errors.interest = "Choose what you're interested in.";
   }
   if (!input.name.trim()) {
     errors.name = "Add your name.";
@@ -105,37 +113,20 @@ export function validateEnquiry(input: EnquiryInput): EnquiryErrors {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email.trim())) {
     errors.email = "Add a work email address.";
   }
-
-  const from = input.dateFrom.trim();
-  const to = input.dateTo.trim();
-  const fromIso = from ? parseDmy(from) : "";
-  const toIso = to ? parseDmy(to) : "";
-  if (from && !fromIso) errors.dateFrom = "Use DD/MM/YYYY.";
-  if (to && !toIso) errors.dateTo = "Use DD/MM/YYYY.";
-  if (fromIso && toIso && fromIso > toIso) {
-    errors.dateTo = "The end date needs to be on or after the start date.";
+  if (!input.message.trim()) {
+    errors.message = "Add a short note.";
   }
-
   return errors;
 }
 
 export function enquiryPayload(input: EnquiryInput): Record<string, string> {
   return {
-    format: input.format,
-    organisation: input.organisation.trim(),
-    team_size: input.teamSize,
-    audience: input.audience.trim(),
-    date_from: input.dateFrom.trim() ? parseDmy(input.dateFrom) || "" : "",
-    date_to: input.dateTo.trim() ? parseDmy(input.dateTo) || "" : "",
-    date_from_display: input.dateFrom.trim(),
-    date_to_display: input.dateTo.trim(),
-    budget_eur_ex_vat: input.budget,
-    decision_maker: input.decisionMaker,
-    decision_maker_role: input.decisionRole.trim(),
+    interest: input.interest,
+    interest_label: interestTitle(input.interest),
     name: input.name.trim(),
     email: input.email.trim(),
     message: input.message.trim(),
-    _subject: "Keynote enquiry from nicharalambous.com",
+    _subject: "Enquiry from nicharalambous.com",
     _template: "table",
     _captcha: "false",
     _replyto: input.email.trim(),

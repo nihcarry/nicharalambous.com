@@ -33,7 +33,7 @@ export const HUMAN_EDGE_INFO_BAR = {
     { src: "/v3/mono/johnson-johnson-ink.png", alt: "Johnson & Johnson", height: 14, maxWidth: 156 },
     { src: "/v3/mono/sxsw-ink.png", alt: "SXSW", height: 13, maxWidth: 80 },
   ] satisfies readonly InfoBarLogo[],
-  deliveryText: "Live, in person, or on demand",
+  deliveryText: "Virtual only",
   ctaLabel: "Enquire to book",
   ctaHref: "#enquire",
 } as const;
@@ -41,7 +41,7 @@ export const HUMAN_EDGE_INFO_BAR = {
 export const HUMAN_EDGE_DETAILS: readonly DetailsBlockItem[] = [
   {
     label: "Length",
-    value: "Up to 90 minutes (inclusive of Q&A)",
+    value: "45 minutes, including Q&A",
     icon: "clock",
   },
   {
@@ -56,12 +56,12 @@ export const HUMAN_EDGE_DETAILS: readonly DetailsBlockItem[] = [
   },
   {
     label: "Q&A",
-    value: "Optional Q&A",
+    value: "Included in the 45 minutes",
     icon: "qa",
   },
   {
     label: "White glove service",
-    value: "Customised to your needs. Available in person, virtual or hybrid.",
+    value: "Customised to your needs. Virtual only.",
     icon: "service",
   },
 ];
@@ -182,7 +182,7 @@ export const HUMAN_EDGE_ABOUT = {
   photoSrc: "/v3/speaker.jpg",
   photoAlt: "Nic Haralambous, portrait",
   heading: "I've been building businesses since I was 16",
-  lead: "I've sold four of them, written three books and spent more than 20 years learning through failure and success. I've spoken at SXSW and for teams at Standard Bank, Vodacom, Old Mutual and Nedbank. Everything I've seen comes back to one thing: culture creates change.",
+  lead: "I've sold four of them, written three books and spent more than 20 years learning through failure and success. I've spoken at SXSW and for teams at Standard Bank, Vodafone, Old Mutual and Nedbank. Everything I've seen comes back to one thing: culture creates change.",
   stats: [
     { value: "4", label: "startup exits" },
     { value: "3", label: "books" },
@@ -202,7 +202,7 @@ export const HUMAN_EDGE_ENQUIRE_COPY = {
   afterLinkHref: "/workshops",
 } as const;
 
-export type KeynoteEnquiryFormatValue = "lunch-and-learn" | "virtual" | "in-person";
+export type KeynoteEnquiryFormatValue = "lunch-and-learn" | "virtual";
 
 export const KEYNOTE_ENQUIRY_FORMATS: readonly {
   value: KeynoteEnquiryFormatValue;
@@ -217,12 +217,7 @@ export const KEYNOTE_ENQUIRY_FORMATS: readonly {
   {
     value: "virtual",
     label: "Virtual keynote",
-    note: "Price on request. The full 45-minute talk for an all-hands, offsite or webinar.",
-  },
-  {
-    value: "in-person",
-    label: "In-person keynote",
-    note: "Travel extra. 45 minutes, in your room.",
+    note: "Price on request. 45 minutes, including Q&A, for an all-hands, offsite or webinar.",
   },
 ];
 

@@ -35,7 +35,7 @@ export const LUNCH_AND_LEARN_PATH =
   "/keynotes/output-paradox-reengage-teams#checkout";
 
 /** Used while the Calendly URL is empty. */
-export const LUNCH_AND_LEARN_FALLBACK_HREF = "/contact?format=lunch-and-learn";
+export const LUNCH_AND_LEARN_FALLBACK_HREF = "/contact?interest=lunch-and-learn";
 
 /** The offer name. Use this everywhere a heading or link names the offer. */
 export const LUNCH_AND_LEARN_LABEL =

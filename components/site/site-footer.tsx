@@ -25,7 +25,7 @@ export function SiteFooter() {
                 <a href={`${OUTPUT_PARADOX_PATH}#formats`}>Virtual lunch and learn</a>
               </li>
               <li>
-                <a href={`${OUTPUT_PARADOX_PATH}#formats`}>In-person keynotes</a>
+                <a href="/contact?interest=keynote">Book a virtual keynote</a>
               </li>
               <li>
                 <a href="/contact">Enquire</a>

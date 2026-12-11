@@ -20,7 +20,7 @@ export function ContextualCta({ relatedKeynote }: ContextualCtaProps) {
   const title = live?.title || "These ideas come alive in Nic's keynotes";
   const detail =
     live?.tagline ||
-    "Real stories, actionable frameworks, tailored to your audience. In person or virtually.";
+    "Real stories, actionable frameworks, tailored to your audience. A virtual keynote, 45 minutes including Q&A.";
   const href = live ? `/keynotes/${live.slug}` : OUTPUT_PARADOX_PATH;
 
   return (

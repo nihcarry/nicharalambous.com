@@ -43,7 +43,7 @@ export const SESSION_REQUEST_PATH = "/workshops/request-a-session";
 export const SESSION_REQUEST_LABEL = "Enquire to book";
 
 /** Keynotes are enquired on the contact form, not the workshop form. */
-export const KEYNOTE_ENQUIRY_PATH = "/contact";
+export const KEYNOTE_ENQUIRY_PATH = "/contact?interest=keynote";
 
 export function isEnquiryOffer(offer: CheckoutOffer): offer is EnquiryOffer {
   return offer in ENQUIRY_OFFERS;

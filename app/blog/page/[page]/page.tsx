@@ -72,7 +72,7 @@ export default async function BlogPaged({
       <ClosingCta
         className="pd-quill"
         heading="Want these ideas as a keynote?"
-        copy="The ideas on this blog come alive in Nic's keynotes, in person or virtually. Real stories, actionable frameworks, tailored to your team."
+        copy="The ideas on this blog come alive in Nic's virtual keynotes. 45 minutes, including Q&A. Real stories, actionable frameworks, tailored to your team."
         primaryHref={OUTPUT_PARADOX_PATH}
         primaryLabel="See the keynote"
         secondaryHref="/#newsletter"

@@ -10,15 +10,7 @@ import {
 } from "../lib/enquiry-submit";
 
 const payload = enquiryPayload({
-  format: "virtual",
-  organisation: "Example Ltd",
-  teamSize: "50 to 200",
-  audience: "Leadership team",
-  dateFrom: "01/03/2027",
-  dateTo: "31/03/2027",
-  budget: "€1,000 to €2,500",
-  decisionMaker: "Yes, I sign it off",
-  decisionRole: "",
+  interest: "keynote",
   name: "Ada Lovelace",
   email: "ada@example.com",
   message: "All-hands",
@@ -44,7 +36,10 @@ test("posts the same fields and keeps the request alive if the page closes", asy
   const body = init?.body;
   assert.ok(body instanceof FormData);
   assert.equal(body.get("email"), "ada@example.com");
-  assert.equal(body.get("organisation"), "Example Ltd");
+  assert.equal(body.get("interest"), "keynote");
+  assert.equal(body.get("interest_label"), "Virtual keynote (How to Future)");
+  assert.equal(body.get("message"), "All-hands");
+  assert.equal(body.get("organisation"), null);
   assert.equal(body.get("_captcha"), "false");
   assert.equal(body.get("_honey"), null);
 });
@@ -117,9 +112,11 @@ test("mailto carries the answers and skips empty and transport fields", () => {
   const href = enquiryMailto(payload, "nic@nharry.com");
   assert.ok(href.startsWith("mailto:nic@nharry.com?subject="));
   const body = decodeURIComponent(href.split("body=")[1]);
-  assert.match(body, /Format: Virtual keynote \(Zoom, Teams or Meet\)/);
-  assert.match(body, /Organisation: Example Ltd/);
+  assert.match(body, /Interest: Virtual keynote \(How to Future\)/);
+  assert.match(body, /Interest code: keynote/);
   assert.match(body, /Email: ada@example.com/);
+  assert.match(body, /Message: All-hands/);
+  assert.equal(body.includes("Organisation"), false);
   assert.equal(body.includes("_captcha"), false);
   assert.equal(body.includes("_honey"), false);
   assert.equal(body.includes("Decision maker role"), false);

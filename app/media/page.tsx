@@ -64,8 +64,8 @@ export default function MediaPage() {
       <ClosingCta
         className="pd-broadcast"
         heading="Book Nic for your event"
-        copy="Keynotes for conferences, corporate events, and webinars, in person or virtually. Worldwide."
-        primaryHref="/contact"
+        copy="Virtual keynotes for conferences, corporate events, and webinars. 45 minutes, including Q&A."
+        primaryHref="/contact?interest=keynote"
         primaryLabel="Enquire now"
         secondaryHref={OUTPUT_PARADOX_PATH}
         secondaryLabel="See the keynote"
