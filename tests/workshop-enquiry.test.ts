@@ -89,7 +89,8 @@ test("the inline form uses the contact FormSubmit handler", () => {
   assert.match(form, />Company or role</);
   assert.match(form, />Optional note</);
   assert.match(form, /Enquire about the workshop/);
-  assert.match(form, /I reply within 1 business day\./);
+  assert.match(form, /\+ Add a note about timing or goals/);
+  assert.match(form, /Virtual session\. I reply personally within 1 business\{"\\u00A0"\}day\./);
   assert.match(form, /Prefer a quick chat\?/);
   assert.match(form, /Book a free 20-minute intro call/);
   assert.match(form, /INTRO_CALL_URL/);
@@ -109,7 +110,8 @@ test("workshop pages carry the new copy, cross-links and no banned phrasing", ()
 
   assert.match(copy, /Three hours to get real time back in your week/);
   assert.match(copy, /Your senior leaders build their own AI workflows in half a day/);
-  assert.match(copy, /h1: "My week with AI"/);
+  assert.match(copy, /h1: "Show your team how a real business runs on AI"/);
+  assert.match(copy, /metaTitle: "My week with AI"/);
   assert.match(copy, /Rough timing, or anything you'd like me to know\./);
   assert.match(copy, /How many senior leaders, rough timing, or anything you'd like me to know\./);
   assert.match(copy, /How many people, rough timing, or anything you'd like me to know\./);
@@ -121,8 +123,23 @@ test("workshop pages carry the new copy, cross-links and no banned phrasing", ()
     ["This is not", "another AI", "workshop filled with", "generic prompts."].join(" "),
     "This is not another AI workshop filled with generic prompts.",
   );
-  assert.equal((copy.match(/workshop filled with/g) || []).length, 4);
-  assert.match(copy, /What we'll go through \(90 minutes\)/);
+  assert.equal((copy.match(/workshop filled with/g) || []).length, 2);
+  assert.match(copy, /What we'll go through/);
+  assert.match(copy, /3 hours · virtual/);
+  assert.match(copy, /Half a day · virtual/);
+  assert.match(copy, /90 minutes · virtual/);
+  assert.match(copy, /Kurt Gresens/);
+  assert.match(copy, /Elizabeth Bishop/);
+  assert.doesNotMatch(copy, /Elizabeth Bishop,[^"\n]/);
+  assert.match(copy, /Sean Riley/);
+  assert.match(copy, /relateable/);
+  assert.match(copy, /Standard Bank/);
+  assert.match(copy, /SXSW/);
+  assert.match(landing, /loading="eager"/);
+  assert.doesNotMatch(landing, /loading="lazy"/);
+  assert.match(landing, /Read more from clients on the Wall of Love/);
+  assert.match(landing, /WALL_OF_LOVE_URL/);
+  assert.match(copy, /testimonial\.to\/nic-haralambous---speaker\/all/);
   assert.match(copy, /Who it's for/);
   assert.match(copy, /Vodafone/);
   assert.match(copy, /PATHS\.team/);
@@ -133,11 +150,14 @@ test("workshop pages carry the new copy, cross-links and no banned phrasing", ()
   assert.match(landing, /id="enquire"|WorkshopEnquiryForm/);
   assert.doesNotMatch(landing, /Three ways to work with/);
 
-  assert.equal((index.match(/Enquire about the workshop/g) || []).length, 3);
+  assert.match(index, /Enquire about the workshop/);
+  assert.equal((index.match(/#enquire/g) || []).length, 3);
   assert.match(index, /\/workshops\/executive-workflow-upgrade#enquire/);
   assert.match(index, /\/workshops\/team-workflow-upgrade#enquire/);
   assert.match(index, /\/workshops\/my-week-with-ai#enquire/);
-  assert.match(compare, /Virtual by default\./);
+  assert.match(index, /See the full session/);
+  assert.match(compare, /Virtual\./);
+  assert.doesNotMatch(all, /Virtual by default/);
   assert.doesNotMatch(`${index}\n${compare}`, /in person|travel/i);
 
   assert.doesNotMatch(all, /\u2014|&mdash;|&#8212;|&#x2014;/i);

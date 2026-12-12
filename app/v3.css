@@ -4764,7 +4764,7 @@ html.fullshot .sticky-book{display:none!important}
 
 /* Workshop v4. Hero names break on a set line. Closing titles do the same only on a phone. */
 .v3.workshop-v4 :is(h1, h2, h3) {
-  text-wrap: wrap;
+  text-wrap: balance;
 }
 
 .v3 .hero.op h1.session-name {

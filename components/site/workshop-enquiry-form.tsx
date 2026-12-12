@@ -73,26 +73,41 @@ export function WorkshopEnquiryForm({
   workshop,
   interest,
   notePlaceholder,
+  idPrefix = "",
+  anchored = true,
 }: {
   workshop: string;
   interest: string;
   notePlaceholder: string;
+  idPrefix?: string;
+  anchored?: boolean;
 }) {
+  const ids = {
+    name: `${idPrefix}ws-name`,
+    email: `${idPrefix}ws-email`,
+    company: `${idPrefix}ws-company`,
+    note: `${idPrefix}ws-note`,
+    honey: `${idPrefix}ws-honey`,
+    nameError: `${idPrefix}ws-name-error`,
+    emailError: `${idPrefix}ws-email-error`,
+    companyError: `${idPrefix}ws-company-error`,
+  };
   const [errors, setErrors] = useState<WorkshopEnquiryErrors>({});
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [deliveryError, setDeliveryError] = useState(false);
   const [backgroundFailed, setBackgroundFailed] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
   const [mailto, setMailto] = useState(`mailto:${ENQUIRY_EMAIL}`);
   const [savedPayload, setSavedPayload] = useState<Record<string, string> | null>(null);
   const statusRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.location.hash !== "#enquire") return;
-    const field = document.getElementById("ws-name");
+    if (!anchored || window.location.hash !== "#enquire") return;
+    const field = document.getElementById(ids.name);
     if (field instanceof HTMLInputElement) field.focus({ preventScroll: true });
-  }, []);
+  }, [anchored, ids.name]);
 
   useEffect(() => {
     if (done || backgroundFailed) statusRef.current?.focus();
@@ -146,7 +161,7 @@ export function WorkshopEnquiryForm({
     if (Object.keys(nextErrors).length > 0) {
       setFormError("Check the highlighted fields and try again.");
       setDeliveryError(false);
-      const firstId = nextErrors.name ? "ws-name" : nextErrors.email ? "ws-email" : nextErrors.company ? "ws-company" : null;
+      const firstId = nextErrors.name ? ids.name : nextErrors.email ? ids.email : nextErrors.company ? ids.company : null;
       if (firstId) document.getElementById(firstId)?.focus();
       return;
     }
@@ -167,7 +182,7 @@ export function WorkshopEnquiryForm({
   }
 
   return (
-    <div className="ws-card" id="enquire">
+    <div className="ws-card" id={anchored ? "enquire" : undefined}>
       {backgroundFailed ? (
         <div className="ws-status" ref={statusRef} role="alert" tabIndex={-1}>
           <h2>Something went wrong.</h2>
@@ -191,71 +206,73 @@ export function WorkshopEnquiryForm({
 
       {backgroundFailed || done ? null : (
         <>
-          <h2>
-            Enquire about
-            <br />
-            the workshop
-          </h2>
+          <h2>Enquire about the workshop</h2>
           <form className="ws-form" onSubmit={onSubmit} noValidate>
             <div className="hp" aria-hidden="true">
-              <label htmlFor="ws-company-website">Company website</label>
-              <input id="ws-company-website" name="_honey" tabIndex={-1} autoComplete="off" />
+              <label htmlFor={ids.honey}>Company website</label>
+              <input id={ids.honey} name="_honey" tabIndex={-1} autoComplete="off" />
             </div>
             <input type="hidden" name="workshop" value={workshop} />
             <input type="hidden" name="interest" value={interest} />
 
             <div className="field">
-              <label htmlFor="ws-name">Name</label>
+              <label htmlFor={ids.name}>Name</label>
               <input
-                id="ws-name"
+                id={ids.name}
                 name="name"
                 type="text"
                 autoComplete="name"
                 required
                 aria-required="true"
                 aria-invalid={errors.name ? true : undefined}
-                aria-describedby={errors.name ? "ws-name-error" : undefined}
+                aria-describedby={errors.name ? ids.nameError : undefined}
                 onChange={() => clearError("name")}
               />
-              <FieldError id="ws-name-error" message={errors.name} />
+              <FieldError id={ids.nameError} message={errors.name} />
             </div>
 
             <div className="field">
-              <label htmlFor="ws-email">Work email</label>
+              <label htmlFor={ids.email}>Work email</label>
               <input
-                id="ws-email"
+                id={ids.email}
                 name="email"
                 type="email"
                 autoComplete="email"
                 required
                 aria-required="true"
                 aria-invalid={errors.email ? true : undefined}
-                aria-describedby={errors.email ? "ws-email-error" : undefined}
+                aria-describedby={errors.email ? ids.emailError : undefined}
                 onChange={() => clearError("email")}
               />
-              <FieldError id="ws-email-error" message={errors.email} />
+              <FieldError id={ids.emailError} message={errors.email} />
             </div>
 
             <div className="field">
-              <label htmlFor="ws-company">Company or role</label>
+              <label htmlFor={ids.company}>Company or role</label>
               <input
-                id="ws-company"
+                id={ids.company}
                 name="company"
                 type="text"
                 autoComplete="organization"
                 required
                 aria-required="true"
                 aria-invalid={errors.company ? true : undefined}
-                aria-describedby={errors.company ? "ws-company-error" : undefined}
+                aria-describedby={errors.company ? ids.companyError : undefined}
                 onChange={() => clearError("company")}
               />
-              <FieldError id="ws-company-error" message={errors.company} />
+              <FieldError id={ids.companyError} message={errors.company} />
             </div>
 
-            <div className="field">
-              <label htmlFor="ws-note">Optional note</label>
-              <textarea id="ws-note" name="message" rows={4} placeholder={notePlaceholder} />
-            </div>
+            {noteOpen ? (
+              <div className="field">
+                <label htmlFor={ids.note}>Optional note</label>
+                <textarea id={ids.note} name="message" rows={3} placeholder={notePlaceholder} />
+              </div>
+            ) : (
+              <button className="ws-note-toggle" type="button" onClick={() => setNoteOpen(true)}>
+                + Add a note about timing or goals
+              </button>
+            )}
 
             {deliveryError ? (
               <p className="form-error" role="alert">
@@ -275,8 +292,7 @@ export function WorkshopEnquiryForm({
         </>
       )}
 
-      <WorkshopChatLine className="ws-alt" />
-      <p className="ws-fine">I reply within 1 business day.</p>
+      <p className="ws-fine">Virtual session. I reply personally within 1 business{"\u00A0"}day.</p>
     </div>
   );
 }

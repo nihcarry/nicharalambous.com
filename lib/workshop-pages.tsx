@@ -5,11 +5,45 @@ import { executiveWorkshopJsonLd, grokWeekJsonLd, PATHS, teamWorkshopJsonLd } fr
 
 const KEYNOTE_PATH = "/keynotes/output-paradox-reengage-teams";
 
+export const WALL_OF_LOVE_URL = "https://testimonial.to/nic-haralambous---speaker/all";
+
 export const WORKSHOP_BIO =
   "I've been building businesses since I was 16, sold four of them and written three books. I've spent more than 20 years building technology businesses, and spoken for teams at Standard Bank, Vodafone, Sage, Old Mutual and Nedbank.";
 
+export const WORKSHOP_STATS = [
+  { value: "4", label: "startup exits" },
+  { value: "3", label: "books" },
+  { value: "20+", label: "years building" },
+  { value: "16+", label: "years speaking" },
+] as const;
+
+export const WORKSHOP_CREDENTIALS = [
+  "Standard Bank",
+  "Vodafone",
+  "Sage",
+  "Old Mutual",
+  "Nedbank",
+  "SXSW",
+] as const;
+
 export type WorkshopStep = { title: string; body: string };
 export type WorkshopFaq = { question: string; answer: ReactNode };
+
+export type WorkshopTestimonial = {
+  quote: string;
+  name: string;
+  role?: string;
+  initials: string;
+};
+
+export type WorkshopMap = {
+  desktop: string;
+  mobile: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+};
 
 export type WorkshopPageData = {
   path: string;
@@ -20,10 +54,6 @@ export type WorkshopPageData = {
   socialTitle: string;
   jsonLd: Parameters<typeof JsonLd>[0]["data"];
   h1: string;
-  /** Forced headline lines, each at least two words, so a narrow column cannot leave one word alone. */
-  h1Lines?: { desktop: readonly string[]; mobile: readonly string[] };
-  interruptLines?: readonly string[];
-  ctaLines?: readonly string[];
   subhead: string;
   leaveHeading: string;
   leave: readonly string[];
@@ -31,10 +61,13 @@ export type WorkshopPageData = {
   notePlaceholder: string;
   questions: readonly string[];
   questionsClose: string;
-  proof: string;
+  proof: readonly string[];
+  testimonial: WorkshopTestimonial;
+  map: WorkshopMap;
   interruptLead: string;
   interruptBody: string;
   stepsHeading: string;
+  duration: string;
   steps: readonly WorkshopStep[];
   audienceHeading: string;
   audience: ReactNode;
@@ -42,7 +75,7 @@ export type WorkshopPageData = {
   photo: string;
   photoAlt: string;
   ctaTitle: string;
-  ctaSubtitle: string;
+  ctaPoints: readonly string[];
   stickyDetail: string;
   stickyId: string;
 };
@@ -63,13 +96,16 @@ function WhoItem({ lead, rest }: { lead: string; rest: string }) {
   );
 }
 
+const SHARED_PROOF_LEAD =
+  "I use AI tools to run multiple businesses every day, from one chat with a team of bots around me. One routes the work, each business has a bot that owns it, and specialists handle writing, design, engineering, video, ads, invoices and meeting notes. Nothing important goes out unless I say yes.";
+
 export const ceoWorkshop: WorkshopPageData = {
   path: PATHS.executive,
   name: "The CEO AI Session",
   interest: "ceo-ai",
   metaTitle: "The CEO AI Session",
   description:
-    "Three hours to get real time back in your week. Built on your own work, in the AI tools you already use, with one exec free. Virtual by default.",
+    "Three hours to get real time back in your week. Built on your own work, in the AI tools you already use, with one exec free. Virtual.",
   socialTitle: "The CEO AI Session | Nic Haralambous",
   jsonLd: executiveWorkshopJsonLd(),
   h1: "Three hours to get real time back in your week",
@@ -82,7 +118,7 @@ export const ceoWorkshop: WorkshopPageData = {
     "A clear view of where your week goes, from a review of your current workflow.",
     "Your COO or another senior leader alongside you, on a free seat, so you don't have to translate the value afterwards.",
   ],
-  format: "3 hours, hands-on. One to one, plus one exec free. Virtual by default.",
+  format: "3 hours, hands-on. One to one, plus one exec free. Virtual.",
   notePlaceholder: "Rough timing, or anything you'd like me to know.",
   questions: [
     "Are you curious about AI, but still running your own week the way you did two years ago?",
@@ -91,13 +127,30 @@ export const ceoWorkshop: WorkshopPageData = {
   ],
   questionsClose:
     "If you nodded at any of those, this session is for you. In my experience, once a CEO sees a new workflow free up time for them, they can't stop working with AI.",
-  proof:
-    "I use AI tools to run multiple businesses every day, from one chat with a team of bots around me. One routes the work, each business has a bot that owns it, and specialists handle writing, design, engineering, video, ads, invoices and meeting notes. Nothing important goes out unless I say yes. In this session I show you which of those practices hold up, and we put them to work on your week.",
+  proof: [
+    SHARED_PROOF_LEAD,
+    "In this session I show you which of those practices hold up, and we put them to work on your week.",
+  ],
+  testimonial: {
+    quote:
+      'Practical, useful and actionable for all levels of our associates and it provided us a road map for further developing a culture of curiosity at Wipfli. One partner called Nic\'s talk "the best and most inspirational presentation I\'ve ever attended"',
+    name: "Kurt Gresens",
+    role: "CEO, Wipfli",
+    initials: "KG",
+  },
+  map: {
+    desktop: "/workshops/maps/executive-workflow-upgrade-map.png",
+    mobile: "/workshops/maps/executive-workflow-upgrade-map-mobile.png",
+    width: 1200,
+    height: 712,
+    alt: "Workflow map of The CEO AI Session: six steps over three hours, from briefing call to leaving with the upgrade running, and an example of where a CEO's week goes before and after.",
+    caption: "Example map. In the session we build yours on your own week.",
+  },
   interruptLead: "This is not another AI workshop filled with generic prompts.",
-  interruptLines: ["This is not", "another AI", "workshop filled with", "generic prompts."],
   interruptBody:
     "The three hours go on your week: your routines, your real work and the tools you already use. You'll leave motivated to build, and ready to swap the old ways of working for bolder, better ones.",
   stepsHeading: "How the session runs",
+  duration: "3 hours · virtual",
   steps: [
     {
       title: "Briefing call.",
@@ -134,7 +187,7 @@ export const ceoWorkshop: WorkshopPageData = {
           rest="who want to see how AI can change their business and their teams."
         />
       </ul>
-      <p className="ws-body">
+      <p className="ws-follow">
         It&apos;s built for one leader per session, plus one exec for free. If you want more of your senior leaders in the room, the{" "}
         <WLink href={PATHS.team}>Senior Leaders AI Lab</WLink> is the better fit.
       </p>
@@ -165,8 +218,12 @@ export const ceoWorkshop: WorkshopPageData = {
   ],
   photo: "/v3/new/bio-exec-07.jpg",
   photoAlt: "Nic Haralambous, portrait",
-  ctaTitle: "The CEO AI Session",
-  ctaSubtitle: "3 hours, custom built for you, with a free seat for one exec.",
+  ctaTitle: "Get real time back in your week",
+  ctaPoints: [
+    "3 hours, hands-on, on your own week of work.",
+    "One to one, plus one exec on a free seat.",
+    "Virtual. You finish with the upgrade running.",
+  ],
   stickyDetail: "3 hours, plus one exec free",
   stickyId: "buy-exec-sticky",
 };
@@ -177,14 +234,10 @@ export const leadersWorkshop: WorkshopPageData = {
   interest: "senior-leaders",
   metaTitle: "Senior Leaders AI Lab",
   description:
-    "Your senior leaders build their own AI workflows in half a day. Up to 10 people from one company, on their own work. Virtual by default.",
+    "Your senior leaders build their own AI workflows in half a day. Up to 10 people from one company, on their own work. Virtual.",
   socialTitle: "Senior Leaders AI Lab | Nic Haralambous",
   jsonLd: teamWorkshopJsonLd(),
   h1: "Your senior leaders build their own AI workflows in half a day",
-  h1Lines: {
-    desktop: ["Your senior leaders", "build their own AI", "workflows in", "half a day"],
-    mobile: ["Your senior", "leaders build", "their own AI", "workflows in", "half a day"],
-  },
   subhead:
     "A hands-on workshop for up to 10 senior leaders from one company. Each of them brings real work they do every week and builds their own workflows on it with me, keeping ownership of the thinking while AI does the work around the work.",
   leaveHeading: "What your leaders leave with",
@@ -194,7 +247,7 @@ export const leadersWorkshop: WorkshopPageData = {
     "Their ideas, opinions, taste and creativity still theirs, with AI doing the work around the work.",
     "Nothing to switch: we set up beforehand in the AI tools your business already uses.",
   ],
-  format: "Half a day, hands-on. Up to 10 senior leaders from one company, senior leaders only. Virtual by default.",
+  format: "Half a day, hands-on. Up to 10 senior leaders from one company, senior leaders only. Virtual.",
   notePlaceholder: "How many senior leaders, rough timing, or anything you'd like me to know.",
   questions: [
     "Have your senior leaders been handed AI tools and told to get on with it, while their week still runs the way it did two years ago?",
@@ -203,13 +256,29 @@ export const leadersWorkshop: WorkshopPageData = {
   ],
   questionsClose:
     "If you nodded at any of those, this session is for you. I think senior leaders need to get properly hands-on with workflow automation, on their own work.",
-  proof:
-    "I use AI tools to run multiple businesses every day, from one chat with a team of bots around me. One routes the work, each business has a bot that owns it, and specialists handle writing, design, engineering, video, ads, invoices and meeting notes. Nothing important goes out unless I say yes. The lab uses the same idea with your leaders: AI takes the work around the work, and the thinking and the decisions stay with them.",
+  proof: [
+    SHARED_PROOF_LEAD,
+    "The lab uses the same idea with your leaders: AI takes the work around the work, and the thinking and the decisions stay with them.",
+  ],
+  testimonial: {
+    quote:
+      "Having Nic facilitate the session was invaluable, and allowed for the level of discussion that was required from the workshop for the day. Nic's questions and discussion triggers allowed the team to really interrogate where we are now rather just continue to assume that we're developing a strategy from a known starting point.",
+    name: "Elizabeth Bishop",
+    initials: "EB",
+  },
+  map: {
+    desktop: "/workshops/maps/team-workflow-upgrade-map.png",
+    mobile: "/workshops/maps/team-workflow-upgrade-map-mobile.png",
+    width: 1200,
+    height: 712,
+    alt: "Workflow map of the Senior Leaders AI Lab: five steps over half a day, and an example of what each leader brings, builds and keeps ownership of.",
+    caption: "Example map. Your leaders bring their own work on the day.",
+  },
   interruptLead: "This is not another AI workshop filled with generic prompts.",
-  interruptLines: ["This is not", "another AI", "workshop filled with", "generic prompts."],
   interruptBody:
     "I'm not presenting at your leaders. Each of them brings real work they do every week, and builds on it while I help. I'd rather your leaders leave with one workflow they actually use than ten ideas they never get to.",
   stepsHeading: "How the session runs",
+  duration: "Half a day · virtual",
   steps: [
     {
       title: "Setup before the day.",
@@ -245,7 +314,7 @@ export const leadersWorkshop: WorkshopPageData = {
           rest="who want up to 10 of their senior leaders building together."
         />
       </ul>
-      <p className="ws-body">
+      <p className="ws-follow">
         It isn&apos;t for a whole department or an all-hands; for a bigger room, the{" "}
         <WLink href={LUNCH_AND_LEARN_PATH}>lunch and learn</WLink> or a{" "}
         <WLink href={KEYNOTE_PATH}>keynote</WLink> is the better fit. For the CEO&apos;s own week, one to one, that&apos;s{" "}
@@ -281,9 +350,12 @@ export const leadersWorkshop: WorkshopPageData = {
   ],
   photo: "/v3/new/bio-team-10.jpg",
   photoAlt: "Nic Haralambous, portrait",
-  ctaTitle: "Senior Leaders AI Lab",
-  ctaLines: ["Senior Leaders", "AI Lab"],
-  ctaSubtitle: "Half a day, up to 10 senior leaders from one company.",
+  ctaTitle: "Get your senior leaders building with AI",
+  ctaPoints: [
+    "Half a day, hands-on, on their own work.",
+    "Up to 10 senior leaders from one company.",
+    "Virtual. Each leader leaves with a workflow running.",
+  ],
   stickyDetail: "Half a day, up to 10 senior leaders",
   stickyId: "buy-team-sticky",
 };
@@ -297,7 +369,7 @@ export const weekWorkshop: WorkshopPageData = {
     "A 90-minute virtual show-and-tell for up to 20 people. Your team sees how I work with AI every day, on real work.",
   socialTitle: "My week with AI | Nic Haralambous",
   jsonLd: grokWeekJsonLd(),
-  h1: "My week with AI",
+  h1: "Show your team how a real business runs on AI",
   subhead:
     "A 90-minute virtual show-and-tell for up to 20 people from your organisation. Your team sees how I work with AI every day, on my real work, and what's out there for them to do.",
   leaveHeading: "What your team will see",
@@ -307,7 +379,7 @@ export const weekWorkshop: WorkshopPageData = {
     "How I stay in control of what goes out.",
     "What your team could do with the same approach, before anyone builds anything of their own.",
   ],
-  format: "90 minutes. Up to 20 people, one organisation. Virtual by default.",
+  format: "90 minutes. Up to 20 people, one organisation. Virtual.",
   notePlaceholder: "How many people, rough timing, or anything you'd like me to know.",
   questions: [
     "Have you bought AI tools, run a few training sessions, and still can't point to a week of work that actually changed?",
@@ -316,12 +388,30 @@ export const weekWorkshop: WorkshopPageData = {
   ],
   questionsClose:
     "If you nodded at any of those, this session is for you. I think the quickest way to get a team moving is to show them what working with AI looks like when it's already in the business, not when it's still a slide.",
-  proof:
-    "I use AI tools to run multiple businesses every day, from one chat with a team of bots around me. One routes the work, each business has a bot that owns it, and specialists handle writing, design, engineering, video, ads, invoices and meeting notes. Nothing important goes out unless I say yes.",
+  proof: [
+    "I use AI tools to run multiple businesses every day, from one chat with a team of bots around me.",
+    "One routes the work, each business has a bot that owns it, and specialists handle writing, design, engineering, video, ads, invoices and meeting notes. Nothing important goes out unless I say yes.",
+  ],
+  testimonial: {
+    quote:
+      "Nic's talk was really well received by the team. Nic has the ability to deliver relateable, lasting lessons. The feedback across our business was super positive, and he left our team inspired.",
+    name: "Sean Riley",
+    role: "CEO, Ad Dynamo",
+    initials: "SR",
+  },
+  map: {
+    desktop: "/workshops/maps/my-week-with-ai-map.png",
+    mobile: "/workshops/maps/my-week-with-ai-map-mobile.png",
+    width: 1200,
+    height: 726,
+    alt: "Map of Nic's AI setup: one chat, a router bot, a bot per business and specialist bots, with nothing important going out without his yes, plus the five parts of the 90-minute session.",
+    caption: "My real setup, simplified.",
+  },
   interruptLead: "This is not another AI demo filled with prompts.",
   interruptBody:
     "Your people watch, ask questions and see my setup working. They leave with a clear picture of what's possible, and what they might build next, without building anything in the session.",
-  stepsHeading: "What we'll go through (90 minutes)",
+  stepsHeading: "What we'll go through",
+  duration: "90 minutes · virtual",
   steps: [
     {
       title: "Where you are.",
@@ -347,10 +437,12 @@ export const weekWorkshop: WorkshopPageData = {
   audienceHeading: "Who it's for",
   audience: (
     <>
-      <p className="ws-body">
-        Leadership teams and teams, up to 20 people from one organisation, who want to see real AI work in practice before anyone builds anything.
-      </p>
-      <p className="ws-body">
+      <ul className="ws-who ws-who-single">
+        <li>
+          Leadership teams and teams, up to 20 people from one organisation, who want to see real AI work in practice before anyone builds anything.
+        </li>
+      </ul>
+      <p className="ws-follow">
         It isn&apos;t for a group that wants to leave with their own workflows already built. That&apos;s the{" "}
         <WLink href={PATHS.team}>Senior Leaders AI Lab</WLink>.
       </p>
@@ -385,8 +477,12 @@ export const weekWorkshop: WorkshopPageData = {
   ],
   photo: "/v3/new/bio-week-09.jpg",
   photoAlt: "Nic Haralambous, portrait",
-  ctaTitle: "My week with AI",
-  ctaSubtitle: "90 minutes, up to 20 people, virtual by default.",
+  ctaTitle: "Show your team what working with AI looks like",
+  ctaPoints: [
+    "90 minutes, live, on my real work.",
+    "Up to 20 people from one organisation.",
+    "Virtual, with live Q&A at the end.",
+  ],
   stickyDetail: "90 minutes, up to 20 people",
   stickyId: "buy-my-week-sticky",
 };

@@ -44,7 +44,7 @@ export function teamWorkshopJsonLd() {
     name: "Senior Leaders AI Lab",
     serviceType: "Workshop",
     description:
-      "A hands-on, half-day workshop for up to 10 senior leaders from one company. Senior leaders only. Virtual by default.",
+      "A hands-on, half-day workshop for up to 10 senior leaders from one company. Senior leaders only. Virtual.",
     timeRequired: "half a day",
     url: pageUrl(PATHS.team),
     provider: PERSON,
@@ -58,7 +58,7 @@ export function executiveWorkshopJsonLd() {
     name: "The CEO AI Session",
     serviceType: "Workshop",
     description:
-      "Three hours, custom built for the CEO, with a briefing call first and a free seat for one exec. Virtual by default.",
+      "Three hours, custom built for the CEO, with a briefing call first and a free seat for one exec. Virtual.",
     timeRequired: "PT3H",
     url: pageUrl(PATHS.executive),
     provider: PERSON,
@@ -72,7 +72,7 @@ export function grokWeekJsonLd() {
     name: "My week with AI",
     serviceType: "Workshop",
     description:
-      "A 90-minute show-and-tell for up to 20 people. Virtual by default. Booked by enquiry.",
+      "A 90-minute show-and-tell for up to 20 people. Virtual. Booked by enquiry.",
     url: pageUrl(PATHS.grokWeek),
     provider: PERSON,
   };
