@@ -751,13 +751,24 @@
   align-items: center;
 }
 
-.v3.workshop-landing .ws-finale h2 {
+.v3.workshop-landing .ws-finale-copy > h2 {
   margin: 0 0 22px;
   max-width: 12em;
   font-size: 44px;
   line-height: 1.05;
   letter-spacing: -0.03em;
   color: #fff;
+}
+
+.v3.workshop-landing .ws-finale .ws-card h2 {
+  margin: 0 0 20px;
+  max-width: none;
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ws-ink);
 }
 
 .v3.workshop-landing .ws-cta-alt {
@@ -1150,9 +1161,14 @@
   }
 
   .v3.workshop-landing .ws-callout .ws-h,
-  .v3.workshop-landing .ws-finale h2,
+  .v3.workshop-landing .ws-finale-copy > h2,
   .v3.workshop-v4 .ws-unsure h2 {
     font-size: 32px;
+  }
+
+  .v3.workshop-landing .ws-finale .ws-card h2 {
+    font-size: 22px;
+    color: var(--ws-ink);
   }
 
   .v3.workshop-landing .ws-qs,

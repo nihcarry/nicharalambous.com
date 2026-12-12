@@ -135,6 +135,8 @@ test("workshop pages carry the new copy, cross-links and no banned phrasing", ()
   assert.match(copy, /relateable/);
   assert.match(copy, /Standard Bank/);
   assert.match(copy, /SXSW/);
+  assert.match(landing, /loading="eager"/);
+  assert.doesNotMatch(landing, /loading="lazy"/);
   assert.match(landing, /Read more from clients on the Wall of Love/);
   assert.match(landing, /WALL_OF_LOVE_URL/);
   assert.match(copy, /testimonial\.to\/nic-haralambous---speaker\/all/);

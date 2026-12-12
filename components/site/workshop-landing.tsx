@@ -38,7 +38,7 @@ function WorkflowMapFigure({ page }: { page: WorkshopPageData }) {
             width={page.map.width}
             height={page.map.height}
             alt={page.map.alt}
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
         </picture>
@@ -212,7 +212,7 @@ export function WorkshopLanding({ page }: { page: WorkshopPageData }) {
 
       <section className="ws-finale">
         <div className="wrap ws-finale-grid">
-          <div>
+          <div className="ws-finale-copy">
             <h2>{page.ctaTitle}</h2>
             <ul className="ws-points">
               {page.ctaPoints.map((item) => (
