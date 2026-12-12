@@ -117,6 +117,11 @@ test("workshop pages carry the new copy, cross-links and no banned phrasing", ()
   assert.match(copy, /What your leaders leave with/);
   assert.match(copy, /What your team will see/);
   assert.match(copy, /How the session runs/);
+  assert.equal(
+    ["This is not", "another AI", "workshop filled with", "generic prompts."].join(" "),
+    "This is not another AI workshop filled with generic prompts.",
+  );
+  assert.equal((copy.match(/workshop filled with/g) || []).length, 4);
   assert.match(copy, /What we'll go through \(90 minutes\)/);
   assert.match(copy, /Who it's for/);
   assert.match(copy, /Vodafone/);

@@ -94,7 +94,7 @@ export const ceoWorkshop: WorkshopPageData = {
   proof:
     "I use AI tools to run multiple businesses every day, from one chat with a team of bots around me. One routes the work, each business has a bot that owns it, and specialists handle writing, design, engineering, video, ads, invoices and meeting notes. Nothing important goes out unless I say yes. In this session I show you which of those practices hold up, and we put them to work on your week.",
   interruptLead: "This is not another AI workshop filled with generic prompts.",
-  interruptLines: ["This is not", "another AI", "workshop filled", "generic prompts."],
+  interruptLines: ["This is not", "another AI", "workshop filled with", "generic prompts."],
   interruptBody:
     "The three hours go on your week: your routines, your real work and the tools you already use. You'll leave motivated to build, and ready to swap the old ways of working for bolder, better ones.",
   stepsHeading: "How the session runs",
@@ -206,7 +206,7 @@ export const leadersWorkshop: WorkshopPageData = {
   proof:
     "I use AI tools to run multiple businesses every day, from one chat with a team of bots around me. One routes the work, each business has a bot that owns it, and specialists handle writing, design, engineering, video, ads, invoices and meeting notes. Nothing important goes out unless I say yes. The lab uses the same idea with your leaders: AI takes the work around the work, and the thinking and the decisions stay with them.",
   interruptLead: "This is not another AI workshop filled with generic prompts.",
-  interruptLines: ["This is not", "another AI", "workshop filled", "generic prompts."],
+  interruptLines: ["This is not", "another AI", "workshop filled with", "generic prompts."],
   interruptBody:
     "I'm not presenting at your leaders. Each of them brings real work they do every week, and builds on it while I help. I'd rather your leaders leave with one workflow they actually use than ten ideas they never get to.",
   stepsHeading: "How the session runs",
