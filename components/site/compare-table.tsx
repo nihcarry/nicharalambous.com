@@ -42,11 +42,7 @@ const ROWS: { label: string; cells: string[] }[] = [
   },
   {
     label: "Where",
-    cells: [
-      "Virtual by default. In person is possible, with travel extra.",
-      "Virtual by default; in person possible, travel extra",
-      "Virtual by default; in person possible, travel extra",
-    ],
+    cells: ["Virtual by default.", "Virtual by default.", "Virtual by default."],
   },
 ];
 
