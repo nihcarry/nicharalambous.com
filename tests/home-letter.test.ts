@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import {
   CLOSE_COPY,
@@ -7,11 +7,12 @@ import {
   HERO_COPY,
   HOME_DESCRIPTION,
   HOME_LINKS,
+  HOME_PHOTOS,
+  LETTER_COPY,
   LUNCH_COPY,
   NEWS_COPY,
   OFFERS_COPY,
   PRINCIPLES_COPY,
-  PROMISE_COPY,
   PROOF_COPY,
 } from "../lib/home-letter";
 import { LUNCH_AND_LEARN_PATH } from "../lib/lunch-and-learn";
@@ -37,7 +38,7 @@ function stringsIn(value: unknown, out: string[] = []): string[] {
 const COPY = stringsIn({
   HERO_COPY,
   HOME_DESCRIPTION,
-  PROMISE_COPY,
+  LETTER_COPY,
   PRINCIPLES_COPY,
   OFFERS_COPY,
   PROOF_COPY,
@@ -52,7 +53,7 @@ test("homepage has the nine How to Future sections", () => {
   const source = readFileSync("components/site/home-letter.tsx", "utf8");
   const sections = [
     ["top", HERO_COPY.titleA],
-    ["promise", PROMISE_COPY.title],
+    ["letter", LETTER_COPY.subject],
     ["principles", PRINCIPLES_COPY.title],
     ["offers", OFFERS_COPY.title],
     ["proof", PROOF_COPY.title],
@@ -104,7 +105,7 @@ test("homepage keynote is a virtual 45-minute session and names Vodafone", () =>
   assert.match(LUNCH_COPY.body, /€399 ex VAT/);
   assert.match(NEWS_COPY.body, /favourite/);
   assert.match(FACTS_COPY.note, /customised/);
-  assert.match(PROMISE_COPY.paragraphs[1], /optimising/);
+  assert.match(LETTER_COPY.paragraphs[1], /optimising/);
 });
 
 test("homepage buttons use the live intro call, enquiry paths and lunch booking", () => {
@@ -153,6 +154,62 @@ test("homepage newsletter posts through the existing Kit helper", () => {
   const page = readFileSync("app/page.tsx", "utf8");
   assert.match(page, /description: HOME_DESCRIPTION/);
   assert.match(page, /\/og\/home\.png/);
+});
+
+test("homepage restores the Letter A card above the six principles", () => {
+  const source = readFileSync("components/site/home-letter.tsx", "utf8");
+  const css = readFileSync("app/home-letter.css", "utf8");
+  const page = readFileSync("app/page.tsx", "utf8");
+  assert.equal(LETTER_COPY.greet, "Hello,");
+  assert.equal(LETTER_COPY.subject, "Get your team ready for whatever turns up.");
+  assert.equal(
+    LETTER_COPY.paragraphs[0],
+    "I've spent more than 20 years building technology businesses and I still can't tell you what comes next. AI is the wave in front of us today, but it won't be the last one. The businesses that are thriving have teams that are curious, own their work, take action, experiment and are rewarded for going deeper not faster. Those qualities keep working whatever the technology turns out to be.",
+  );
+  assert.equal(
+    LETTER_COPY.paragraphs[1],
+    "AI has every team in the world optimising for speed. Great, now everyone (including your competitors) is going faster. The differentiator is no longer speed but depth of knowledge, human opinion, taste and high agency.",
+  );
+  assert.equal(
+    LETTER_COPY.highlight,
+    "High trust, low process teams, incentivised to do their best work, are how your business pulls ahead.",
+  );
+  assert.equal(
+    LETTER_COPY.closing,
+    "Below are the six principles I start with when I work with leadership teams.",
+  );
+  assert.equal(LETTER_COPY.signature, "Nic");
+  assert.equal(LETTER_COPY.name, "Nic Haralambous");
+  assert.equal(HOME_PHOTOS.face, "/v3/new/nic-1722-chip.jpg");
+  assert.equal(existsSync("public/v3/new/nic-1722-chip.jpg"), true);
+
+  const letterAt = source.indexOf('id="letter"');
+  const principlesAt = source.indexOf('id="principles"');
+  assert.ok(letterAt > source.indexOf('id="top"'));
+  assert.ok(principlesAt > letterAt);
+  assert.match(source, /className="letter letter-a/);
+  assert.match(source, /className="sheet"/);
+  assert.match(source, /className="greet"/);
+  assert.match(source, /className="subj"/);
+  assert.match(source, /<mark>\{LETTER_COPY\.highlight\}<\/mark>/);
+  assert.match(source, /className="script"/);
+  assert.match(source, /className="pname"/);
+  assert.match(source, /className="seal"/);
+  assert.doesNotMatch(source, /id="promise"|PROMISE_COPY|className="sec promise"/);
+
+  const faceAt = source.indexOf('className="face"');
+  const faceTag = source.slice(source.lastIndexOf("<img", faceAt), source.indexOf("/>", faceAt));
+  assert.match(faceTag, /HOME_PHOTOS\.face/);
+  assert.match(faceTag, /loading="eager"/);
+  assert.match(faceTag, /decoding="sync"/);
+  assert.doesNotMatch(faceTag, /loading="lazy"|data-src/);
+
+  assert.match(css, /#home-letter \.letter-a \.sheet/);
+  assert.match(css, /#home-letter \.letter-a mark/);
+  assert.match(css, /#home-letter \.sign \.face/);
+  assert.match(css, /--script:/);
+  assert.match(page, /Mrs_Saint_Delafield/);
+  assert.match(page, /--font-signature/);
 });
 
 test("homepage copy has no em dashes and never says quietly", () => {

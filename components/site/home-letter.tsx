@@ -8,11 +8,11 @@ import {
   HERO_COPY,
   HOME_LINKS,
   HOME_PHOTOS,
+  LETTER_COPY,
   LUNCH_COPY,
   NEWS_COPY,
   OFFERS_COPY,
   PRINCIPLES_COPY,
-  PROMISE_COPY,
   PROOF_COPY,
 } from "@/lib/home-letter";
 
@@ -60,13 +60,50 @@ export function HomeLetter({ fontClassName }: { fontClassName: string }) {
         </div>
       </section>
 
-      <section className="sec promise p-pen" id="promise" aria-labelledby="promise-h">
+      <section className="letter letter-a p-envelope" id="letter" aria-labelledby="letter-h">
         <div className="wrap">
-          <h2 id="promise-h">{PROMISE_COPY.title}</h2>
-          <div className="prose">
-            {PROMISE_COPY.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+          <div className="stack">
+            <article className="sheet">
+              <img
+                className="seal"
+                src={HOME_PHOTOS.seal}
+                alt=""
+                width={34}
+                height={34}
+                loading="eager"
+                decoding="sync"
+              />
+              <p className="greet">{LETTER_COPY.greet}</p>
+              <h2 className="subj" id="letter-h">
+                {LETTER_COPY.subject}
+              </h2>
+              <div className="body">
+                {LETTER_COPY.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                <p>
+                  <mark>{LETTER_COPY.highlight}</mark>
+                </p>
+                <p>{LETTER_COPY.closing}</p>
+              </div>
+              <div className="sign">
+                <img
+                  className="face"
+                  src={HOME_PHOTOS.face}
+                  alt={HOME_PHOTOS.faceAlt}
+                  width={320}
+                  height={320}
+                  loading="eager"
+                  decoding="sync"
+                />
+                <div>
+                  <span className="script" aria-hidden="true">
+                    {LETTER_COPY.signature}
+                  </span>
+                  <div className="pname">{LETTER_COPY.name}</div>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Newsreader } from "next/font/google";
+import { Mrs_Saint_Delafield, Newsreader } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { HomeLetter } from "@/components/site/home-letter";
 import { HOME_DESCRIPTION } from "@/lib/home-letter";
@@ -11,6 +11,14 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-newsreader",
+  adjustFontFallback: false,
+});
+
+const signature = Mrs_Saint_Delafield({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-signature",
   adjustFontFallback: false,
 });
 
@@ -37,7 +45,7 @@ export default function HomePage() {
     <>
       <link rel="preload" as="image" href="/v3/nic-hero-4-hd.webp" fetchPriority="high" />
       <JsonLd data={organizationJsonLd()} />
-      <HomeLetter fontClassName={newsreader.variable} />
+      <HomeLetter fontClassName={`${newsreader.variable} ${signature.variable}`} />
     </>
   );
 }

@@ -24,8 +24,11 @@ export const HOME_PHOTOS = {
   heroWidth: 682,
   heroHeight: 1024,
   heroAlt: "Nic Haralambous speaking, one hand held out",
+  /** Face chip on the Letter A card. */
   face: "/v3/new/nic-1722-chip.jpg",
   faceAlt: "Nic Haralambous",
+  /** Monogram on the letter sheet. */
+  seal: "/favicon.svg",
   bio: "/v3/new/bio-exec-07.jpg",
   bioAlt: "Nic Haralambous with his arms crossed",
 } as const;
@@ -44,13 +47,18 @@ export const HERO_COPY = {
 
 export const HOME_DESCRIPTION = `${HERO_COPY.titleA} ${HERO_COPY.titleB} ${HERO_COPY.subhead}`;
 
-export const PROMISE_COPY = {
-  title: "Get your team ready for whatever turns up",
+export const LETTER_COPY = {
+  greet: "Hello,",
+  subject: "Get your team ready for whatever turns up.",
   paragraphs: [
     "I've spent more than 20 years building technology businesses and I still can't tell you what comes next. AI is the wave in front of us today, but it won't be the last one. The businesses that are thriving have teams that are curious, own their work, take action, experiment and are rewarded for going deeper not faster. Those qualities keep working whatever the technology turns out to be.",
     "AI has every team in the world optimising for speed. Great, now everyone (including your competitors) is going faster. The differentiator is no longer speed but depth of knowledge, human opinion, taste and high agency.",
-    "High trust, low process teams, incentivised to do their best work, are how your business pulls ahead.",
   ],
+  highlight:
+    "High trust, low process teams, incentivised to do their best work, are how your business pulls ahead.",
+  closing: "Below are the six principles I start with when I work with leadership teams.",
+  signature: "Nic",
+  name: "Nic Haralambous",
 } as const;
 
 export const PRINCIPLES_COPY = {

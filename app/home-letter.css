@@ -5,6 +5,7 @@
 
 #home-letter {
   --letter: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --script: var(--font-signature), "Mrs Saint Delafield", cursive;
   font-size: 17px;
   line-height: 1.55;
   background: var(--paper);
@@ -242,10 +243,191 @@
   mask-image: linear-gradient(#000 72%, #0000 98%);
 }
 
-/* Promise */
-#home-letter .promise .prose p:last-child {
-  font-weight: 650;
-  color: var(--ink);
+/* Letter A card */
+#home-letter .letter {
+  position: relative;
+  background-color: var(--paper);
+}
+
+#home-letter .letter::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20px;
+  background: linear-gradient(to bottom, transparent, var(--paper) 65%);
+  border-bottom: 1px solid #16181d;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#home-letter .letter .body p {
+  font-family: var(--letter);
+  font-weight: 400;
+  font-optical-sizing: auto;
+}
+
+#home-letter .sign {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+#home-letter .sign .face {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  flex: none;
+  max-width: none;
+}
+
+#home-letter .sign .script {
+  font-family: var(--script);
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+#home-letter .sign .pname {
+  font: 600 15px/1.2 var(--sans);
+  letter-spacing: -0.005em;
+}
+
+#home-letter .letter-a {
+  padding: 104px 0 120px;
+  overflow-x: clip;
+}
+
+#home-letter .letter-a .stack {
+  max-width: 780px;
+  margin: 0 auto;
+  position: relative;
+}
+
+#home-letter .letter-a .stack::before,
+#home-letter .letter-a .stack::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f8f4e9;
+  box-shadow: 0 10px 24px -14px rgba(60, 45, 15, 0.45);
+  z-index: 0;
+}
+
+#home-letter .letter-a .stack::before {
+  transform: rotate(-1.3deg);
+}
+
+#home-letter .letter-a .stack::after {
+  transform: rotate(0.9deg);
+  background: #faf6ec;
+}
+
+#home-letter .letter-a .sheet {
+  position: relative;
+  z-index: 1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(80, 60, 20, 0) 0,
+      rgba(80, 60, 20, 0) 33%,
+      rgba(80, 60, 20, 0.035) 33.2%,
+      rgba(80, 60, 20, 0) 34.6%,
+      rgba(80, 60, 20, 0) 66%,
+      rgba(80, 60, 20, 0.035) 66.2%,
+      rgba(80, 60, 20, 0) 67.6%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .15 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    #fdfaf2;
+  padding: 72px 84px 64px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.7) inset,
+    0 2px 4px rgba(60, 45, 15, 0.1),
+    0 30px 60px -28px rgba(60, 45, 15, 0.5);
+}
+
+#home-letter .letter-a .seal {
+  position: absolute;
+  top: 34px;
+  right: 40px;
+  width: 34px;
+  height: 34px;
+  opacity: 0.9;
+}
+
+#home-letter .letter-a .greet {
+  font-family: var(--letter);
+  font-style: italic;
+  font-size: 26px;
+  line-height: 1.2;
+  color: #2a251b;
+}
+
+#home-letter .letter-a .subj {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.2;
+  margin: 22px 0 34px;
+  color: #16181d;
+  text-wrap: balance;
+}
+
+#home-letter .letter-a .subj em {
+  color: var(--blue);
+}
+
+#home-letter .letter-a .body p {
+  font-size: 21px;
+  line-height: 1.68;
+  color: #272319;
+  margin: 0 0 1.15em;
+}
+
+#home-letter .letter-a mark {
+  background: linear-gradient(
+    transparent 52%,
+    rgba(255, 214, 102, 0.65) 52%,
+    rgba(255, 214, 102, 0.65) 92%,
+    transparent 92%
+  );
+  color: inherit;
+  padding: 0 0.06em;
+}
+
+#home-letter .letter-a .sign {
+  margin-top: 46px;
+  padding-top: 34px;
+  border-top: 1px solid rgba(60, 45, 15, 0.16);
+}
+
+#home-letter .letter-a .sign .face {
+  box-shadow:
+    0 0 0 3px #fdfaf2,
+    0 0 0 4px rgba(60, 45, 15, 0.2);
+}
+
+#home-letter .letter-a .sign .script {
+  font-size: 84px;
+  color: #14110c;
+  transform: rotate(-3deg);
+  transform-origin: left bottom;
+  display: block;
+  margin: -6px 0 0 -4px;
+}
+
+#home-letter .letter-a .sign .pname {
+  color: #5a5242;
+  margin-top: 2px;
+}
+
+#home-letter .letter-a .ps {
+  margin-top: 30px;
+}
+
+#home-letter .letter-a .ps .tlink {
+  font-size: 16px;
+  color: var(--blue);
 }
 
 /* Principles and offers */
@@ -684,6 +866,49 @@
 
   #home-letter .sec {
     padding: 36px 0;
+  }
+
+  #home-letter .letter-a {
+    padding: 56px 0 72px;
+  }
+
+  #home-letter .letter-a .wrap {
+    padding: 0 14px;
+  }
+
+  #home-letter .letter-a .sheet {
+    padding: 44px 24px 40px;
+  }
+
+  #home-letter .letter-a .seal {
+    top: 20px;
+    right: 20px;
+    width: 28px;
+    height: 28px;
+  }
+
+  #home-letter .letter-a .greet {
+    font-size: 22px;
+  }
+
+  #home-letter .letter-a .body p {
+    font-size: 18px;
+    line-height: 1.64;
+  }
+
+  #home-letter .letter-a .sign {
+    gap: 16px;
+    margin-top: 34px;
+    padding-top: 26px;
+  }
+
+  #home-letter .letter-a .sign .face {
+    width: 56px;
+    height: 56px;
+  }
+
+  #home-letter .letter-a .sign .script {
+    font-size: 62px;
   }
 
   #home-letter .hero .copy {
