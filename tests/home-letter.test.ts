@@ -88,7 +88,15 @@ test("homepage has the nine How to Future sections", () => {
 test("homepage keynote is a virtual 45-minute session and names Vodafone", () => {
   assert.equal(FACTS_COPY.rows[0].format, "How to Future (keynote)");
   assert.equal(FACTS_COPY.rows[0].length, "45 minutes, including Q&A");
-  assert.equal(FACTS_COPY.rows[0].where, "Virtual");
+  assert.deepEqual(
+    FACTS_COPY.rows.map((row) => row.where),
+    ["Virtual", "Virtual", "Virtual", "Virtual"],
+  );
+  assert.deepEqual(
+    FACTS_COPY.rows.slice(1).map((row) => row.format),
+    ["The CEO AI Session", "Senior Leaders AI Lab", "My week with AI"],
+  );
+  assert.doesNotMatch(readFileSync("lib/home-letter.ts", "utf8"), /in person|travel/i);
   assert.match(OFFERS_COPY.items[0].body, /Virtual, 45 minutes including Q&A/);
   assert.match(PROOF_COPY.p2, /16 years/);
   assert.match(PROOF_COPY.p2, /Vodafone/);
