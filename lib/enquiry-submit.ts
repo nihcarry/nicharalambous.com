@@ -19,6 +19,7 @@ export const ENQUIRY_SLOW_ACK_MS = 2000;
 const MAILTO_FIELDS = [
   ["interest_label", "Interest"],
   ["interest", "Interest code"],
+  ["workshop", "Workshop"],
   ["format", "Format"],
   ["organisation", "Organisation"],
   ["session", "Session"],

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { CompareTable } from "@/components/site/compare-table";
-import { EnquireButton, IntroCallLink } from "@/components/site/checkout-cta";
+import { IntroCallLink } from "@/components/site/checkout-cta";
 import { WorkflowMap } from "@/components/site/workflow-map";
 import { StickyBookBar } from "@/components/site/sticky-book";
 import { breadcrumbJsonLd } from "@/lib/metadata";
@@ -74,7 +74,7 @@ export default function WorkshopsPage() {
               <em>AI</em> workshops
             </h1>
             <p className="say">
-              Three sessions. My week with AI, the Senior Leaders AI Lab and The CEO AI Session. Virtual by default. In person is possible, with travel extra.
+              Three sessions. My week with AI, the Senior Leaders AI Lab and The CEO AI Session. Virtual by default.
             </p>
             <div className="acts" style={{ marginTop: 8 }}>
               <a className="btn btn-wrap" href="#formats">
@@ -99,7 +99,9 @@ export default function WorkshopsPage() {
                 <li>One to one, plus one exec free</li>
                 <li>Virtual by default</li>
               </ul>
-              <EnquireButton id="buy-exec-hub" offer="exec" />
+              <a id="buy-exec-hub" className="btn btn-wrap" href="/workshops/executive-workflow-upgrade#enquire">
+                Enquire about the workshop
+              </a>
               <a className="quiet-link fmt-see" href="/workshops/executive-workflow-upgrade">
                 See the session
               </a>
@@ -113,7 +115,9 @@ export default function WorkshopsPage() {
                 <li>Up to 20 people</li>
                 <li>Virtual by default</li>
               </ul>
-              <EnquireButton id="buy-my-week-hub" offer="my-week" />
+              <a id="buy-my-week-hub" className="btn btn-wrap" href="/workshops/my-week-with-ai#enquire">
+                Enquire about the workshop
+              </a>
               <a className="quiet-link fmt-see" href="/workshops/my-week-with-ai">
                 See the session
               </a>
@@ -126,7 +130,9 @@ export default function WorkshopsPage() {
                 <li>Up to 10 senior leaders from one company</li>
                 <li>Virtual by default</li>
               </ul>
-              <EnquireButton id="buy-team-hub" offer="team" />
+              <a id="buy-team-hub" className="btn btn-wrap" href="/workshops/team-workflow-upgrade#enquire">
+                Enquire about the workshop
+              </a>
               <a className="quiet-link fmt-see" href="/workshops/team-workflow-upgrade">
                 See the session
               </a>
