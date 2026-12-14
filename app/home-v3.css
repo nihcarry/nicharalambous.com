@@ -707,7 +707,7 @@ body:has(#home-v3) .consent {
   gap: 10px;
   min-height: 222px;
   padding: 12px 0 8px;
-  border-top: 1px solid #3a3a3a;
+  border-top: 1px solid #f2f1ec;
 }
 
 .book tbody th,
@@ -1343,7 +1343,7 @@ body:has(#home-v3) .consent {
     padding: 14px 16px 14px 0;
     text-align: left;
     vertical-align: middle;
-    border-top: 1px solid #3a3a3a;
+    border-top: 1px solid #f2f1ec;
   }
 
   .book thead th {
