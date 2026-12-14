@@ -498,11 +498,6 @@
   color: #fff !important;
 }
 
-.v3.p-quill.v3-pass .news.band-cobalt .typer {
-  background: var(--chalk);
-  padding: 8px;
-}
-
 .v3.p-quill.v3-pass .closing.band-chalk,
 .v3.v3-pass .closing.band-chalk,
 .v3.v3-pass .closing.band-chalk :is(h2, .lead) {
