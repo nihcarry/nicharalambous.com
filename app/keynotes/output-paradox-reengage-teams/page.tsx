@@ -185,10 +185,7 @@ export default function OutputParadoxPage() {
                         alt={`${step.label}, step ${index + 1} of the Apathy Arch`}
                         loading="lazy"
                       />
-                      <span
-                        className="mono"
-                        style={step.highlight ? { color: "var(--blue)" } : undefined}
-                      >
+                      <span className="mono">
                         {step.step}
                       </span>
                       <h3>{step.label}</h3>

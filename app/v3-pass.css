@@ -7,8 +7,11 @@
 
 .v3-pass h1,
 .v3-pass h2,
-.v3-pass h3 {
-  font-family: var(--font-inter), "NH Geist Fallback", sans-serif;
+.v3-pass h3,
+.v3.human-edge.v3-pass h1,
+.v3.human-edge.v3-pass h2,
+.v3.human-edge.v3-pass h3 {
+  font-family: var(--font-inter), "NH Geist Fallback", sans-serif !important;
   font-weight: 900;
   text-wrap: balance;
 }
@@ -41,6 +44,37 @@
 .v3.human-edge.v3-pass .band-chalk li,
 .v3.human-edge.v3-pass .band-chalk .big {
   color: var(--ink) !important;
+}
+
+.v3.human-edge.v3-pass .band-chalk .pull em {
+  color: var(--cobalt) !important;
+}
+
+.v3.human-edge.v3-pass .band-cobalt .cover-n,
+.v3.human-edge.v3-pass .band-cobalt .arch .mono,
+.v3.human-edge.v3-pass .band-cobalt .shifts .n,
+.v3.human-edge.v3-pass .band-cobalt .leaves .mono {
+  color: var(--yellow) !important;
+}
+
+.v3.human-edge.v3-pass .band-cobalt .leaves,
+.v3.human-edge.v3-pass .band-cobalt .leaves div {
+  color: #fff !important;
+  border-top-color: #f2f1ec;
+}
+
+.v3.human-edge.v3-pass .band-cobalt .nums span {
+  color: var(--chalk) !important;
+}
+
+.v3.human-edge.v3-pass .band-cobalt .nums {
+  border-top-color: #f2f1ec;
+}
+
+.v3.human-edge.v3-pass .enq .enq-note,
+.v3.human-edge.v3-pass .enq .hp,
+.v3.human-edge.v3-pass .enq .hp label {
+  color: var(--chalk) !important;
 }
 
 .v3.human-edge.v3-pass .band-cobalt .edge-q::before {
@@ -134,8 +168,13 @@
   color: var(--ink);
 }
 
-@media (max-width: 700px) {
-  .v3-pass .band-cobalt .td-grid li + li {
-    border-top: 1px solid #f2f1ec;
+@media (max-width: 767px) {
+  .v3-pass .top .lead a,
+  .v3-pass .micro a {
+    display: inline-block;
+    padding: 10px 0;
+    line-height: 24px;
+    min-height: 44px;
+    box-sizing: border-box;
   }
 }
