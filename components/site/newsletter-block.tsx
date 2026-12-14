@@ -2,6 +2,7 @@
 
 import { useId, useState, type FormEvent } from "react";
 import { subscribeToKit } from "@/lib/kit";
+import { keepLastPair } from "@/lib/keep-last-pair";
 
 export function NewsletterBlock({
   heading = "I write to you every week",
@@ -35,7 +36,7 @@ export function NewsletterBlock({
     <section className={`news pd-envelope${className ? ` ${className}` : ""}`} id="newsletter">
       <div className="wrap grid">
         <div>
-          <h2>{heading}</h2>
+          <h2>{keepLastPair(heading)}</h2>
           <p className="lead">
             Every week I&apos;ll send you my three favourite things from the week and at least one idea that I can&apos;t stop thinking about.
           </p>

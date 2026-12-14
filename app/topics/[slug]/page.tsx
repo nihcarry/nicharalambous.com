@@ -28,6 +28,7 @@ import { ClosingCta } from "@/components/site/closing-cta";
 import { JsonLd } from "@/components/json-ld";
 import { PortableText } from "@/components/portable-text";
 import { collectionPageJsonLd } from "@/lib/metadata";
+import { keepLastPair } from "@/lib/keep-last-pair";
 import { isRetiredKeynote } from "@/lib/site";
 import "../../v3-pass.css";
 
@@ -156,8 +157,8 @@ export default async function TopicHubPage({
             {topic.title}
           </h1>
           <TopicChips active={slug} />
-          <p className="prose-col mt-4 text-lg leading-relaxed text-brand-600">
-            {topic.oneSentenceSummary}
+          <p className="prose-col mt-4 text-lg leading-relaxed">
+            {keepLastPair(topic.oneSentenceSummary)}
           </p>
         </div>
       </section>
@@ -250,7 +251,7 @@ export default async function TopicHubPage({
       <section className="band-cobalt">
         <div className="wrap">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="text-sm font-medium text-brand-500">
+          <span className="on-band text-sm font-medium">
             All topics:
           </span>
           {ALL_TOPIC_SLUGS.filter((t) => t.slug !== slug).map((t) => (

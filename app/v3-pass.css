@@ -552,6 +552,21 @@
   color: var(--ink) !important;
 }
 
+.v3.v3-pass .band-cobalt .biz-card,
+.v3.v3-pass .band-cobalt .biz-card :is(h3, p) {
+  color: var(--ink) !important;
+}
+
+.v3-inner.v3-pass .band-cobalt .on-band,
+.v3-inner.v3-pass .band-cobalt .on-band span {
+  color: #fff !important;
+}
+
+.v3.v3-pass .faq summary {
+  min-height: 44px;
+  align-items: center;
+}
+
 .v3.v3-pass .media-chips button,
 .v3.v3-pass .tag {
   min-height: 44px;

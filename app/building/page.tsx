@@ -252,8 +252,8 @@ function BusinessCard({ business, variant }: BusinessCardProps) {
     ? "text-base font-extrabold tracking-tight uppercase text-brand-700"
     : "text-lg font-extrabold tracking-tight uppercase text-brand-900";
   const cardClassName = deadpool
-    ? "border border-[#d8d1c2] bg-[#fbf9f4] p-4"
-    : "flex h-full flex-col overflow-hidden border border-[#d8d1c2] bg-[#fbf9f4]";
+    ? "biz-card border border-[#d8d1c2] bg-[#fbf9f4] p-4"
+    : "biz-card flex h-full flex-col overflow-hidden border border-[#d8d1c2] bg-[#fbf9f4]";
 
   const statusBadge = active ? (
     <span className="shrink-0 bg-accent-100 px-2.5 py-0.5 text-sm font-semibold text-accent-600">Active</span>

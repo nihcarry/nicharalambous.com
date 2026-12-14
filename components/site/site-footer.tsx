@@ -2,6 +2,25 @@
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { FOOTER_BLURB, FOOTER_COLUMNS } from "@/lib/home-v3";
 
+const KEEP_LAST_PAIR = new Set([
+  "Book a virtual keynote",
+  "No Bull Ship (8 weeks)",
+  "Accountability business coaching",
+]);
+
+function linkLabel(label: string) {
+  if (!KEEP_LAST_PAIR.has(label)) return label;
+  const last = label.lastIndexOf(" ");
+  const prev = label.lastIndexOf(" ", last - 1);
+  if (prev < 0) return <span className="keep-pair">{label}</span>;
+  return (
+    <>
+      {label.slice(0, prev + 1)}
+      <span className="keep-pair">{label.slice(prev + 1)}</span>
+    </>
+  );
+}
+
 function FootLinks({ links }: { links: (typeof FOOTER_COLUMNS)[number]["links"] }) {
   return (
     <ul>
@@ -11,7 +30,7 @@ function FootLinks({ links }: { links: (typeof FOOTER_COLUMNS)[number]["links"] 
             href={link.href}
             {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
-            {link.label}
+            {linkLabel(link.label)}
           </a>
         </li>
       ))}

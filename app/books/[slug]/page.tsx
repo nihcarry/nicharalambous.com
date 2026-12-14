@@ -168,7 +168,7 @@ export default async function BookPage({
             {book.subtitle && (
               <p className="mt-2 text-lg text-brand-500">{book.subtitle}</p>
             )}
-            <div className="mt-4 flex flex-wrap gap-4 text-sm text-brand-400">
+            <div className="on-band mt-4 flex flex-wrap gap-4 text-sm">
               <span>By Nic Haralambous</span>
               {book.publishedYear && (
                 <span>Published {book.publishedYear}</span>
