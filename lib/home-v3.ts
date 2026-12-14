@@ -1,0 +1,134 @@
+/**
+ * V3 homepage copy and link targets.
+ * Visible copy is word for word from the design handoff (SPEC.md).
+ */
+import { LUNCH_AND_LEARN_PATH } from "@/lib/lunch-and-learn";
+import { OUTPUT_PARADOX_PATH, SOCIAL } from "@/lib/site";
+
+/**
+ * Current homepage primary CTA (`talk-home-hero` in the letter layout)
+ * goes to /contact. Every enquire and availability button uses that target.
+ */
+export const ENQUIRE_HREF = "/contact";
+
+export const KEYNOTE_HREF = OUTPUT_PARADOX_PATH;
+
+export const NAV_LINKS = [
+  { href: OUTPUT_PARADOX_PATH, label: "Keynotes" },
+  { href: "/workshops", label: "Workshops" },
+  { href: "/coaching", label: "Coaching" },
+  { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
+] as const;
+
+export const SPEAKER_REEL_HREF = "https://www.youtube.com/watch?v=aQ6UsPH4wKk";
+export const TEDX_HREF = "https://www.youtube.com/watch?v=SopFDmbznws";
+
+export const STATS = [
+  { value: "4", line1: "Business", line2: "Exits" },
+  { value: "3", line1: "Books", line2: "Published" },
+  { value: "20+", line1: "Years", line2: "Building" },
+  { value: "16+", line1: "Years", line2: "Speaking" },
+] as const;
+
+export const PRINCIPLES = [
+  { num: "01", name: "Friction" },
+  { num: "02", name: "High agency" },
+  { num: "03", name: "Radical ownership" },
+  { num: "04", name: "Incentives" },
+  { num: "05", name: "Data" },
+  { num: "06", name: "Experimentation" },
+] as const;
+
+/** Non-breaking spaces keep "CEO or team" on one line. */
+export const BOOKING_TITLE = "Booking me for your CEO\u00A0or\u00A0team?";
+
+export const BOOKING_LEAD = "Send an enquiry and I reply within 1 business day.";
+
+export const BOOKING_COLUMNS = ["Format", "Length", "Who it is for", "Where"] as const;
+
+export const BOOKING_ROWS = [
+  ["How to Future (keynote)", "45 minutes, including Q&A", "C-suite and leadership teams", "Virtual"],
+  ["The CEO AI Session", "3 hours, after a briefing call", "The CEO, plus one exec free", "Virtual"],
+  ["Senior Leaders AI Lab", "Half a day, hands-on", "Up to 10 senior leaders from one company", "Virtual"],
+  ["My week with AI", "90 minutes", "Up to 20 people", "Virtual"],
+] as const;
+
+export const BOOKING_NOTE =
+  "Keynotes include a pre-engagement alignment call, optional Q&A and an optional recording (licensing included), and are customised to your needs.";
+
+export const QUOTE =
+  "\u201cNic's talk was really well received by the team. Nic has the ability to deliver relateable, lasting lessons. The feedback across our business was super positive, and he left our team inspired.\u201d";
+
+export const QUOTE_BY = "Sean Riley, CEO, Ad Dynamo";
+
+/** Non-breaking space keeps the last two words together. */
+export const ROOM_TITLE = "What happened in the\u00A0room";
+
+/** Non-breaking space keeps "big idea" together. */
+export const NEWS_TITLE = "Three good things and one big\u00A0idea";
+
+export const NEWS_BODY =
+  "Every week I share my three favourite things from the week, hand-picked by me. Then I write about at least one idea that I can't stop thinking about.";
+
+export const NEWS_ITEMS = [
+  "Things I found on YouTube, X and around the web that made me stop and smile",
+  "Handmade music videos, pointless browser toys and gadgets that are odd and useful",
+  "At least one idea from my week, like high standards or why a bit of friction is good for you",
+] as const;
+
+export const NEWS_BUTTON = "Send it to me";
+export const NEWS_PLACEHOLDER = "Email address";
+export const NEWS_SENDING = "Sending";
+export const NEWS_THANKS = "Thanks, you are in.";
+
+export const FOOTER_BLURB =
+  "Keynote speaker, entrepreneur and author. Four startup exits, three books and more than 20 years of building technology businesses.";
+
+type FootLink = { href: string; label: string; external?: boolean };
+
+export const FOOTER_COLUMNS: { title: string; links: readonly FootLink[] }[] = [
+  {
+    title: "Keynotes",
+    links: [
+      { href: OUTPUT_PARADOX_PATH, label: "How to Future" },
+      { href: LUNCH_AND_LEARN_PATH, label: "Virtual lunch and learn" },
+      { href: "/contact?interest=keynote", label: "Book a virtual keynote" },
+      { href: ENQUIRE_HREF, label: "Enquire" },
+    ],
+  },
+  {
+    title: "Workshops",
+    links: [
+      { href: "/workshops/my-week-with-ai", label: "My week" },
+      { href: "/workshops/team-workflow-upgrade", label: "Team" },
+      { href: "/workshops/executive-workflow-upgrade", label: "Exec" },
+      { href: "/workshops", label: "All workshops" },
+    ],
+  },
+  {
+    title: "Coaching",
+    links: [
+      { href: SOCIAL.nobullship, label: "No Bull Ship (8 weeks)", external: true },
+      { href: "/coaching", label: "Accountability business coaching" },
+    ],
+  },
+  {
+    title: "Content",
+    links: [
+      { href: "/#newsletter", label: "Newsletter" },
+      { href: SOCIAL.youtube, label: "YouTube", external: true },
+      { href: "/blog", label: "Blog" },
+      { href: "/books", label: "Books" },
+      { href: "/media", label: "Media" },
+    ],
+  },
+  {
+    title: "Elsewhere",
+    links: [
+      { href: SOCIAL.linkedin, label: "LinkedIn", external: true },
+      { href: SOCIAL.youtube, label: "YouTube", external: true },
+      { href: SOCIAL.x, label: "X", external: true },
+    ],
+  },
+];

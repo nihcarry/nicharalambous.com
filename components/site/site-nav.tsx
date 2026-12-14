@@ -57,6 +57,12 @@ function isAbout(pathname: string) {
 
 export function SiteNav() {
   const pathname = usePathname() || "/";
+  if (pathname === "/") return null;
+  return <SiteNavMenu />;
+}
+
+function SiteNavMenu() {
+  const pathname = usePathname() || "/";
   const menuId = useId();
   const keynotesId = useId();
   const workshopsId = useId();

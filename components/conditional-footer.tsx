@@ -1,11 +1,14 @@
+"use client";
+
 /**
- * ConditionalFooter — renders the site Footer on all pages except the homepage.
- *
- * On the homepage ("/"), the footer content is rendered as the final slide
- * inside the SlideDeck instead, so we hide the global Footer to avoid duplication.
+ * Renders the shared footer on every page except the homepage.
+ * The homepage draws its own V3 footer so the rest of the site stays as it is.
  */
+import { usePathname } from "next/navigation";
 import { Footer } from "@/components/footer";
 
 export function ConditionalFooter() {
+  const pathname = usePathname() || "/";
+  if (pathname === "/") return null;
   return <Footer />;
 }
