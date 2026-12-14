@@ -11,9 +11,10 @@ import {
   NEWS_BUTTON,
   NEWS_ITEMS,
   NEWS_TITLE,
+  PRINCIPLES,
   QUOTE,
-  SPEAKER_REEL_HREF,
-  TEDX_HREF,
+  SPEAKER_REEL_ID,
+  TEDX_ID,
 } from "../lib/home-v3";
 
 const HOME_FILES = [
@@ -21,6 +22,8 @@ const HOME_FILES = [
   "components/site/home-v3.tsx",
   "components/site/home-v3-nav.tsx",
   "components/site/home-v3-newsletter.tsx",
+  "components/site/home-v3-principles.tsx",
+  "components/site/home-v3-videos.tsx",
   "app/home-v3.css",
   "app/page.tsx",
 ];
@@ -50,15 +53,40 @@ test("homepage enquire and availability buttons use the current contact target",
   assert.match(page, /id="watch"/);
 });
 
-test("homepage video tiles and keynote link use the chosen targets", () => {
-  assert.equal(SPEAKER_REEL_HREF, "https://www.youtube.com/watch?v=aQ6UsPH4wKk");
-  assert.equal(TEDX_HREF, "https://www.youtube.com/watch?v=SopFDmbznws");
+test("homepage video tiles play in the tile and the keynote link stays", () => {
+  assert.equal(SPEAKER_REEL_ID, "aQ6UsPH4wKk");
+  assert.equal(TEDX_ID, "SopFDmbznws");
+  const videos = readFileSync("components/site/home-v3-videos.tsx", "utf8");
+  assert.match(videos, /youtube-nocookie\.com\/embed\/\$\{tile\.id\}\?autoplay=1/);
+  assert.match(videos, /allow="autoplay; encrypted-media; picture-in-picture; fullscreen"/);
+  assert.match(videos, /allowFullScreen/);
+  assert.match(videos, /useState\(false\)/);
+  assert.doesNotMatch(videos, /iframe_api|youtube\.com\/watch/);
   const page = readFileSync("components/site/home-v3.tsx", "utf8");
-  assert.match(page, /SPEAKER_REEL_HREF/);
-  assert.match(page, /TEDX_HREF/);
-  assert.match(page, /target="_blank"/);
+  assert.match(page, /HomeV3Videos/);
   assert.match(page, /href=\{KEYNOTE_HREF\}/);
   assert.match(page, /See the keynote/);
+  assert.doesNotMatch(page, /SPEAKER_REEL_HREF|TEDX_HREF/);
+});
+
+test("principles open from the live homepage descriptions", () => {
+  const source = readFileSync("components/site/home-v3-principles.tsx", "utf8");
+  assert.match(source, /aria-expanded=\{isOpen\}/);
+  assert.match(source, /aria-controls=\{panelId\}/);
+  assert.match(source, /type="button"/);
+  assert.match(source, /new Set\(\)/);
+  assert.equal(PRINCIPLES.length, 6);
+  assert.equal(
+    PRINCIPLES[0].body,
+    "Make the repetitive work easier, and keep the friction where learning happens, because focused friction leads to deeper understanding.",
+  );
+  assert.equal(
+    PRINCIPLES[5].body,
+    "Small bets, short cycles and permission to be wrong, so curiosity becomes a practice and trying something new is safe enough to do often.",
+  );
+  for (const item of PRINCIPLES) {
+    assert.equal(item.body.length > 0, true, item.name);
+  }
 });
 
 test("homepage newsletter posts through the existing Kit helper", () => {

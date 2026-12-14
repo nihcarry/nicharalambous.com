@@ -3,6 +3,8 @@ import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { HomeV3Nav } from "@/components/site/home-v3-nav";
 import { HomeV3Newsletter } from "@/components/site/home-v3-newsletter";
+import { HomeV3Principles } from "@/components/site/home-v3-principles";
+import { HomeV3Videos } from "@/components/site/home-v3-videos";
 import {
   BOOKING_COLUMNS,
   BOOKING_LEAD,
@@ -16,13 +18,10 @@ import {
   NEWS_BODY,
   NEWS_ITEMS,
   NEWS_TITLE,
-  PRINCIPLES,
   QUOTE,
   QUOTE_BY,
   ROOM_TITLE,
-  SPEAKER_REEL_HREF,
   STATS,
-  TEDX_HREF,
 } from "@/lib/home-v3";
 
 const inter = Inter({
@@ -163,41 +162,11 @@ export function HomeV3() {
             <img className="arrow-m" src={`${ICON}/arrow-up-right-mobile.svg`} alt="" width={14} height={14} />
           </a>
         </div>
-        <ol className="principle-list">
-          {PRINCIPLES.map((item) => (
-            <li key={item.num}>
-              <span className="idx">{item.num}</span>
-              <span className="pname">{item.name}</span>
-              <img className="plus-d" src={`${ICON}/plus-desktop-26.svg`} alt="" width={26} height={26} />
-              <img className="plus-m" src={`${ICON}/plus-mobile-18.svg`} alt="" width={18} height={18} />
-            </li>
-          ))}
-        </ol>
+        <HomeV3Principles />
       </section>
 
       <section className="watch-row" id="watch" aria-label="Watch Nic speak">
-        <a
-          className="tile tile-reel"
-          href={SPEAKER_REEL_HREF}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <picture>
-            <source media="(max-width: 1199px)" srcSet={`${ICON}/video-tile-mobile-speaker-reel-2x.webp`} />
-            <img
-              src={`${ICON}/video-tile-desktop-speaker-reel-2x.webp`}
-              alt="Speaker reel"
-              width={840}
-              height={844}
-            />
-          </picture>
-        </a>
-        <a className="tile tile-tedx" href={TEDX_HREF} target="_blank" rel="noopener noreferrer">
-          <picture>
-            <source media="(max-width: 1199px)" srcSet={`${ICON}/video-tile-mobile-tedx-2x.webp`} />
-            <img src={`${ICON}/video-tile-desktop-tedx-2x.webp`} alt="TEDxCapeTown talk" width={690} height={844} />
-          </picture>
-        </a>
+        <HomeV3Videos />
         <div className="statement">
           <p>
             I&apos;ve been

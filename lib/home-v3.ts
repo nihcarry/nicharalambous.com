@@ -31,14 +31,46 @@ export const STATS = [
   { value: "16+", line1: "Years", line2: "Speaking" },
 ] as const;
 
+/**
+ * Principle descriptions are the live homepage copy, word for word:
+ * https://www.nicharalambous.com/
+ * The How to Future keynote page does not list these six descriptions.
+ */
 export const PRINCIPLES = [
-  { num: "01", name: "Friction" },
-  { num: "02", name: "High agency" },
-  { num: "03", name: "Radical ownership" },
-  { num: "04", name: "Incentives" },
-  { num: "05", name: "Data" },
-  { num: "06", name: "Experimentation" },
+  {
+    num: "01",
+    name: "Friction",
+    body: "Make the repetitive work easier, and keep the friction where learning happens, because focused friction leads to deeper understanding.",
+  },
+  {
+    num: "02",
+    name: "High agency",
+    body: "Give your people the trust and the room to uncover the problems, decide on the best path forward and the confidence to move without waiting for permission.",
+  },
+  {
+    num: "03",
+    name: "Radical ownership",
+    body: "Nobody is waiting on others and your team is filled with people who own their own roadmap, deadlines, standards and everything in between. Strong opinions loosely held but quickly actioned. Nobody passes the buck, shifts blame or dodges responsibility.",
+  },
+  {
+    num: "04",
+    name: "Incentives",
+    body: "If you judge a fish by its ability to climb a tree it will always feel like a failure. Teams are set up to fail because leadership incentivises one outcome while hoping for a different outcome and judging people on an entirely separate output. Set the appropriate incentives and watch your team win.",
+  },
+  {
+    num: "05",
+    name: "Data",
+    body: "The numbers you track decide what your team pays attention to, so choose ones that reflect depth and outcomes that actually serve your customers, not only speed.",
+  },
+  {
+    num: "06",
+    name: "Experimentation",
+    body: "Small bets, short cycles and permission to be wrong, so curiosity becomes a practice and trying something new is safe enough to do often.",
+  },
 ] as const;
+
+export const SPEAKER_REEL_ID = "aQ6UsPH4wKk";
+export const TEDX_ID = "SopFDmbznws";
 
 /** Non-breaking spaces keep "CEO or team" on one line. */
 export const BOOKING_TITLE = "Booking me for your CEO\u00A0or\u00A0team?";

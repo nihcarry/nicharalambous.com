@@ -463,11 +463,31 @@ body:has(#home-v3) .consent {
 }
 
 .principle-list li {
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+.principle-list .principle-row {
   display: flex;
   align-items: center;
+  width: 100%;
   height: 58px;
+  margin: 0;
   padding: 0 4px;
+  border: 0;
   border-top: 3px solid var(--ink);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+}
+
+.principle-list .principle-row:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: -3px;
 }
 
 .principle-list .idx {
@@ -494,6 +514,31 @@ body:has(#home-v3) .consent {
   flex: none;
 }
 
+.principle-list .sign {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--ink);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.principle-panel {
+  padding: 0 8px 16px 48px;
+}
+
+.principle-panel p {
+  margin: 0;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
 /* Video and story */
 
 .watch-row {
@@ -504,8 +549,32 @@ body:has(#home-v3) .consent {
 
 .watch-row .tile {
   display: block;
+  width: 100%;
   height: 260px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
+  border: 0;
+  background: var(--dark);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  appearance: none;
+}
+
+.watch-row .tile:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: -3px;
+}
+
+.watch-row .tile picture,
+.watch-row .tile iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .watch-row .tile img {
@@ -1150,9 +1219,23 @@ body:has(#home-v3) .consent {
     height: 24px;
   }
 
-  .principle-list li {
+  .principle-list .principle-row {
     height: 70px;
     padding: 0 1px 0 11px;
+  }
+
+  .principle-list .sign {
+    width: 26px;
+    height: 26px;
+    font-size: 32px;
+  }
+
+  .principle-panel {
+    padding: 0 16px 18px 108px;
+  }
+
+  .principle-panel p {
+    font-size: 18px;
   }
 
   .principle-list .idx {
