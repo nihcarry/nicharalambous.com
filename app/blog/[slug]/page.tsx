@@ -369,7 +369,7 @@ export default async function BlogPostPage({
         </section>
       )}
 
-      <section className="band-chalk">
+      <section className="keynote-promo band-cobalt">
         <div className="wrap">
           <div className="prose-col">
             <ContextualCta relatedKeynote={post.relatedKeynote} />
@@ -377,7 +377,7 @@ export default async function BlogPostPage({
         </div>
       </section>
 
-      <NewsletterBlock className="band-cobalt" />
+      <NewsletterBlock className="band-chalk" />
     </div>
   );
 }
