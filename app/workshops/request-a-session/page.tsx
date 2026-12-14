@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/json-ld";
 import { SessionRequestForm } from "@/components/site/session-request-form";
 import { breadcrumbJsonLd } from "@/lib/metadata";
 import { PATHS } from "@/lib/offers";
+import "../../v3-pass.css";
 
 const PATH = "/workshops/request-a-session";
 const URL = `https://www.nicharalambous.com${PATH}`;
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function RequestSessionPage() {
   return (
-    <div className="v3" data-no-orphan-opt-out="true">
+    <div className="v3 v3-pass" data-no-orphan-opt-out="true">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -29,7 +30,7 @@ export default function RequestSessionPage() {
           { name: "Request a session", path: PATH },
         ])}
       />
-      <section className="top pd-envelope">
+      <section className="top pd-envelope band-cobalt">
         <div className="wrap">
           <h1>
             Request a <em>session</em>
@@ -39,7 +40,7 @@ export default function RequestSessionPage() {
           </p>
         </div>
       </section>
-      <section className="main">
+      <section className="main band-chalk">
         <div className="wrap">
           <aside className="side">
             <div className="card">

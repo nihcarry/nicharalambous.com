@@ -5,8 +5,10 @@ import { subscribeToKit } from "@/lib/kit";
 
 export function NewsletterBlock({
   heading = "I write to you every week",
+  className = "",
 }: {
   heading?: string;
+  className?: string;
 }) {
   const reactId = useId();
   const [firstName, setFirstName] = useState("");
@@ -30,7 +32,7 @@ export function NewsletterBlock({
   }
 
   return (
-    <section className="news pd-envelope" id="newsletter">
+    <section className={`news pd-envelope${className ? ` ${className}` : ""}`} id="newsletter">
       <div className="wrap grid">
         <div>
           <h2>{heading}</h2>

@@ -4,6 +4,7 @@ import { EnquireButton, IntroCallLink, enquireHref } from "@/components/site/che
 import { StickyBookBar } from "@/components/site/sticky-book";
 import { breadcrumbJsonLd } from "@/lib/metadata";
 import { PATHS, coachingJsonLd } from "@/lib/offers";
+import "../v3-pass.css";
 
 const PATH = PATHS.coaching;
 const URL = `https://www.nicharalambous.com${PATH}`;
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function CoachingPage() {
   return (
-    <div className="v3 has-sticky" data-no-orphan-opt-out="true">
+    <div className="v3 has-sticky v3-pass" data-no-orphan-opt-out="true">
       <JsonLd data={coachingJsonLd()} />
       <JsonLd
         data={breadcrumbJsonLd([
@@ -31,7 +32,7 @@ export default function CoachingPage() {
           { name: "Accountability business coaching", path: PATH },
         ])}
       />
-      <section className="hero op pd-spotlight">
+      <section className="hero op pd-spotlight band-cobalt">
         <div className="glow" aria-hidden="true" />
         <div className="wrap">
           <div className="copy">
@@ -83,7 +84,7 @@ export default function CoachingPage() {
           </div>
         </div>
       </section>
-      <div className="ip pd-calendar">
+      <div className="ip pd-calendar band-chalk">
         <div className="wrap">
           <span>
             <b>If the monthly fee isn&apos;t possible right now,</b> you can apply for pay-what-you-can-afford coaching instead.
@@ -93,7 +94,7 @@ export default function CoachingPage() {
           </a>
         </div>
       </div>
-      <section className="p-pen">
+      <section className="p-pen band-cobalt">
         <div className="wrap body-copy">
           <p className="lead">
             I think the hard part of running a business is rarely knowing what to do next. It&apos;s doing it, week after week, when nobody is checking and the urgent stuff keeps pushing the important stuff to next month.
@@ -109,7 +110,7 @@ export default function CoachingPage() {
           </p>
         </div>
       </section>
-      <section className="p-lightbulb" style={{ background: "var(--paper2)", borderTop: "1px solid #D8D1C2" }}>
+      <section className="p-lightbulb band-chalk" style={{ borderTop: "1px solid #D8D1C2" }}>
         <div className="wrap">
           <h2 style={{ margin: "20px 0 0" }}>What&apos;s included</h2>
           <div className="incl">
@@ -132,7 +133,7 @@ export default function CoachingPage() {
           </div>
         </div>
       </section>
-      <section className="p-pen">
+      <section className="p-pen band-cobalt">
         <div className="wrap">
           <h2 style={{ margin: "20px 0 22px" }}>Who it&apos;s for</h2>
           <p className="body">
@@ -140,7 +141,7 @@ export default function CoachingPage() {
           </p>
         </div>
       </section>
-      <section className="p-pen" style={{ background: "var(--paper2)", borderTop: "1px solid #D8D1C2" }}>
+      <section className="p-pen band-chalk" style={{ borderTop: "1px solid #D8D1C2" }}>
         <div className="wrap">
           <h2 style={{ margin: "20px 0 0" }}>FAQ</h2>
           <div className="faq">
@@ -157,7 +158,7 @@ export default function CoachingPage() {
           </div>
         </div>
       </section>
-      <section className="p-pen" id="pwyca" style={{ background: "var(--paper2)", borderTop: "1px solid #D8D1C2" }}>
+      <section className="p-pen band-cobalt" id="pwyca" style={{ borderTop: "1px solid #D8D1C2" }}>
         <div className="wrap">
           <article className="plain-card">
             <h2 style={{ fontSize: 22 }}>Pay What You Can Afford</h2>
@@ -173,7 +174,7 @@ export default function CoachingPage() {
           </article>
         </div>
       </section>
-      <section className="p-person">
+      <section className="p-person band-chalk">
         <div className="wrap bio">
           <div className="pic">
             <img src="/v3/new/bio-coach-11.jpg" alt="Nic Haralambous, portrait" width={1000} height={1250} />
@@ -205,7 +206,7 @@ export default function CoachingPage() {
           </div>
         </div>
       </section>
-      <section className="dark pd-cta">
+      <section className="dark pd-cta band-cobalt">
         <div className="wrap">
           <div className="final op">
             <img className="px pxf op" src="/v3/px/Nic_Ancient_greece_16bit.png" alt="" width={226} height={280} />

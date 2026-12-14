@@ -39,7 +39,7 @@ export function BlogFeed({
     <>
       {prev ? <link rel="prev" href={prev} /> : null}
       {next ? <link rel="next" href={next} /> : null}
-      <section>
+      <section className="band-cobalt">
         <div className="wrap">
           <h1>Blog</h1>
           <p className="lead">
@@ -52,7 +52,7 @@ export function BlogFeed({
         </div>
       </section>
       {latest ? (
-        <section>
+        <section className="band-chalk">
           <div className="wrap">
             <h2>Latest</h2>
             <a className="feature-card" href={`/blog/${latest.slug}`}>
@@ -75,7 +75,7 @@ export function BlogFeed({
           </div>
         </section>
       ) : null}
-      <section>
+      <section className={latest ? "band-cobalt" : "band-chalk"}>
         <div className="wrap">
           {cards.length > 0 ? (
             <div className="post-grid">
@@ -88,8 +88,8 @@ export function BlogFeed({
           ) : null}
         </div>
       </section>
-      {cards.length > 0 ? <NewsletterBlock /> : null}
-      <section>
+      {cards.length > 0 ? <NewsletterBlock className={latest ? "band-chalk" : "band-cobalt"} /> : null}
+      <section className={latest ? "band-cobalt" : "band-chalk"}>
         <div className="wrap">
           {second.length > 0 ? (
             <div className="post-grid">
