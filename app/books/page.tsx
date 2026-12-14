@@ -97,7 +97,7 @@ export default async function BooksPage() {
       <ClosingCta
         className="pd-envelope"
         heading="Want Nic at your next event?"
-        copy="Virtual keynotes for conferences, corporate events, team offsites, and webinars. 45 minutes, including Q&A."
+        copy="Virtual keynotes for conferences, corporate events, team sessions, and webinars. 45 minutes, including Q&A."
         primaryHref={OUTPUT_PARADOX_PATH}
         primaryLabel="See the keynote"
         secondaryHref="/contact?interest=keynote"

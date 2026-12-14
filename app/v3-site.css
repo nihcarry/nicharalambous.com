@@ -502,13 +502,7 @@ select {
   font-family: var(--font-inter), sans-serif;
 }
 
-.v3 .lead,
-.v3 .say,
-.v3 .sub,
-.v3 .final-sub,
-.v3 .dek,
-.v3 .ws-sub,
-.v3 .ws-body,
-.v3 .prose-col p {
+p,
+li {
   text-wrap: pretty;
 }
