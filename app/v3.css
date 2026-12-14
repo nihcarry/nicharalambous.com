@@ -16,9 +16,9 @@
   --blue: #2563eb;
   --blue2: #7fa4ff;
   --nbs: #dc2828;
-  --serif: var(--font-unbounded, "NH Unbounded Fallback"), sans-serif;
-  --sans: var(--font-geist, "NH Geist Fallback"), sans-serif;
-  --mono: var(--font-geist-mono, "NH Geist Mono Fallback"), ui-monospace, monospace;
+  --serif: var(--font-inter), sans-serif;
+  --sans: var(--font-inter), sans-serif;
+  --mono: var(--font-plex), ui-monospace, monospace;
 }
 
 .v3 {
@@ -86,15 +86,16 @@
 .v3 h1,
 .v3 h2,
 .v3 h3 {
-  font-family: var(--serif);
-  font-weight: 700;
-  letter-spacing: -0.015em;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.03em;
   line-height: 1.08;
+  text-wrap: pretty;
 }
 
 .v3 h1 {
-  font-weight: 800;
-  letter-spacing: -0.018em;
+  font-weight: 900;
+  letter-spacing: -0.03em;
   line-height: 1.06;
   font-size: clamp(36px, 5vw, 63px);
 }
@@ -103,7 +104,7 @@
   font-size: 42px;
 }
 
-/* Geist for nav, chips, buttons, and card titles. Unbounded is the display face. */
+/* Inter for UI. Inter Black for headings. Plex for small labels and numbers. */
 .site-nav .wm,
 .site-footer .wm,
 .v3 .card h2:not(.side-title),
@@ -4769,7 +4770,7 @@ html.fullshot .sticky-book{display:none!important}
 
 /* Workshop v4. Hero names break on a set line. Closing titles do the same only on a phone. */
 .v3.workshop-v4 :is(h1, h2, h3) {
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .v3 .hero.op h1.session-name {
@@ -4855,7 +4856,7 @@ html.fullshot .sticky-book{display:none!important}
   font-size: 42px;
   margin: 0;
   max-width: 19ch;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .v3 .checkout .lead {
@@ -4937,7 +4938,7 @@ html.fullshot .sticky-book{display:none!important}
 .v3 .checkout .get h3,
 .v3 .checkout .after h3 {
   width: 100%;
-  text-wrap: balance;
+  text-wrap: pretty;
   font-family: var(--serif);
   font-weight: 700;
   font-size: 24px;

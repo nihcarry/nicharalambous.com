@@ -11,6 +11,8 @@ interface RelatedPost {
   estimatedReadTime: number | null;
 }
 
+import { keepLastPair } from "@/lib/keep-last-pair";
+
 interface RelatedPostsProps {
   posts: RelatedPost[];
   className?: string;
@@ -42,7 +44,7 @@ export function RelatedPosts({ posts, className = "" }: RelatedPostsProps) {
           return (
             <a key={post._id} href={`/blog/${post.slug}`}>
               {meta ? <span className="meta">{meta}</span> : null}
-              <h3>{post.title}</h3>
+              <h3>{keepLastPair(post.title)}</h3>
               {post.excerpt ? <p>{post.excerpt}</p> : null}
             </a>
           );

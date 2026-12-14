@@ -120,7 +120,7 @@ export const HUMAN_EDGE_COVERS = {
       },
       {
         number: "02",
-        heading: "Fix placement, not performance",
+        heading: "Fix placement, not\u00A0performance",
         body: "Most disengagement isn't a person problem. It's a seat problem.",
       },
       {

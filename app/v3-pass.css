@@ -2,7 +2,7 @@
 .v3-pass {
   background: var(--chalk);
   color: var(--ink);
-  font-family: var(--font-inter), "NH Geist Fallback", sans-serif;
+  font-family: var(--font-inter), sans-serif;
 }
 
 .v3-pass h1,
@@ -11,9 +11,9 @@
 .v3.human-edge.v3-pass h1,
 .v3.human-edge.v3-pass h2,
 .v3.human-edge.v3-pass h3 {
-  font-family: var(--font-inter), "NH Geist Fallback", sans-serif !important;
+  font-family: var(--font-inter), sans-serif !important;
   font-weight: 900;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .v3-pass .band-cobalt {
@@ -211,7 +211,7 @@
   border-radius: 0;
   background: var(--yellow);
   color: var(--ink);
-  font-family: var(--font-inter), "NH Geist Fallback", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 700;
   font-size: 18px;
   line-height: 1.2;
@@ -573,10 +573,10 @@
 
 .v3.blog-post.v3-pass .prose-col :is(h1, h2, h3, h4),
 .v3.blog-post.v3-pass .prose-imported :is(h1, h2, h3, h4) {
-  font-family: var(--font-inter), "NH Geist Fallback", sans-serif !important;
+  font-family: var(--font-inter), sans-serif !important;
   font-weight: 900 !important;
   color: var(--ink) !important;
-  text-wrap: balance;
+  text-wrap: pretty;
   line-height: 1.2;
 }
 

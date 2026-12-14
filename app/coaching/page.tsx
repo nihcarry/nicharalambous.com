@@ -37,7 +37,7 @@ export default function CoachingPage() {
         <div className="wrap">
           <div className="copy">
             <h1 className="long">
-              Accountability <em>coaching</em> for business leaders
+              Accountability <em>coaching</em> for business&nbsp;leaders
             </h1>
             <p className="say">
               Two 60-minute calls a month with me, plus ongoing accountability and chat support in between.
@@ -45,7 +45,7 @@ export default function CoachingPage() {
             <div className="book" id="book">
               <div className="row">
                 <div>
-                  <h2>Accountability business coaching</h2>
+                  <h2>Accountability business&nbsp;coaching</h2>
                   <p>A sounding board for the decisions in your business, and someone who asks whether you did what you said you would.</p>
                 </div>
                 <div className="price">
@@ -210,7 +210,7 @@ export default function CoachingPage() {
         <div className="wrap">
           <div className="final op">
             <img className="px pxf op" src="/v3/px/Nic_Ancient_greece_16bit.png" alt="" width={226} height={280} />
-            <h2>Accountability business coaching</h2>
+            <h2>Accountability business&nbsp;coaching</h2>
             <p className="final-sub">Two calls a month, plus chat in between.</p>
             <div className="acts" style={{ justifyContent: "center", marginTop: 32 }}>
               <EnquireButton id="buy-coaching-final" offer="coaching" />

@@ -1,4 +1,5 @@
 import type { BlogPostListItem } from "@/lib/sanity/queries";
+import { keepLastPair } from "@/lib/keep-last-pair";
 import { BLOG_PAGE_SIZE, blogPagePath } from "@/lib/blog-index";
 import { NewsletterBlock } from "@/components/site/newsletter-block";
 import { TopicChips } from "@/components/site/topic-chips";
@@ -68,7 +69,7 @@ export function BlogFeed({
               )}
               <span>
                 {metaLine(latest) ? <span className="meta">{metaLine(latest)}</span> : null}
-                <h3>{latest.title}</h3>
+                <h3>{keepLastPair(latest.title)}</h3>
                 {latest.excerpt ? <p>{latest.excerpt}</p> : null}
               </span>
             </a>
@@ -127,7 +128,7 @@ function PostCard({ post }: { post: BlogPostListItem }) {
   const topic = post.topics?.[0];
   return (
     <a className="post-card" href={`/blog/${post.slug}`}>
-      <h3>{post.title}</h3>
+      <h3>{keepLastPair(post.title)}</h3>
       {post.excerpt ? <p>{post.excerpt}</p> : null}
       <span className="meta">
         {topic ? topic.title : "Blog"}

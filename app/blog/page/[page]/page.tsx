@@ -72,7 +72,7 @@ export default async function BlogPaged({
       <BlogFeed posts={posts} page={page} pageCount={pageCount} />
       <ClosingCta
         className="pd-quill band-cobalt"
-        heading="Want these ideas as a keynote?"
+        heading="Want these ideas as a&nbsp;keynote?"
         copy="The ideas on this blog come alive in Nic's virtual keynotes. 45 minutes, including Q&A. Real stories, actionable frameworks, tailored to your team."
         primaryHref={OUTPUT_PARADOX_PATH}
         primaryLabel="See the keynote"

@@ -164,7 +164,7 @@ export function BlogList({ posts, topics }: BlogListProps) {
                 {post.title}
               </h2>
               {post.excerpt && (
-                <p className="mt-3 flex-1 font-mono text-sm leading-relaxed text-brand-600">
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-600">
                   {post.excerpt}
                 </p>
               )}

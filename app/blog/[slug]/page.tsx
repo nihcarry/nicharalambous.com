@@ -48,6 +48,7 @@ import {
   rawHtmlToPlainText,
   splitLeadingRawHtmlH1,
 } from "@/lib/blog/split-leading-heading";
+import { keepLastPair } from "@/lib/keep-last-pair";
 import "../../v3-pass.css";
 
 const OUTPUT_PARADOX_PATH = "/keynotes/output-paradox-reengage-teams";
@@ -203,7 +204,7 @@ export default async function BlogPostPage({
         <div className="wrap">
         <header>
           <h1>
-            {post.title}
+            {keepLastPair(post.title)}
           </h1>
 
           <div className="article-meta">

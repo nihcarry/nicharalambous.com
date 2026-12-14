@@ -177,7 +177,7 @@ export default async function BusinessesPage() {
                 <p className="mt-1 font-mono text-sm uppercase tracking-[0.16em] text-brand-500">
                   {getHostname(build.url)}
                 </p>
-                <p className="mt-2 flex-1 font-mono text-sm leading-snug text-brand-600">
+                <p className="mt-2 flex-1 text-sm leading-snug text-brand-600">
                   {build.summary}
                 </p>
                 <div className="mt-3 flex justify-end">
@@ -295,7 +295,7 @@ function BusinessCard({ business, variant }: BusinessCardProps) {
           <p className="mt-1 font-mono text-sm text-brand-500">{business.role}</p>
         )}
         {business.description && (
-          <p className="mt-3 flex-1 font-mono text-sm leading-relaxed text-brand-600">
+          <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-600">
             {business.description}
           </p>
         )}

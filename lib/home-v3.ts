@@ -115,7 +115,7 @@ export const NEWS_SENDING = "Sending";
 export const NEWS_THANKS = "Thanks, you are in.";
 
 export const FOOTER_BLURB =
-  "Keynote speaker, entrepreneur and author. Four startup exits, three books and more than 20 years of building technology businesses.";
+  "Keynote speaker, entrepreneur and author. Four startup exits, three books and more than 20 years of building technology\u00A0businesses.";
 
 type FootLink = { href: string; label: string; external?: boolean };
 

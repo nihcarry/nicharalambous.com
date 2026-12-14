@@ -205,13 +205,7 @@ function keepHeroFontPreload(html, heroUrls) {
 }
 
 function uniqueFontNames(css) {
-  return css
-    .replaceAll(/(?<!NH )Geist Mono Fallback/g, "NH Geist Mono Fallback")
-    .replaceAll(/(?<!NH )Geist Mono/g, "NH Geist Mono")
-    .replaceAll(/(?<!NH )Geist Fallback/g, "NH Geist Fallback")
-    .replaceAll(/(?<!NH )"Geist"/g, '"NH Geist"')
-    .replaceAll(/(?<!NH )font-family:Geist/g, "font-family:NH Geist")
-    .replaceAll(/(?<!NH )font-family: Geist/g, "font-family:NH Geist");
+  return css;
 }
 
 async function cssFiles(dir) {

@@ -30,7 +30,7 @@ export default function AboutPage() {
       <section className="band-cobalt">
         <div className="wrap about-hero">
           <div>
-            <h1>I am Nic Haralambous</h1>
+            <h1>I am Nic&nbsp;Haralambous</h1>
             <p className="lead">
               I am a keynote speaker, entrepreneur, product builder, and best-selling author. I have been building businesses since I was 16. I have had 4 exits, and I have spent more than 20 years learning lessons through failure and success.
             </p>
@@ -64,7 +64,7 @@ export default function AboutPage() {
             , coaching, or building products.
           </p>
           <blockquote style={{ margin: "36px 0", paddingLeft: 18, borderLeft: "4px solid var(--blue)" }}>
-            <p style={{ fontFamily: "var(--serif)", fontSize: 32, lineHeight: 1.15, color: "var(--text)" }}>
+            <p style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 32, lineHeight: 1.15, color: "var(--text)" }}>
               &ldquo;Plan in decades. Think in years. Work in months. Live in days.&rdquo;
             </p>
             <p className="meta">Nic Haralambous</p>

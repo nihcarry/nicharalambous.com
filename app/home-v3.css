@@ -28,7 +28,7 @@ body:has(#home-v3) .consent {
   --field: #8a8a84;
   background: var(--chalk);
   color: var(--ink);
-  font-family: var(--font-inter), "NH Geist Fallback", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   overflow-x: clip;
 }
 
@@ -41,7 +41,7 @@ body:has(#home-v3) .consent {
 #home-v3 h1,
 #home-v3 h2,
 #home-v3 h3 {
-  font-family: var(--font-inter), "NH Geist Fallback", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 900;
   text-wrap: wrap;
 }
@@ -285,7 +285,7 @@ body:has(#home-v3) .consent {
   gap: 6px;
   min-height: 44px;
   color: var(--ink);
-  font-family: var(--font-geist), "NH Geist Fallback", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 700;
   font-size: 17px;
   line-height: 1;

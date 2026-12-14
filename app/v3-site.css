@@ -15,7 +15,7 @@
 .home-foot,
 .v3-btn,
 .v3-display {
-  font-family: var(--font-inter), "NH Geist Fallback", sans-serif;
+  font-family: var(--font-inter), sans-serif;
 }
 
 .home-nav {
@@ -73,7 +73,11 @@
 
 .v3-display {
   font-weight: 900;
-  text-wrap: balance;
+  text-wrap: pretty;
+}
+
+.home-foot p {
+  text-wrap: pretty;
 }
 
 .v3-divide > * + * {
@@ -323,7 +327,7 @@
   border: 0;
   background: transparent;
   color: var(--foot);
-  font-family: var(--font-inter), "NH Geist Fallback", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 400;
   font-size: 15px;
   line-height: 1.45;
@@ -477,4 +481,34 @@
     align-items: center;
   }
 
+}
+
+/* Sitewide type: Inter Black headings, Inter body, Plex only on .mono labels. */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-inter), sans-serif !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-inter), sans-serif;
+}
+
+.v3 .lead,
+.v3 .say,
+.v3 .sub,
+.v3 .final-sub,
+.v3 .dek,
+.v3 .ws-sub,
+.v3 .ws-body,
+.v3 .prose-col p {
+  text-wrap: pretty;
 }
