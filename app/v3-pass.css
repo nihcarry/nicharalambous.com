@@ -362,6 +362,11 @@
   border-color: var(--ink);
 }
 
+.v3.workshop-landing.v3-pass .ws-proof .ws-h {
+  text-wrap: pretty;
+  max-width: 9.2em;
+}
+
 .v3.workshop-landing.v3-pass .ws-rule {
   background: var(--yellow);
 }
