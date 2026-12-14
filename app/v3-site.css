@@ -457,11 +457,16 @@
   }
 
   .home-foot .foot-col a,
-  .home-foot .cookie-settings,
-  .legal a,
-  .legal .cookie-settings {
+  .home-foot .cookie-settings {
     display: inline;
     min-height: 0;
+  }
+
+  .legal a,
+  .legal .cookie-settings {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .home-foot li + li {

@@ -700,6 +700,11 @@ html[data-nh-consent] .consent {
 }
 
 .consent a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  box-sizing: border-box;
   color: #c5cad6;
   text-decoration: underline;
   text-underline-offset: 2px;

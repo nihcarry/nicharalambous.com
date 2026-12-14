@@ -148,7 +148,7 @@ export const HUMAN_EDGE_COVERS = {
       },
       {
         number: "04",
-        text: "One change your team can make in the room, before the applause stops",
+        text: "One change your team can make in the room, before the call ends",
       },
     ],
   },

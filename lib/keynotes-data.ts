@@ -39,7 +39,7 @@ export const KEYNOTE_SLIDES: KeynoteSlideData[] = [
       "A clear read on what your organisation actually rewards, versus what it says it values",
       "A map of where your people sit on the Apathy Arch, and why that's a structure problem, not a performance one",
       "A working model for turning curiosity into action, without waiting for permission",
-      "One change your team can make in the room, before the applause stops",
+      "One change your team can make in the room, before the call ends",
     ],
     keyTakeawaysLabel: "What your team leaves with:",
     closingLine:

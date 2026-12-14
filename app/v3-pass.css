@@ -71,10 +71,90 @@
   border-top-color: #f2f1ec;
 }
 
+/* Dark pixel art on the cobalt Apathy Trap band. Labels stay below, on cobalt. */
+.v3.human-edge.v3-pass .covers .arch img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 88px;
+  padding: 8px 6px;
+  background: var(--chalk);
+}
+
+.v3.human-edge.v3-pass .enquire .enq-head p,
+.v3.human-edge.v3-pass .enquire .quiet-link {
+  color: var(--ink) !important;
+}
+
+.v3.human-edge.v3-pass .enq,
+.v3.human-edge.v3-pass .enq-done {
+  background: #fbf9f4;
+  border: 1px solid #d8d1c2;
+  color: var(--ink);
+  box-shadow: 0 30px 60px rgba(10, 12, 16, 0.12);
+}
+
+.v3.human-edge.v3-pass .enq legend,
+.v3.human-edge.v3-pass .enq label.l,
 .v3.human-edge.v3-pass .enq .enq-note,
-.v3.human-edge.v3-pass .enq .hp,
-.v3.human-edge.v3-pass .enq .hp label {
-  color: var(--chalk) !important;
+.v3.human-edge.v3-pass .enq-done h3,
+.v3.human-edge.v3-pass .enq-done p,
+.v3.human-edge.v3-pass .enq .enq-opt span {
+  color: var(--ink) !important;
+}
+
+.v3.human-edge.v3-pass .enq .enq-opts {
+  background: #fff;
+  border-color: var(--cobalt);
+}
+
+.v3.human-edge.v3-pass .enq .enq-opt + .enq-opt {
+  border-color: var(--cobalt);
+}
+
+.v3.human-edge.v3-pass .enq .enq-opt input:checked + span {
+  background: var(--cobalt);
+  color: #fff !important;
+}
+
+.v3.human-edge.v3-pass .enq .enq-opt input:focus-visible + span {
+  outline-color: var(--ink);
+}
+
+.v3.human-edge.v3-pass .enq input[type="text"],
+.v3.human-edge.v3-pass .enq input[type="email"],
+.v3.human-edge.v3-pass .enq input[type="date"],
+.v3.human-edge.v3-pass .enq textarea {
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--cobalt);
+  color-scheme: light;
+}
+
+.v3.human-edge.v3-pass .enq input:focus,
+.v3.human-edge.v3-pass .enq textarea:focus {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(1, 42, 247, 0.25);
+}
+
+.v3.human-edge.v3-pass .enq .enq-err {
+  color: #9f1239;
+}
+
+.v3.human-edge.v3-pass .enq .enq-err a,
+.v3.human-edge.v3-pass .enq-done a {
+  color: var(--cobalt);
+}
+
+@media (max-width: 700px) {
+  .v3.human-edge.v3-pass .covers .arch img {
+    height: 64px;
+    padding: 4px;
+  }
+
+  .v3.human-edge.v3-pass .enq .enq-opt + .enq-opt {
+    border-top-color: var(--cobalt);
+  }
 }
 
 .v3.human-edge.v3-pass .band-cobalt .edge-q::before {
