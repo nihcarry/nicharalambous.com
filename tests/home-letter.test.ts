@@ -130,11 +130,10 @@ test("homepage copy is the V3 handoff, virtual only, with no em dashes or quietl
   }
 });
 
-test("homepage nav and footer are not the shared site chrome", () => {
+test("homepage uses the shared V3 header and footer", () => {
   const nav = readFileSync("components/site/site-nav.tsx", "utf8");
-  const foot = readFileSync("components/conditional-footer.tsx", "utf8");
-  assert.match(nav, /pathname === "\/"\) return null/);
-  assert.match(foot, /pathname === "\/"\) return null/);
-  assert.match(readFileSync("components/site/home-v3.tsx", "utf8"), /<HomeV3Nav/);
-  assert.match(readFileSync("components/site/home-v3.tsx", "utf8"), /<footer className="home-foot">/);
+  const foot = readFileSync("components/site/site-footer.tsx", "utf8");
+  assert.match(nav, /HomeV3Nav as SiteNav/);
+  assert.match(foot, /className="home-foot"/);
+  assert.doesNotMatch(readFileSync("components/site/home-v3.tsx", "utf8"), /<HomeV3Nav|<footer/);
 });

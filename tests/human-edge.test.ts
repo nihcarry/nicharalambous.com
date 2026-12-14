@@ -167,7 +167,7 @@ test("keynote copy is virtual, 45 minutes, and names Vodafone", () => {
   const logos = readFileSync("components/site/logo-strip.tsx", "utf8");
   assert.match(logos, /alt: "Vodafone"/);
   assert.equal(logos.includes("Vodacom"), false);
-  const footer = readFileSync("components/site/site-footer.tsx", "utf8");
+  const footer = readFileSync("lib/home-v3.ts", "utf8");
   assert.match(footer, /\/contact\?interest=keynote/);
   assert.equal(footer.includes("In-person"), false);
   const about = readFileSync("app/about/page.tsx", "utf8");

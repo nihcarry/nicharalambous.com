@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/json-ld";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { breadcrumbJsonLd } from "@/lib/metadata";
 import { INTRO_CALL_URL } from "@/lib/offers";
+import "../v3-pass.css";
 
 const URL = "https://www.nicharalambous.com/contact";
 
@@ -27,14 +28,14 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="v3" data-no-orphan-opt-out="true">
+    <div className="v3 v3-pass" data-no-orphan-opt-out="true">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Enquire", path: "/contact" },
         ])}
       />
-      <section className="top pd-envelope">
+      <section className="top pd-envelope band-cobalt">
         <div className="wrap">
           <h1>Tell me what you&apos;re looking for</h1>
           <p className="lead">
@@ -45,7 +46,7 @@ export default function ContactPage() {
           </p>
         </div>
       </section>
-      <section className="main">
+      <section className="main band-chalk">
         <div className="wrap">
           <aside className="side">
             <div className="card">

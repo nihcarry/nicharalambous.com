@@ -1,0 +1,141 @@
+/* Pass 1 restyle for the keynote page and the contact page. */
+.v3-pass {
+  background: var(--chalk);
+  color: var(--ink);
+  font-family: var(--font-inter), "NH Geist Fallback", sans-serif;
+}
+
+.v3-pass h1,
+.v3-pass h2,
+.v3-pass h3 {
+  font-family: var(--font-inter), "NH Geist Fallback", sans-serif;
+  font-weight: 900;
+  text-wrap: balance;
+}
+
+.v3-pass .band-cobalt {
+  background-color: var(--cobalt) !important;
+  background-image: none !important;
+  color: #fff;
+}
+
+.v3-pass .band-chalk {
+  background-color: var(--chalk) !important;
+  background-image: none !important;
+  color: var(--ink);
+}
+
+.v3.human-edge.v3-pass .band-cobalt h1,
+.v3.human-edge.v3-pass .band-cobalt h2,
+.v3.human-edge.v3-pass .band-cobalt h3,
+.v3.human-edge.v3-pass .band-cobalt p,
+.v3.human-edge.v3-pass .band-cobalt li,
+.v3.human-edge.v3-pass .band-cobalt em {
+  color: #fff !important;
+}
+
+.v3.human-edge.v3-pass .band-chalk h1,
+.v3.human-edge.v3-pass .band-chalk h2,
+.v3.human-edge.v3-pass .band-chalk h3,
+.v3.human-edge.v3-pass .band-chalk p,
+.v3.human-edge.v3-pass .band-chalk li,
+.v3.human-edge.v3-pass .band-chalk .big {
+  color: var(--ink) !important;
+}
+
+.v3.human-edge.v3-pass .band-cobalt .edge-q::before {
+  background: var(--yellow);
+}
+
+.v3-pass .band-cobalt h1,
+.v3-pass .band-cobalt p,
+.v3-pass .band-cobalt .lead,
+.v3-pass .band-cobalt .sub,
+.v3-pass .band-cobalt .talk-line,
+.v3-pass .band-cobalt .hero-for,
+.v3-pass .band-cobalt li,
+.v3-pass .band-chalk h1,
+.v3-pass .band-chalk h2,
+.v3-pass .band-chalk h3,
+.v3-pass .band-chalk .lead {
+  color: inherit;
+}
+
+.v3-pass .band-cobalt .hero-for::before {
+  background: #fff;
+}
+
+.v3-pass .band-cobalt .td-k,
+.v3-pass .band-cobalt .mono {
+  color: var(--yellow);
+}
+
+.v3-pass .band-cobalt .td-grid li + li {
+  border-top: 1px solid #f2f1ec;
+}
+
+.v3-pass .glow {
+  display: none;
+}
+
+.v3-pass .main::before {
+  content: none;
+}
+
+.v3-pass .btn,
+.v3-pass button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--font-inter), "NH Geist Fallback", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.v3-pass .btn:focus-visible,
+.v3-pass button.btn:focus-visible,
+.v3-pass input:focus-visible,
+.v3-pass textarea:focus-visible,
+.v3-pass select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.v3-pass input,
+.v3-pass textarea,
+.v3-pass select {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--cobalt);
+  font-size: 16px;
+}
+
+.v3-pass .band-cobalt a {
+  color: #fff;
+}
+
+.v3-pass .band-chalk a {
+  color: var(--cobalt);
+}
+
+.v3-pass .band-cobalt a.btn,
+.v3-pass .band-chalk a.btn,
+.v3-pass .band-cobalt button.btn,
+.v3-pass .band-chalk button.btn {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+@media (max-width: 700px) {
+  .v3-pass .band-cobalt .td-grid li + li {
+    border-top: 1px solid #f2f1ec;
+  }
+}

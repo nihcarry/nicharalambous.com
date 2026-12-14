@@ -23,6 +23,7 @@ import { LUNCH_AND_LEARN_FACTS } from "@/lib/lunch-and-learn";
 import { breadcrumbJsonLd, outputParadoxServiceJsonLd } from "@/lib/metadata";
 import { followOnSessionsJsonLd } from "@/lib/offers";
 import "./human-edge.css";
+import "../../v3-pass.css";
 
 const PATH = "/keynotes/output-paradox-reengage-teams";
 const URL = `https://www.nicharalambous.com${PATH}`;
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
 
 export default function OutputParadoxPage() {
   return (
-    <div className="v3 human-edge" data-no-orphan-opt-out="true">
+    <div className="v3 human-edge v3-pass" data-no-orphan-opt-out="true">
       <link rel="preload" as="image" href={HUMAN_EDGE_HERO.photoSrc} fetchPriority="high" />
       <JsonLd data={outputParadoxServiceJsonLd()} />
       <JsonLd data={followOnSessionsJsonLd()} />
@@ -62,7 +63,7 @@ export default function OutputParadoxPage() {
       />
 
       {/* 1. Hero */}
-      <section className="hero op pd-spotlight" id="top">
+      <section className="hero op pd-spotlight band-cobalt" id="top">
         <div className="glow" aria-hidden="true" />
         <div className="wrap">
           <div className="copy">
@@ -98,20 +99,21 @@ export default function OutputParadoxPage() {
         ctaLabel={HUMAN_EDGE_INFO_BAR.ctaLabel}
         ctaHref={HUMAN_EDGE_INFO_BAR.ctaHref}
         focusTargetId="f-name"
+        className="band-chalk"
       />
 
       {/* 3. Keynote details six-item grid */}
-      <DetailsBlock heading="Keynote details" items={HUMAN_EDGE_DETAILS} />
+      <DetailsBlock className="band-cobalt" heading="Keynote details" items={HUMAN_EDGE_DETAILS} />
 
       {/* 4. Trusted by logo strip */}
-      <div className="proof p-broadcast">
+      <div className="proof p-broadcast band-chalk">
         <div className="wrap">
           <LogoStrip />
         </div>
       </div>
 
       {/* 5. Pull quotes */}
-      <section className="edge p-speech" aria-label="The human edge">
+      <section className="edge p-speech band-cobalt" aria-label="The human edge">
         <div className="wrap">
           <blockquote className="edge-q edge-lead">
             <p>{HUMAN_EDGE_QUOTES.lead}</p>
@@ -127,7 +129,7 @@ export default function OutputParadoxPage() {
       </section>
 
       {/* 6. The problem section */}
-      <section className="dark pd-bookmark">
+      <section className="dark pd-bookmark band-chalk">
         <div className="wrap">
           <div className="stat">
             <div className="big">{HUMAN_EDGE_PROBLEM.stat}</div>
@@ -146,7 +148,7 @@ export default function OutputParadoxPage() {
       </section>
 
       {/* 7. What the talk covers */}
-      <section className="covers p-pen" id="covers">
+      <section className="covers p-pen band-cobalt" id="covers">
         <div className="wrap">
           <h2>{HUMAN_EDGE_COVERS.heading}</h2>
           <ol className="covers-list">
@@ -235,7 +237,7 @@ export default function OutputParadoxPage() {
       </section>
 
       {/* 8. What people say */}
-      <section className="p-speaker what-people-say" id="what-people-say">
+      <section className="p-speaker what-people-say band-chalk" id="what-people-say">
         <div className="wrap">
           <h2>What people say</h2>
           <ul className="say-cards">
@@ -259,8 +261,7 @@ export default function OutputParadoxPage() {
 
       {/* 9. About */}
       <section
-        className="p-person about-nic"
-        style={{ background: "var(--paper2)", borderTop: "1px solid #D8D1C2" }}
+        className="p-person about-nic band-cobalt"
       >
         <div className="wrap bio">
           <div className="pic">
@@ -274,7 +275,7 @@ export default function OutputParadoxPage() {
           </div>
           <div>
             <h2 style={{ margin: "20px 0 22px" }}>{HUMAN_EDGE_ABOUT.heading}</h2>
-            <p className="lead" style={{ color: "#4b4f5a" }}>
+            <p className="lead">
               {HUMAN_EDGE_ABOUT.lead}
             </p>
             <div className="nums">
@@ -290,7 +291,7 @@ export default function OutputParadoxPage() {
       </section>
 
       {/* 10. Inline enquiry form */}
-      <section className="dark pd-cta enquire" id="enquire" aria-labelledby="enq-h">
+      <section className="dark pd-cta enquire band-chalk" id="enquire" aria-labelledby="enq-h">
         <div className="wrap">
           <div className="enq-head">
             <h2 id="enq-h">{HUMAN_EDGE_ENQUIRE_COPY.heading}</h2>

@@ -36,7 +36,7 @@ export function HomeV3Nav() {
 
   return (
     <header className={`home-nav${open ? " is-open" : ""}`}>
-      <a className="skip" href="#top">
+      <a className="skip" href="#content">
         Skip to content
       </a>
       <a className="brand" href="/">

@@ -7,7 +7,7 @@
  */
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, IBM_Plex_Mono, Inter } from "next/font/google";
 import { SiteNav } from "@/components/site/site-nav";
 import { ConditionalFooter } from "@/components/conditional-footer";
 import { SmartHeadingManager } from "@/components/smart-heading-manager";
@@ -17,6 +17,7 @@ import { CookieConsent } from "@/components/cookie-consent";
 import { DEFAULT_DESCRIPTION, personJsonLd, websiteJsonLd } from "@/lib/metadata";
 import "./globals.css";
 import "./v3.css";
+import "./v3-site.css";
 
 /**
  * Unbounded (OFL) self-hosted as static woff2, latin, weights 600–800.
@@ -47,6 +48,23 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-geist-mono",
+  preload: false,
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+  adjustFontFallback: false,
+  preload: true,
+});
+
+const plex = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  display: "swap",
+  variable: "--font-plex",
+  adjustFontFallback: false,
   preload: false,
 });
 
@@ -116,7 +134,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-GB" className={`${unbounded.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="en-GB" className={`${unbounded.variable} ${geist.variable} ${geistMono.variable} ${inter.variable} ${plex.variable}`}>
       <body className="flex min-h-screen flex-col overflow-x-hidden">
         <script dangerouslySetInnerHTML={{ __html: CONSENT_BOOT }} />
         <style dangerouslySetInnerHTML={{ __html: FONT_FALLBACK }} />

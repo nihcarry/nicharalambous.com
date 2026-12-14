@@ -1,7 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- static export uses plain img, same as the other pages */
-import { IBM_Plex_Mono, Inter, Newsreader } from "next/font/google";
-import { CookieSettingsButton } from "@/components/cookie-consent";
-import { HomeV3Nav } from "@/components/site/home-v3-nav";
+import { Newsreader } from "next/font/google";
 import { HomeV3Newsletter } from "@/components/site/home-v3-newsletter";
 import { HomeV3Principles } from "@/components/site/home-v3-principles";
 import { HomeV3Videos } from "@/components/site/home-v3-videos";
@@ -12,8 +10,6 @@ import {
   BOOKING_ROWS,
   BOOKING_TITLE,
   ENQUIRE_HREF,
-  FOOTER_BLURB,
-  FOOTER_COLUMNS,
   KEYNOTE_HREF,
   NEWS_BODY,
   NEWS_ITEMS,
@@ -23,22 +19,6 @@ import {
   ROOM_TITLE,
   STATS,
 } from "@/lib/home-v3";
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-  adjustFontFallback: false,
-});
-
-const plex = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "600"],
-  display: "swap",
-  variable: "--font-plex",
-  adjustFontFallback: false,
-  preload: false,
-});
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -52,34 +32,9 @@ const newsreader = Newsreader({
 
 const ICON = "/v3/home";
 
-function FootLinks({ links }: { links: (typeof FOOTER_COLUMNS)[number]["links"] }) {
-  return (
-    <ul>
-      {links.map((link) => (
-        <li key={link.label}>
-          <a
-            href={link.href}
-            {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
-            {link.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export function HomeV3() {
-  const [keynotes, workshops, coaching, content, elsewhere] = FOOTER_COLUMNS;
-
   return (
-    <div
-      id="home-v3"
-      className={`${inter.variable} ${plex.variable} ${newsreader.variable}`}
-      data-no-orphan-opt-out="true"
-    >
-      <HomeV3Nav />
-
+    <div id="home-v3" className={newsreader.variable} data-no-orphan-opt-out="true">
       <section className="hero" id="top" aria-labelledby="hero-h">
         <div className="hero-copy">
           <h1 id="hero-h">
@@ -252,53 +207,6 @@ export function HomeV3() {
           </ol>
         </div>
       </section>
-
-      <footer className="home-foot">
-        <div className="band-wrap">
-          <div className="foot-top">
-            <div className="foot-brand">
-              <a className="foot-wm" href="/">
-                <img src={`${ICON}/nh-mark-footer-white-30.svg`} alt="" width={30} height={30} />
-                Nic Haralambous
-              </a>
-              <p>{FOOTER_BLURB}</p>
-            </div>
-            <div className="foot-links">
-              <div className="foot-col">
-                <h2>{keynotes.title}</h2>
-                <FootLinks links={keynotes.links} />
-              </div>
-              <div className="foot-stack">
-                <div className="foot-col">
-                  <h2>{workshops.title}</h2>
-                  <FootLinks links={workshops.links} />
-                </div>
-                <div className="foot-col">
-                  <h2>{coaching.title}</h2>
-                  <FootLinks links={coaching.links} />
-                </div>
-              </div>
-              <div className="foot-col">
-                <h2>{content.title}</h2>
-                <FootLinks links={content.links} />
-              </div>
-              <div className="foot-col">
-                <h2>{elsewhere.title}</h2>
-                <FootLinks links={elsewhere.links} />
-              </div>
-            </div>
-          </div>
-          <div className="legal">
-            <span>© 2026 Nic Haralambous</span>
-            <nav aria-label="Legal">
-              <a href="/privacy">Privacy policy</a>
-              <CookieSettingsButton />
-              <a href="/rss.xml">RSS</a>
-              <a href="/sitemap.xml">Sitemap</a>
-            </nav>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
