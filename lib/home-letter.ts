@@ -178,8 +178,14 @@ export const FACTS_COPY = {
 } as const;
 
 export const NEWS_COPY = {
-  title: "I write to you every week",
-  body: "Every week I'll send you my three favourite things from the week and at least one idea that I can't stop thinking about.",
+  /** Non-breaking space keeps "big idea" on one line. */
+  title: "Three good things and one big\u00A0idea",
+  body: "Every week I share my three favourite things from the week, hand-picked by me. Then I write about at least one idea that I can't stop thinking about.",
+  items: [
+    "Things I found on YouTube, X and around the web that made me stop and smile",
+    "Handmade music videos, pointless browser toys and gadgets that are odd and useful",
+    "At least one idea from my week, like high standards or why a bit of friction is good for you",
+  ],
   button: "Send it to me",
   placeholder: "Email address",
   sending: "Sending",

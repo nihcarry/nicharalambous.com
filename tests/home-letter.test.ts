@@ -99,7 +99,10 @@ test("homepage keynote is a virtual 45-minute session and names Vodafone", () =>
   assert.match(PROOF_COPY.p2, /16 years/);
   assert.match(PROOF_COPY.p2, /Vodafone/);
   assert.match(PROOF_COPY.quotes[0].quote, /relateable/);
-  assert.match(NEWS_COPY.body, /favourite/);
+  assert.equal(
+    NEWS_COPY.body,
+    "Every week I share my three favourite things from the week, hand-picked by me. Then I write about at least one idea that I can't stop thinking about.",
+  );
   assert.match(FACTS_COPY.note, /customised/);
   assert.match(LETTER_COPY.paragraphs[1], /optimising/);
 });
@@ -143,11 +146,41 @@ test("homepage newsletter posts through the existing Kit helper", () => {
   const source = readFileSync("components/site/home-letter-newsletter.tsx", "utf8");
   assert.match(source, /subscribeToKit/);
   assert.match(source, /NEWS_COPY\.button/);
+  assert.match(source, /name="email_address"/);
+  assert.match(source, /subscribeToKit\(\{ email, firstName: "" \}\)/);
   assert.doesNotMatch(source, /substack/i);
   assert.doesNotMatch(source, /fetch\(/);
   const page = readFileSync("app/page.tsx", "utf8");
   assert.match(page, /description: HOME_DESCRIPTION/);
   assert.match(page, /\/og\/home\.png/);
+});
+
+test("homepage newsletter band uses the approved copy and list", () => {
+  assert.equal(NEWS_COPY.title, "Three good things and one big\u00A0idea");
+  assert.equal(NEWS_COPY.title.includes("\u00A0"), true);
+  assert.equal(NEWS_COPY.title.endsWith("big\u00A0idea"), true);
+  assert.deepEqual(NEWS_COPY.items, [
+    "Things I found on YouTube, X and around the web that made me stop and smile",
+    "Handmade music videos, pointless browser toys and gadgets that are odd and useful",
+    "At least one idea from my week, like high standards or why a bit of friction is good for you",
+  ]);
+  assert.equal(NEWS_COPY.button, "Send it to me");
+
+  const source = readFileSync("components/site/home-letter.tsx", "utf8");
+  const css = readFileSync("app/home-letter.css", "utf8");
+  assert.match(source, /<ol className="inside">/);
+  assert.match(source, /className=\{index === NEWS_COPY\.items\.length - 1 \? "is-idea" : undefined\}/);
+  assert.match(source, /aria-hidden="true"/);
+  assert.doesNotMatch(source, /I write to you every week|eyebrow|className="pill"|className="kicker"/);
+  const newsAt = source.indexOf('id="newsletter"');
+  const headingAt = source.indexOf('id="news-h"', newsAt);
+  const listAt = source.indexOf('className="inside"', newsAt);
+  const formAt = source.indexOf("<HomeLetterNewsletter", newsAt);
+  assert.ok(headingAt > newsAt && listAt > headingAt && formAt > listAt);
+
+  assert.match(css, /#home-letter \.news h2 \{[\s\S]*text-wrap:\s*balance/);
+  assert.match(css, /#home-letter \.news \.inside li\.is-idea/);
+  assert.doesNotMatch(css, /#home-letter \.news \.eyebrow|\.pill\b/);
 });
 
 test("homepage restores the Letter A card above the six principles", () => {

@@ -210,10 +210,18 @@ export function HomeLetter({ fontClassName }: { fontClassName: string }) {
 
       <section className="news pd-envelope" id="newsletter" aria-labelledby="news-h">
         <div className="wrap">
-          <div>
-            <h2 id="news-h">{NEWS_COPY.title}</h2>
-            <p>{NEWS_COPY.body}</p>
-          </div>
+          <h2 id="news-h">{NEWS_COPY.title}</h2>
+          <p className="sub">{NEWS_COPY.body}</p>
+          <ol className="inside">
+            {NEWS_COPY.items.map((item, index) => (
+              <li key={item} className={index === NEWS_COPY.items.length - 1 ? "is-idea" : undefined}>
+                <span className="n" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
           <HomeLetterNewsletter />
         </div>
       </section>
