@@ -759,8 +759,8 @@ body:has(#home-v3) .consent {
 
 .news {
   padding: 36px 20px;
-  background: var(--cobalt);
-  color: #fff;
+  background: var(--chalk);
+  color: var(--cobalt);
 }
 
 .news-grid {
@@ -778,7 +778,7 @@ body:has(#home-v3) .consent {
   font-size: 26px;
   line-height: 1.2;
   letter-spacing: -0.78px;
-  color: #fff;
+  color: var(--cobalt);
 }
 
 .news-copy > p {
@@ -786,7 +786,7 @@ body:has(#home-v3) .consent {
   font-weight: 400;
   font-size: 17px;
   line-height: 1.55;
-  color: var(--muted-on);
+  color: var(--cobalt);
 }
 
 .news-form {
@@ -800,7 +800,7 @@ body:has(#home-v3) .consent {
   width: 100%;
   height: 48px;
   padding: 0 16px;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--cobalt);
   background: #fff;
   color: var(--ink);
   font-weight: 400;
@@ -809,8 +809,14 @@ body:has(#home-v3) .consent {
 }
 
 .news-form input::placeholder {
-  color: var(--field);
+  color: var(--cobalt);
   opacity: 1;
+}
+
+.news-form input:focus-visible,
+.news-form button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .news-form button {
@@ -821,7 +827,7 @@ body:has(#home-v3) .consent {
   height: 48px;
   padding: 0 20px;
   border: 0;
-  background: #000;
+  background: var(--cobalt);
   color: #fff;
   font-weight: 700;
   font-size: 22px;
@@ -838,7 +844,7 @@ body:has(#home-v3) .consent {
 .news .thanks {
   font-size: 16px;
   line-height: 1.4;
-  color: #fff;
+  color: var(--cobalt);
 }
 
 .news-list {
@@ -857,7 +863,7 @@ body:has(#home-v3) .consent {
 .news-list .n {
   width: 24px;
   flex: none;
-  color: #fff;
+  color: var(--cobalt);
   font-family: var(--font-plex), ui-monospace, monospace;
   font-weight: 400;
   font-size: 13px;
@@ -865,7 +871,7 @@ body:has(#home-v3) .consent {
 }
 
 .news-list li span:last-child {
-  color: var(--muted-on);
+  color: var(--cobalt);
   font-weight: 400;
   font-size: 15px;
   line-height: 1.45;
