@@ -3,7 +3,6 @@
  * Strings are Nic's words. Do not reword them.
  */
 import { KEYNOTE_ENQUIRY_PATH, sessionRequestHref } from "@/lib/checkout-links";
-import { LUNCH_AND_LEARN_PATH } from "@/lib/lunch-and-learn";
 import { INTRO_CALL_URL } from "@/lib/offers";
 
 export const HOME_LINKS = {
@@ -15,7 +14,6 @@ export const HOME_LINKS = {
   myWeek: sessionRequestHref("my-week-with-grok-bot"),
   about: "/about",
   more: "/keynotes/output-paradox-reengage-teams",
-  lunch: LUNCH_AND_LEARN_PATH,
   facts: "#booking-facts",
 } as const;
 
@@ -179,20 +177,15 @@ export const FACTS_COPY = {
   button: "Talk to me",
 } as const;
 
-export const LUNCH_COPY = {
-  title: "Want to start smaller? Book a lunch and share",
-  body: "A 20-minute talk plus Q&A, live on Zoom, Teams or Meet, for any team size. €399 ex VAT. Wednesdays or Fridays, starting 11:00, 12:00 or 13:00 Amsterdam time, booked at least 7 days ahead.",
-  book: "Book a lunch and share",
-} as const;
-
-export const CLOSE_COPY = {
-  title: "Want your team ready for what's next? Let's talk.",
-  button: "Talk to me",
-} as const;
-
 export const NEWS_COPY = {
-  title: "I write to you every week",
-  body: "Every week I'll send you my three favourite things from the week and at least one idea that I can't stop thinking about.",
+  /** Non-breaking space keeps "big idea" on one line. */
+  title: "Three good things and one big\u00A0idea",
+  body: "Every week I share my three favourite things from the week, hand-picked by me. Then I write about at least one idea that I can't stop thinking about.",
+  items: [
+    "Things I found on YouTube, X and around the web that made me stop and smile",
+    "Handmade music videos, pointless browser toys and gadgets that are odd and useful",
+    "At least one idea from my week, like high standards or why a bit of friction is good for you",
+  ],
   button: "Send it to me",
   placeholder: "Email address",
   sending: "Sending",

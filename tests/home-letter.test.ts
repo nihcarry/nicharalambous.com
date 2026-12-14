@@ -2,20 +2,17 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import {
-  CLOSE_COPY,
   FACTS_COPY,
   HERO_COPY,
   HOME_DESCRIPTION,
   HOME_LINKS,
   HOME_PHOTOS,
   LETTER_COPY,
-  LUNCH_COPY,
   NEWS_COPY,
   OFFERS_COPY,
   PRINCIPLES_COPY,
   PROOF_COPY,
 } from "../lib/home-letter";
-import { LUNCH_AND_LEARN_PATH } from "../lib/lunch-and-learn";
 import { INTRO_CALL_URL } from "../lib/offers";
 
 const HOME_FILES = [
@@ -43,13 +40,11 @@ const COPY = stringsIn({
   OFFERS_COPY,
   PROOF_COPY,
   FACTS_COPY,
-  LUNCH_COPY,
-  CLOSE_COPY,
   NEWS_COPY,
   HOME_LINKS,
 });
 
-test("homepage has the nine How to Future sections", () => {
+test("homepage has the seven How to Future sections", () => {
   const source = readFileSync("components/site/home-letter.tsx", "utf8");
   const sections = [
     ["top", HERO_COPY.titleA],
@@ -58,11 +53,13 @@ test("homepage has the nine How to Future sections", () => {
     ["offers", OFFERS_COPY.title],
     ["proof", PROOF_COPY.title],
     ["booking-facts", FACTS_COPY.title],
-    ["lunch", LUNCH_COPY.title],
-    ["close", CLOSE_COPY.title],
     ["newsletter", NEWS_COPY.title],
   ] as const;
-  assert.equal(sections.length, 9);
+  assert.equal(sections.length, 7);
+  assert.doesNotMatch(source, /id="lunch"|id="close"|LUNCH_COPY|CLOSE_COPY|Want to start smaller|Want your team ready/);
+  const factsAt = source.indexOf('id="booking-facts"');
+  const newsAt = source.indexOf('id="newsletter"');
+  assert.ok(factsAt > 0 && newsAt > factsAt);
   for (const [id, heading] of sections) {
     assert.match(source, new RegExp(`id="${id}"`));
     assert.ok(COPY.includes(heading), heading);
@@ -102,13 +99,15 @@ test("homepage keynote is a virtual 45-minute session and names Vodafone", () =>
   assert.match(PROOF_COPY.p2, /16 years/);
   assert.match(PROOF_COPY.p2, /Vodafone/);
   assert.match(PROOF_COPY.quotes[0].quote, /relateable/);
-  assert.match(LUNCH_COPY.body, /€399 ex VAT/);
-  assert.match(NEWS_COPY.body, /favourite/);
+  assert.equal(
+    NEWS_COPY.body,
+    "Every week I share my three favourite things from the week, hand-picked by me. Then I write about at least one idea that I can't stop thinking about.",
+  );
   assert.match(FACTS_COPY.note, /customised/);
   assert.match(LETTER_COPY.paragraphs[1], /optimising/);
 });
 
-test("homepage buttons use the live intro call, enquiry paths and lunch booking", () => {
+test("homepage buttons use the live intro call and enquiry paths", () => {
   assert.equal(HOME_LINKS.intro, INTRO_CALL_URL);
   assert.equal(HOME_LINKS.intro, "https://calendly.com/nharry/output-paradox-intro");
   assert.equal(HOME_LINKS.contact, "/contact");
@@ -118,9 +117,8 @@ test("homepage buttons use the live intro call, enquiry paths and lunch booking"
   assert.equal(HOME_LINKS.myWeek, "/workshops/request-a-session?offer=my-week");
   assert.equal(HOME_LINKS.about, "/about");
   assert.equal(HOME_LINKS.more, "/keynotes/output-paradox-reengage-teams");
-  assert.equal(HOME_LINKS.lunch, LUNCH_AND_LEARN_PATH);
-  assert.equal(HOME_LINKS.lunch, "/keynotes/output-paradox-reengage-teams#checkout");
   assert.equal(HOME_LINKS.facts, "#booking-facts");
+  assert.equal(Object.hasOwn(HOME_LINKS, "lunch"), false);
   assert.equal(OFFERS_COPY.items[0].href, HOME_LINKS.keynote);
   assert.equal(OFFERS_COPY.items[1].href, HOME_LINKS.exec);
   assert.equal(OFFERS_COPY.items[2].href, HOME_LINKS.team);
@@ -128,7 +126,6 @@ test("homepage buttons use the live intro call, enquiry paths and lunch booking"
   assert.equal(HERO_COPY.primary, "Talk to me");
   assert.equal(HERO_COPY.intro, "Book a free 20-minute intro call");
   assert.equal(OFFERS_COPY.book, "Enquire to book");
-  assert.equal(LUNCH_COPY.book, "Book a lunch and share");
   assert.equal(NEWS_COPY.button, "Send it to me");
   assert.equal(
     `${HERO_COPY.reassureBefore}${HERO_COPY.reassureLink}${HERO_COPY.reassureAfter}`,
@@ -138,7 +135,7 @@ test("homepage buttons use the live intro call, enquiry paths and lunch booking"
   const page = readFileSync("components/site/home-letter.tsx", "utf8");
   assert.match(page, /IntroCallLink/);
   assert.match(page, /HOME_LINKS\.contact/);
-  assert.match(page, /HOME_LINKS\.lunch/);
+  assert.doesNotMatch(page, /HOME_LINKS\.lunch|book-lunch-home|talk-home-close/);
   assert.match(page, /HOME_LINKS\.facts/);
   const intro = readFileSync("components/site/checkout-cta.tsx", "utf8");
   assert.match(intro, /target="_blank"/);
@@ -149,11 +146,41 @@ test("homepage newsletter posts through the existing Kit helper", () => {
   const source = readFileSync("components/site/home-letter-newsletter.tsx", "utf8");
   assert.match(source, /subscribeToKit/);
   assert.match(source, /NEWS_COPY\.button/);
+  assert.match(source, /name="email_address"/);
+  assert.match(source, /subscribeToKit\(\{ email, firstName: "" \}\)/);
   assert.doesNotMatch(source, /substack/i);
   assert.doesNotMatch(source, /fetch\(/);
   const page = readFileSync("app/page.tsx", "utf8");
   assert.match(page, /description: HOME_DESCRIPTION/);
   assert.match(page, /\/og\/home\.png/);
+});
+
+test("homepage newsletter band uses the approved copy and list", () => {
+  assert.equal(NEWS_COPY.title, "Three good things and one big\u00A0idea");
+  assert.equal(NEWS_COPY.title.includes("\u00A0"), true);
+  assert.equal(NEWS_COPY.title.endsWith("big\u00A0idea"), true);
+  assert.deepEqual(NEWS_COPY.items, [
+    "Things I found on YouTube, X and around the web that made me stop and smile",
+    "Handmade music videos, pointless browser toys and gadgets that are odd and useful",
+    "At least one idea from my week, like high standards or why a bit of friction is good for you",
+  ]);
+  assert.equal(NEWS_COPY.button, "Send it to me");
+
+  const source = readFileSync("components/site/home-letter.tsx", "utf8");
+  const css = readFileSync("app/home-letter.css", "utf8");
+  assert.match(source, /<ol className="inside">/);
+  assert.match(source, /className=\{index === NEWS_COPY\.items\.length - 1 \? "is-idea" : undefined\}/);
+  assert.match(source, /aria-hidden="true"/);
+  assert.doesNotMatch(source, /I write to you every week|eyebrow|className="pill"|className="kicker"/);
+  const newsAt = source.indexOf('id="newsletter"');
+  const headingAt = source.indexOf('id="news-h"', newsAt);
+  const listAt = source.indexOf('className="inside"', newsAt);
+  const formAt = source.indexOf("<HomeLetterNewsletter", newsAt);
+  assert.ok(headingAt > newsAt && listAt > headingAt && formAt > listAt);
+
+  assert.match(css, /#home-letter \.news h2 \{[\s\S]*text-wrap:\s*balance/);
+  assert.match(css, /#home-letter \.news \.inside li\.is-idea/);
+  assert.doesNotMatch(css, /#home-letter \.news \.eyebrow|\.pill\b/);
 });
 
 test("homepage restores the Letter A card above the six principles", () => {

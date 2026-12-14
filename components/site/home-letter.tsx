@@ -2,14 +2,12 @@
 import { IntroCallLink } from "@/components/site/checkout-cta";
 import { HomeLetterNewsletter } from "@/components/site/home-letter-newsletter";
 import {
-  CLOSE_COPY,
   FACTS_COLUMNS,
   FACTS_COPY,
   HERO_COPY,
   HOME_LINKS,
   HOME_PHOTOS,
   LETTER_COPY,
-  LUNCH_COPY,
   NEWS_COPY,
   OFFERS_COPY,
   PRINCIPLES_COPY,
@@ -210,35 +208,20 @@ export function HomeLetter({ fontClassName }: { fontClassName: string }) {
         </div>
       </section>
 
-      <section className="sec lunch p-calendar" id="lunch" aria-labelledby="lunch-h">
-        <div className="wrap">
-          <div className="card">
-            <div>
-              <h2 id="lunch-h">{LUNCH_COPY.title}</h2>
-              <p>{LUNCH_COPY.body}</p>
-            </div>
-            <a className="btn ghost" id="book-lunch-home" href={HOME_LINKS.lunch}>
-              {LUNCH_COPY.book}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section className="sec dark close pd-cta" id="close" aria-labelledby="close-h">
-        <div className="wrap">
-          <h2 id="close-h">{CLOSE_COPY.title}</h2>
-          <a className="btn" id="talk-home-close" href={HOME_LINKS.contact}>
-            {CLOSE_COPY.button}
-          </a>
-        </div>
-      </section>
-
       <section className="news pd-envelope" id="newsletter" aria-labelledby="news-h">
         <div className="wrap">
-          <div>
-            <h2 id="news-h">{NEWS_COPY.title}</h2>
-            <p>{NEWS_COPY.body}</p>
-          </div>
+          <h2 id="news-h">{NEWS_COPY.title}</h2>
+          <p className="sub">{NEWS_COPY.body}</p>
+          <ol className="inside">
+            {NEWS_COPY.items.map((item, index) => (
+              <li key={item} className={index === NEWS_COPY.items.length - 1 ? "is-idea" : undefined}>
+                <span className="n" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
           <HomeLetterNewsletter />
         </div>
       </section>
