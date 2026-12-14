@@ -3,7 +3,6 @@
  * Strings are Nic's words. Do not reword them.
  */
 import { KEYNOTE_ENQUIRY_PATH, sessionRequestHref } from "@/lib/checkout-links";
-import { LUNCH_AND_LEARN_PATH } from "@/lib/lunch-and-learn";
 import { INTRO_CALL_URL } from "@/lib/offers";
 
 export const HOME_LINKS = {
@@ -15,7 +14,6 @@ export const HOME_LINKS = {
   myWeek: sessionRequestHref("my-week-with-grok-bot"),
   about: "/about",
   more: "/keynotes/output-paradox-reengage-teams",
-  lunch: LUNCH_AND_LEARN_PATH,
   facts: "#booking-facts",
 } as const;
 
@@ -176,17 +174,6 @@ export const FACTS_COPY = {
     },
   ],
   note: "Keynotes include a pre-engagement alignment call, optional Q&A and an optional recording (licensing included), and are customised to your needs.",
-  button: "Talk to me",
-} as const;
-
-export const LUNCH_COPY = {
-  title: "Want to start smaller? Book a lunch and share",
-  body: "A 20-minute talk plus Q&A, live on Zoom, Teams or Meet, for any team size. €399 ex VAT. Wednesdays or Fridays, starting 11:00, 12:00 or 13:00 Amsterdam time, booked at least 7 days ahead.",
-  book: "Book a lunch and share",
-} as const;
-
-export const CLOSE_COPY = {
-  title: "Want your team ready for what's next? Let's talk.",
   button: "Talk to me",
 } as const;
 

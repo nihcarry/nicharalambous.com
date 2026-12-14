@@ -59,17 +59,6 @@
   background: #1d4fd0;
 }
 
-#home-letter .btn.ghost {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--ink);
-}
-
-#home-letter .btn.ghost:hover {
-  background: var(--ink);
-  color: #fff;
-}
-
 #home-letter .tlink {
   display: inline-flex;
   align-items: center;
@@ -622,40 +611,6 @@
   max-width: 68ch;
 }
 
-/* Lunch */
-#home-letter .lunch .card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px 32px;
-  align-items: center;
-  border: 1px solid #d8d1c2;
-  background: #fbf9f4;
-  padding: 20px 24px;
-}
-
-#home-letter .lunch h2 {
-  font-size: clamp(24px, 2.4vw, 32px);
-  max-width: 16em;
-  margin-bottom: 8px;
-}
-
-#home-letter .lunch p {
-  font-size: 16px;
-  line-height: 1.5;
-  color: #2a2d36;
-  max-width: 62ch;
-}
-
-/* Close */
-#home-letter .close {
-  text-align: center;
-}
-
-#home-letter .close h2 {
-  max-width: 12em;
-  margin: 0 auto 20px;
-}
-
 /* Newsletter */
 #home-letter .news {
   background-color: var(--blue);
@@ -807,7 +762,6 @@
 
   #home-letter .proof .grid,
   #home-letter .proof .quotes,
-  #home-letter .lunch .card,
   #home-letter .news .wrap {
     grid-template-columns: 1fr;
   }
@@ -930,8 +884,6 @@
   }
 
   #home-letter .hero .cta,
-  #home-letter .lunch .card,
-  #home-letter .close .wrap,
   #home-letter .facts .wrap {
     align-items: stretch;
   }
@@ -944,8 +896,6 @@
   #home-letter .hero .btn,
   #home-letter .hero .quiet-link,
   #home-letter .facts .btn,
-  #home-letter .lunch .btn,
-  #home-letter .close .btn,
   #home-letter .offer-grid .btn,
   #home-letter .news .btn {
     width: 100%;
@@ -954,11 +904,6 @@
 
   #home-letter .hero .quiet-link {
     text-align: center;
-  }
-
-  #home-letter .lunch .card {
-    grid-template-columns: 1fr;
-    padding: 16px;
   }
 
   #home-letter .news {
