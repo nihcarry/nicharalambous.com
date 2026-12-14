@@ -120,7 +120,7 @@ export function WorkshopLanding({ page }: { page: WorkshopPageData }) {
         <div className="wrap">
           <div className="ws-proof-top">
             <div>
-              <h2 className="ws-h">How I actually run my businesses</h2>
+              <h2 className="ws-h">How I actually run my&nbsp;businesses</h2>
               {page.proof.map((paragraph) => (
                 <p className="ws-body" key={paragraph}>
                   {paragraph}

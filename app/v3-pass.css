@@ -291,11 +291,11 @@
   color: var(--cobalt) !important;
 }
 
-.v3.v3-pass:not(.workshop-landing):not(.workshop-v4):not(.p-quill):not(.human-edge) .band-cobalt :is(h1, h2, h3, p, li, summary, .say, .lead, .body, .meta) {
+.v3-inner.v3-pass .band-cobalt :is(h1, h2, h3, p, li, summary, .say, .lead, .body, .meta) {
   color: #fff !important;
 }
 
-.v3.v3-pass:not(.workshop-landing):not(.workshop-v4):not(.p-quill):not(.human-edge) .band-chalk :is(h1, h2, h3, p, li, .lead, .body) {
+.v3-inner.v3-pass .band-chalk :is(h1, h2, h3, p, li, .lead, .body) {
   color: var(--ink);
 }
 
@@ -311,6 +311,10 @@
 
 .v3.v3-pass .band-cobalt .book :is(h2, h3, p, .price, small) {
   color: var(--ink) !important;
+}
+
+.v3.v3-pass .band-cobalt .book .quiet-link {
+  color: var(--cobalt) !important;
 }
 
 .v3.v3-pass .band-cobalt .meter {
@@ -373,7 +377,7 @@
   color: var(--yellow);
 }
 
-.v3.workshop-landing.v3-pass .hero.ws-hero :is(h1, .ws-sub, .ws-format-d, .ws-points li),
+.v3.workshop-landing.v3-pass .hero.ws-hero :is(h1, .ws-sub, .ws-format-d, .ws-format-m, .ws-points li),
 .v3.workshop-landing.v3-pass .hero.ws-hero .ws-leave h2,
 .v3.workshop-v4.v3-pass .hero.hub :is(h1, .say),
 .v3.workshop-v4.v3-pass .band-cobalt > .wrap > h2,
@@ -388,11 +392,16 @@
 .v3.workshop-landing.v3-pass .band-cobalt .ws-creds li,
 .v3.workshop-landing.v3-pass .band-cobalt .ws-map figcaption,
 .v3.workshop-landing.v3-pass .band-cobalt .ws-love,
-.v3.workshop-landing.v3-pass .band-cobalt .ws-proof .ws-body,
+.v3.workshop-landing.v3-pass .ws-proof.band-cobalt .ws-body,
+.v3.workshop-landing.v3-pass .ws-proof.band-cobalt .ws-body a,
 .v3.workshop-landing.v3-pass .band-cobalt .faq summary,
 .v3.workshop-landing.v3-pass .band-cobalt .faq summary::after,
 .v3.workshop-landing.v3-pass .band-cobalt .faq details p {
   color: #fff !important;
+}
+
+.v3.workshop-landing.v3-pass .band-cobalt .faq a {
+  color: var(--yellow) !important;
 }
 
 .v3.workshop-landing.v3-pass .band-cobalt .faq details {
@@ -428,7 +437,8 @@
 }
 
 .v3.workshop-landing.v3-pass .band-chalk .ws-cta-alt a,
-.v3.workshop-landing.v3-pass .band-chalk .ws-love {
+.v3.workshop-landing.v3-pass .band-chalk .ws-follow,
+.v3.workshop-landing.v3-pass .band-chalk .ws-follow a {
   color: var(--cobalt) !important;
 }
 

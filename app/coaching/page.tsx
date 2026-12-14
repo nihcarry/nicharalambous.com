@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function CoachingPage() {
   return (
-    <div className="v3 has-sticky v3-pass" data-no-orphan-opt-out="true">
+    <div className="v3 has-sticky v3-pass v3-inner" data-no-orphan-opt-out="true">
       <JsonLd data={coachingJsonLd()} />
       <JsonLd
         data={breadcrumbJsonLd([

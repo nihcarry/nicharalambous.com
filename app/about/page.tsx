@@ -25,12 +25,12 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="v3 p-person v3-pass">
+    <div className="v3 p-person v3-pass v3-inner">
       <JsonLd data={personJsonLd()} />
       <section className="band-cobalt">
         <div className="wrap about-hero">
           <div>
-            <h1>I am Nic Haralambous</h1>
+            <h1>I am Nic&nbsp;Haralambous</h1>
             <p className="lead">
               I am a keynote speaker, entrepreneur, product builder, and best-selling author. I have been building businesses since I was 16. I have had 4 exits, and I have spent more than 20 years learning lessons through failure and success.
             </p>
