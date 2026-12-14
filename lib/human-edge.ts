@@ -217,7 +217,7 @@ export const KEYNOTE_ENQUIRY_FORMATS: readonly {
   {
     value: "virtual",
     label: "Virtual keynote",
-    note: "Price on request. 45 minutes, including Q&A, for an all-hands, offsite or webinar.",
+    note: "Price on request. 45 minutes, including Q&A, for an all-hands, team session or webinar.",
   },
 ];
 
