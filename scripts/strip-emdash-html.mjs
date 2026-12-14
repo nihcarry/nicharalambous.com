@@ -18,12 +18,27 @@ async function htmlFiles(dir) {
   return files;
 }
 
-function strip(html) {
+const SCRIPT = /<script\b[^>]*>[\s\S]*?<\/script>/gi;
+
+function stripText(html) {
   return html
     .replaceAll("&mdash;", ", ")
     .replaceAll("&#8212;", ", ")
-    .replaceAll("&#x2014;", ", ")
+    .replace(/&#x2014;/gi, ", ")
     .replace(/\s*\u2014\s*/g, ", ");
+}
+
+/** Leave RSC flight rows and other scripts untouched. Their byte lengths are fixed. */
+function strip(html) {
+  let out = "";
+  let last = 0;
+  for (const match of html.matchAll(SCRIPT)) {
+    const start = match.index ?? 0;
+    out += stripText(html.slice(last, start));
+    out += match[0];
+    last = start + match[0].length;
+  }
+  return out + stripText(html.slice(last));
 }
 
 let changed = 0;

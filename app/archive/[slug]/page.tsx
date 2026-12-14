@@ -51,21 +51,6 @@ export async function generateMetadata({
   };
 }
 
-/**
- * Same replacements as scripts/strip-emdash-html.mjs. That pass rewrites the
- * built file after Next has written the RSC text row's byte length. An em dash
- * is 3 UTF-8 bytes and ", " is 2, so the flight parser reads one byte into the
- * next row and the client crashes on enqueueModel. Stripping here keeps the
- * length Next records equal to the bytes in the page.
- */
-function stripArchiveEmDash(html: string): string {
-  return html
-    .replaceAll("&mdash;", ", ")
-    .replaceAll("&#8212;", ", ")
-    .replaceAll("&#x2014;", ", ")
-    .replace(/\s*\u2014\s*/g, ", ");
-}
-
 /** Turn double breaks in legacy HTML into paragraphs. Does not change the stored source. */
 function paragraphiseArchiveHtml(html: string): string {
   const withBreaks = html.replace(/(?:<br\s*\/?>\s*){2,}/gi, "</p><p>");
@@ -129,7 +114,7 @@ export default async function ArchivePostPage({
                 className="archive-body prose-col"
                 data-no-orphan-opt-out="true"
                 dangerouslySetInnerHTML={{
-                  __html: gateThirdPartyEmbeds(paragraphiseArchiveHtml(stripArchiveEmDash(post.rawHtmlBody))),
+                  __html: gateThirdPartyEmbeds(paragraphiseArchiveHtml(post.rawHtmlBody)),
                 }}
               />
             ) : (

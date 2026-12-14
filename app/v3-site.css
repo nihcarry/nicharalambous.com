@@ -318,14 +318,19 @@
   margin-top: 0;
 }
 
+.home-foot .foot-col {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .home-foot .keep-pair {
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .home-foot .foot-col a,
 .home-foot .cookie-settings {
-  display: flex;
-  align-items: center;
+  display: block;
+  max-width: 100%;
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -336,7 +341,21 @@
   font-size: 15px;
   line-height: 1.45;
   text-align: left;
+  text-wrap: balance;
+  overflow-wrap: break-word;
   cursor: pointer;
+}
+
+@media (max-width: 599px) {
+  .foot-col {
+    width: 100%;
+  }
+}
+
+@media (min-width: 600px) {
+  .home-foot .keep-pair {
+    white-space: nowrap;
+  }
 }
 
 .legal {

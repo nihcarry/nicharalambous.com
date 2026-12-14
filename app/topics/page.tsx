@@ -101,7 +101,7 @@ export default async function TopicsPage() {
     <div className="v3 p-compass v3-pass v3-inner">
       <JsonLd
         data={collectionPageJsonLd({
-          name: "Topics — Nic Haralambous",
+          name: "Topics, Nic Haralambous",
           description:
             "Explore core topics: curiosity, innovation, AI, entrepreneurship, focus, agency, and failure.",
           url: "https://www.nicharalambous.com/topics",
@@ -151,7 +151,7 @@ const FALLBACK_TOPICS: TopicHubListItem[] = [
     title: "Curiosity",
     slug: "curiosity",
     oneSentenceSummary:
-      "Curiosity is the god particle of innovation — the fundamental force that drives experimentation, learning, and breakthrough thinking.",
+      "Curiosity is the god particle of innovation, the fundamental force that drives experimentation, learning, and breakthrough thinking.",
     relatedKeynotes: [],
     seo: null,
   },
@@ -169,7 +169,7 @@ const FALLBACK_TOPICS: TopicHubListItem[] = [
     title: "Entrepreneurship",
     slug: "entrepreneurship",
     oneSentenceSummary:
-      "Building businesses from scratch — the Do/Fail/Learn/Repeat cycle, resilience, and why 'just avoid dying' is sometimes the best strategy.",
+      "Building businesses from scratch, the Do/Fail/Learn/Repeat cycle, resilience, and why 'just avoid dying' is sometimes the best strategy.",
     relatedKeynotes: [],
     seo: null,
   },
@@ -196,7 +196,7 @@ const FALLBACK_TOPICS: TopicHubListItem[] = [
     title: "Agency",
     slug: "agency",
     oneSentenceSummary:
-      "High agency — the belief that you can influence outcomes — separates breakthrough teams from stagnant ones.",
+      "High agency, the belief that you can influence outcomes, separates breakthrough teams from stagnant ones.",
     relatedKeynotes: [],
     seo: null,
   },

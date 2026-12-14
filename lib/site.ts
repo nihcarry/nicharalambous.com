@@ -63,9 +63,17 @@ export function bookNowHref(): string {
 }
 
 /** Replace em dashes in text that will be rendered. Does not write to Sanity. */
-export function withoutEmDash(value: string): string {
+export function replaceEmDash(value: string): string {
   return value
-    .replace(/\s*\u2014\s*/g, ", ")
+    .replaceAll("&mdash;", ", ")
+    .replaceAll("&#8212;", ", ")
+    .replace(/&#x2014;/gi, ", ")
+    .replace(/\s*\u2014\s*/g, ", ");
+}
+
+/** Replace em dashes, then tidy the comma spacing. Does not write to Sanity. */
+export function withoutEmDash(value: string): string {
+  return replaceEmDash(value)
     .replace(/\s+,/g, ",")
     .replace(/,\s*,/g, ",")
     .replace(/[ \t]{2,}/g, " ")

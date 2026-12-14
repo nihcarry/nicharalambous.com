@@ -15,6 +15,8 @@
  * doesn't affect the server-side build.
  */
 
+import { replaceEmDash } from "@/lib/site";
+
 export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!;
 export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 export const apiVersion =
@@ -51,6 +53,20 @@ export const client = {
     }
 
     const json = await response.json();
-    return json.result as T;
+    return stripEmDashes(json.result) as T;
   },
 };
+
+/** Walk a GROQ result and replace em dashes before they reach the RSC payload. */
+function stripEmDashes<T>(value: T): T {
+  if (typeof value === "string") return replaceEmDash(value) as T;
+  if (Array.isArray(value)) return value.map((item) => stripEmDashes(item)) as T;
+  if (value && typeof value === "object") {
+    const copy: Record<string, unknown> = {};
+    for (const [key, child] of Object.entries(value)) {
+      copy[key] = stripEmDashes(child);
+    }
+    return copy as T;
+  }
+  return value;
+}
