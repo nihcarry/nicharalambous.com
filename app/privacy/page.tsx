@@ -3,6 +3,7 @@ import { JsonLd } from "@/components/json-ld";
 import { NewsletterBlock } from "@/components/site/newsletter-block";
 import { breadcrumbJsonLd } from "@/lib/metadata";
 import { ENQUIRY_EMAIL, KIT_FORM_ID, PRIVACY_NOINDEX } from "@/lib/site";
+import "../v3-pass.css";
 
 const URL = "https://www.nicharalambous.com/privacy";
 
@@ -58,14 +59,14 @@ const SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <div className="v3 p-bookmark" data-no-orphan-opt-out="true">
+    <div className="v3 p-bookmark v3-pass v3-inner" data-no-orphan-opt-out="true">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Privacy policy", path: "/privacy" },
         ])}
       />
-      <section className="top pd-bookmark" style={{ paddingBottom: 88 }}>
+      <section className="top pd-bookmark band-cobalt" style={{ paddingBottom: 88 }}>
         <div className="wrap">
           <h1>Privacy policy</h1>
           <p className="lead">What I collect, why, and how to get it deleted.</p>
@@ -77,7 +78,7 @@ export default function PrivacyPage() {
           </p>
         </div>
       </section>
-      <section>
+      <section className="band-chalk">
         <div className="wrap">
           <div className="prose-col">
             {SECTIONS.filter((section) => !("hidden" in section && section.hidden)).map((section) => (
@@ -89,7 +90,7 @@ export default function PrivacyPage() {
           </div>
         </div>
       </section>
-      <NewsletterBlock />
+      <NewsletterBlock className="band-cobalt" />
     </div>
   );
 }

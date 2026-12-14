@@ -24,6 +24,7 @@ import { Section } from "@/components/section";
 import { JsonLd } from "@/components/json-ld";
 import { collectionPageJsonLd } from "@/lib/metadata";
 import { ArrowRight, Crosshair } from "lucide-react";
+import "../v3-pass.css";
 
 /* ---------- Data fetching ---------- */
 
@@ -126,7 +127,7 @@ export default async function BusinessesPage() {
   const { exits, deadpool } = partitionBusinesses(all);
 
   return (
-    <div className="v3 p-gear">
+    <div className="v3 p-gear v3-pass v3-inner">
       <JsonLd
         data={collectionPageJsonLd({
           name: "Businesses by Nic Haralambous",
@@ -136,7 +137,7 @@ export default async function BusinessesPage() {
         })}
       />
 
-      <section id="hero">
+      <section id="hero" className="band-cobalt">
         <div className="wrap">
           <h1>Building</h1>
           <p className="lead">
@@ -148,7 +149,7 @@ export default async function BusinessesPage() {
         </div>
       </section>
 
-      <Section id="active" width="wide" className="relative z-10">
+      <Section id="active" width="wide" className="relative z-10 band-chalk">
         <div className="mb-8">
           <h2>What I&apos;m Building Now</h2>
           <p className="lead">Live products I&apos;m actively shipping right now.</p>
@@ -190,7 +191,7 @@ export default async function BusinessesPage() {
       </Section>
 
       {exits.length > 0 && (
-        <Section id="past-startups" width="wide" className="relative z-10">
+        <Section id="past-startups" width="wide" className="relative z-10 band-cobalt">
           <div className="mb-8">
             <h2>Past Startups</h2>
             <p className="lead">Businesses I co-founded and have exited.</p>
@@ -208,7 +209,7 @@ export default async function BusinessesPage() {
       )}
 
       {deadpool.length > 0 && (
-        <Section id="deadpool" width="wide" className="relative z-10">
+        <Section id="deadpool" width="wide" className="relative z-10 band-chalk">
           <div className="mb-8">
             <h2>Deadpool</h2>
             <p className="lead">Businesses that didn&apos;t make it.</p>

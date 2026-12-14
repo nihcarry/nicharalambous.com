@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PwycaForm } from "../../session/pwyca-form";
+import "../../v3-pass.css";
 
 export const metadata: Metadata = {
   title: "Apply for pay-what-you-can-afford coaching",
@@ -9,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function CoachingApplyPage() {
   return (
-    <div className="v3 p-person">
-      <section className="top">
+    <div className="v3 p-person v3-pass v3-inner">
+      <section className="top band-cobalt">
         <div className="wrap">
           <h1>Apply for pay-what-you-can-afford&nbsp;coaching</h1>
           <p className="lead">
@@ -18,7 +19,7 @@ export default function CoachingApplyPage() {
           </p>
         </div>
       </section>
-      <section className="p-pen">
+      <section className="p-pen band-chalk">
         <div className="wrap">
           <article className="plain-card">
             <PwycaForm />

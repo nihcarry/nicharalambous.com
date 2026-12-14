@@ -29,6 +29,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PortableText } from "@/components/portable-text";
 import { collectionPageJsonLd } from "@/lib/metadata";
 import { isRetiredKeynote } from "@/lib/site";
+import "../../v3-pass.css";
 
 /* ---------- Data fetching ---------- */
 
@@ -138,7 +139,7 @@ export default async function TopicHubPage({
     topic.whyItMatters && topic.whyItMatters.length > 0;
 
   return (
-    <div className="v3 p-compass">
+    <div className="v3 p-compass v3-pass v3-inner">
       {/* Structured data */}
       <JsonLd
         data={collectionPageJsonLd({
@@ -149,9 +150,9 @@ export default async function TopicHubPage({
       />
 
       {/* Hero */}
-      <section>
+      <section className="band-cobalt">
         <div className="wrap">
-          <h1 className="heading-display-stroke-sm fit-title text-4xl text-brand-900 sm:text-5xl md:text-6xl">
+          <h1>
             {topic.title}
           </h1>
           <TopicChips active={slug} />
@@ -163,7 +164,7 @@ export default async function TopicHubPage({
 
       {/* Definition / What it is */}
       {hasDefinition && (
-        <section>
+        <section className="band-chalk">
           <div className="wrap">
             <h2 className="heading-display text-3xl text-brand-900 sm:text-4xl">
               What Is {topic.title}?
@@ -175,7 +176,7 @@ export default async function TopicHubPage({
 
       {/* Why it matters */}
       {hasWhyItMatters && (
-        <section>
+        <section className="band-cobalt">
           <div className="wrap">
             <h2 className="heading-display text-3xl text-brand-900 sm:text-4xl">
               Why {topic.title} Matters
@@ -187,7 +188,7 @@ export default async function TopicHubPage({
 
       {/* Related keynotes — links to keynote pages */}
       {keynotes.length > 0 && (
-        <Section width="wide">
+        <Section width="wide" className="band-chalk">
           <h2 className="heading-display text-3xl text-brand-900 sm:text-4xl">
             Explore this topic as a keynote
           </h2>
@@ -209,7 +210,7 @@ export default async function TopicHubPage({
 
       {/* Featured posts */}
       {topic.featuredPosts && topic.featuredPosts.length > 0 && (
-        <Section width="wide">
+        <Section width="wide" className="band-cobalt">
           <h2 className="heading-display text-3xl text-brand-900 sm:text-4xl">
             Featured articles on {topic.title}
           </h2>
@@ -228,7 +229,7 @@ export default async function TopicHubPage({
 
       {/* Recent posts in this topic (dynamic, from topic references) */}
       {recentPosts.length > 0 && (
-        <Section width="wide">
+        <Section width="wide" className="band-chalk">
           <h2 className="heading-display text-3xl text-brand-900 sm:text-4xl">
             Recent articles on {topic.title}
           </h2>
@@ -246,7 +247,7 @@ export default async function TopicHubPage({
       )}
 
       {/* All topics link */}
-      <section>
+      <section className="band-cobalt">
         <div className="wrap">
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-sm font-medium text-brand-500">
@@ -267,7 +268,7 @@ export default async function TopicHubPage({
 
       {/* CTA */}
       <ClosingCta
-        className="pd-compass"
+        className="pd-compass band-chalk"
         heading={`Book a keynote on ${topic.title}`}
         copy="A virtual keynote, 45 minutes including Q&A. Customised for your audience."
         primaryHref="/contact?interest=keynote"

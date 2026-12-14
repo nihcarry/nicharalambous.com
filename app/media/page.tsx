@@ -8,6 +8,7 @@ import { ClosingCta } from "@/components/site/closing-cta";
 import { MediaBrowser } from "@/components/site/media-browser";
 import { featuredMedia, loadMediaCoverage, mediaStatLine, outletNames } from "@/lib/media-coverage";
 import { OUTPUT_PARADOX_PATH } from "@/lib/site";
+import "../v3-pass.css";
 
 const INTRO = "Press, podcasts, television, radio, video and talks.";
 
@@ -35,7 +36,7 @@ export default function MediaPage() {
   const description = `${stat}. ${INTRO}`;
 
   return (
-    <div className="v3 p-broadcast">
+    <div className="v3 p-broadcast v3-pass v3-inner">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -52,7 +53,7 @@ export default function MediaPage() {
           })),
         }}
       />
-      <section>
+      <section className="band-cobalt">
         <div className="wrap">
           <h1>Media and press</h1>
           <p className="lead">{INTRO}</p>
@@ -62,7 +63,7 @@ export default function MediaPage() {
       </section>
       <MediaBrowser items={items} featured={featured} />
       <ClosingCta
-        className="pd-broadcast"
+        className="pd-broadcast band-cobalt"
         heading="Book Nic for your event"
         copy="Virtual keynotes for conferences, corporate events, and webinars. 45 minutes, including Q&A."
         primaryHref="/contact?interest=keynote"

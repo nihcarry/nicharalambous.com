@@ -12,6 +12,7 @@ import { NewsletterBlock } from "@/components/site/newsletter-block";
 import { collectionPageJsonLd } from "@/lib/metadata";
 import { ClosingCta } from "@/components/site/closing-cta";
 import { OUTPUT_PARADOX_PATH } from "@/lib/site";
+import "../v3-pass.css";
 
 const STATIC_COVERS: Record<string, string> = {
   "do-fail-learn-repeat": "/slides/Do_Fail_Learn_repeate.jpg",
@@ -46,7 +47,7 @@ export default async function BooksPage() {
   const books = cmsBooks || FALLBACK_BOOKS;
 
   return (
-    <div className="v3 p-envelope">
+    <div className="v3 p-envelope v3-pass v3-inner">
       <JsonLd
         data={collectionPageJsonLd({
           name: "Books by Nic Haralambous",
@@ -54,7 +55,7 @@ export default async function BooksPage() {
           url: "https://www.nicharalambous.com/books",
         })}
       />
-      <section>
+      <section className="band-cobalt">
         <div className="wrap">
           <h1>My books</h1>
           <p className="lead">
@@ -62,7 +63,7 @@ export default async function BooksPage() {
           </p>
         </div>
       </section>
-      <section>
+      <section className="band-chalk">
         <div className="wrap book-grid">
           {books.map((book) => {
             const coverUrl = book.coverImage?.asset
@@ -95,7 +96,7 @@ export default async function BooksPage() {
         </div>
       </section>
       <ClosingCta
-        className="pd-envelope"
+        className="pd-envelope band-cobalt"
         heading="Want Nic at your next event?"
         copy="Virtual keynotes for conferences, corporate events, team sessions, and webinars. 45 minutes, including Q&A."
         primaryHref={OUTPUT_PARADOX_PATH}
@@ -103,7 +104,7 @@ export default async function BooksPage() {
         secondaryHref="/contact?interest=keynote"
         secondaryLabel="Book Nic"
       />
-      <NewsletterBlock />
+      <NewsletterBlock className="band-chalk" />
     </div>
   );
 }

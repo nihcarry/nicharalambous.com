@@ -265,7 +265,8 @@
 
 /* Pass 2. Workshops, coaching, about, and blog. */
 .v3.v3-pass .band-cobalt .quiet-link,
-.v3.v3-pass .band-chalk .quiet-link {
+.v3.v3-pass .band-chalk .quiet-link,
+.v3.v3-pass .band-chalk a.link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -353,7 +354,6 @@
   color: var(--cobalt) !important;
 }
 
-.v3.v3-pass .band-cobalt img.px,
 .v3.v3-pass .band-cobalt .about-books img {
   background: var(--chalk);
   padding: 8px;
@@ -472,11 +472,14 @@
   color: var(--ink) !important;
 }
 
+.v3.v3-pass .news.band-chalk,
 .v3.p-quill.v3-pass .news.band-chalk,
+.v3.v3-pass .news.band-chalk :is(h2, .lead, label, label em, p, a),
 .v3.p-quill.v3-pass .news.band-chalk :is(h2, .lead, label, label em, p, a) {
   color: var(--cobalt) !important;
 }
 
+.v3.v3-pass .news.band-chalk input,
 .v3.p-quill.v3-pass .news.band-chalk input {
   background: #fff;
   color: var(--ink);
@@ -484,11 +487,13 @@
   font-size: 16px;
 }
 
+.v3.v3-pass .news.band-chalk .btn,
 .v3.p-quill.v3-pass .news.band-chalk .btn {
   background: var(--cobalt) !important;
   color: #fff !important;
 }
 
+.v3.v3-pass .news.band-cobalt :is(h2, .lead, label, p),
 .v3.p-quill.v3-pass .news.band-cobalt :is(h2, .lead, label, p) {
   color: #fff !important;
 }
@@ -543,11 +548,18 @@
   color: #3a3f4b !important;
 }
 
-.v3.p-quill.v3-pass .post-card,
-.v3.p-quill.v3-pass .feature-card,
-.v3.p-quill.v3-pass .post-card :is(h3, p),
-.v3.p-quill.v3-pass .feature-card :is(h3, p) {
-  color: var(--ink);
+.v3.v3-pass .post-card,
+.v3.v3-pass .feature-card,
+.v3.v3-pass .post-card :is(h3, p),
+.v3.v3-pass .feature-card :is(h3, p),
+.v3.v3-pass .band-cobalt a.group,
+.v3.v3-pass .band-cobalt a.group :is(h3, p) {
+  color: var(--ink) !important;
+}
+
+.v3.v3-pass .media-chips button,
+.v3.v3-pass .tag {
+  min-height: 44px;
 }
 
 .v3.blog-post.v3-pass > article,

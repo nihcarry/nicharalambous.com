@@ -27,6 +27,7 @@ import { ClosingCta } from "@/components/site/closing-cta";
 import { JsonLd } from "@/components/json-ld";
 import { PortableText } from "@/components/portable-text";
 import { bookJsonLd } from "@/lib/metadata";
+import "../../v3-pass.css";
 
 /* ---------- Static cover images (used when CMS has no coverImage) ---------- */
 
@@ -131,7 +132,7 @@ export default async function BookPage({
   const buyUrl = getPrimaryBuyUrl(slug, book.buyLinks);
 
   return (
-    <div className="v3 p-envelope">
+    <div className="v3 p-envelope v3-pass v3-inner">
       {/* Structured data */}
       <JsonLd
         data={bookJsonLd({
@@ -145,7 +146,7 @@ export default async function BookPage({
       />
 
       {/* Hero */}
-      <section>
+      <section className="band-cobalt">
         <div className="wrap">
         <div className="flex flex-col gap-8 md:flex-row md:items-start">
           {/* Cover image */}
@@ -161,7 +162,7 @@ export default async function BookPage({
           )}
 
           <div className="flex-1">
-            <h1 className="heading-display-stroke-sm text-4xl text-brand-900 sm:text-5xl">
+            <h1>
               {book.title}
             </h1>
             {book.subtitle && (
@@ -190,7 +191,7 @@ export default async function BookPage({
 
       {/* Description */}
       {hasDescription && (
-        <section>
+        <section className="band-chalk">
           <div className="wrap">
             <h2 className="heading-display text-2xl text-brand-900 sm:text-3xl">
               About This Book
@@ -202,7 +203,7 @@ export default async function BookPage({
 
       {/* Related topics */}
       {book.relatedTopics && book.relatedTopics.length > 0 && (
-        <section>
+        <section className="band-cobalt">
           <div className="wrap">
           <h2 className="heading-display text-2xl text-brand-900 sm:text-3xl">
             Related Topics
@@ -224,7 +225,7 @@ export default async function BookPage({
 
       {/* CTA */}
       <ClosingCta
-        className="pd-envelope"
+        className="pd-envelope band-chalk"
         heading="The ideas in this book come alive in Nic's keynotes"
         copy="Real stories, actionable frameworks, tailored to your team. A virtual keynote, 45 minutes including Q&A."
         primaryHref="/keynotes/output-paradox-reengage-teams"

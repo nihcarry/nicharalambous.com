@@ -17,6 +17,7 @@ import {
 import { ClosingCta } from "@/components/site/closing-cta";
 import { JsonLd } from "@/components/json-ld";
 import { collectionPageJsonLd } from "@/lib/metadata";
+import "../v3-pass.css";
 
 /* ---------- Data fetching ---------- */
 
@@ -97,7 +98,7 @@ export default async function TopicsPage() {
   })).filter((slide) => slide.topics.length > 0);
 
   return (
-    <div className="v3 p-compass">
+    <div className="v3 p-compass v3-pass v3-inner">
       <JsonLd
         data={collectionPageJsonLd({
           name: "Topics — Nic Haralambous",
@@ -106,7 +107,7 @@ export default async function TopicsPage() {
           url: "https://www.nicharalambous.com/topics",
         })}
       />
-      <section>
+      <section className="band-cobalt">
         <div className="wrap">
           <h1>Topics</h1>
           <p className="lead">
@@ -115,8 +116,8 @@ export default async function TopicsPage() {
           <p className="lead">Explore each topic hub for related articles and keynote pathways.</p>
         </div>
       </section>
-      {slides.map((slide) => (
-        <section key={slide.id} id={slide.id}>
+      {slides.map((slide, index) => (
+        <section key={slide.id} id={slide.id} className={index % 2 === 0 ? "band-chalk" : "band-cobalt"}>
           <div className="wrap">
             <h2>{slide.heading}</h2>
             <p className="lead">{slide.description}</p>
@@ -132,7 +133,7 @@ export default async function TopicsPage() {
         </section>
       ))}
       <ClosingCta
-        className="pd-compass"
+        className="pd-compass band-cobalt"
         heading="The themes that run through Nic's keynotes"
         copy="Explore each topic hub for related articles and keynote pathways."
         primaryHref="/keynotes/output-paradox-reengage-teams"

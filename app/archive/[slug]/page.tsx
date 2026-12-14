@@ -13,6 +13,7 @@ import {
 import { gateThirdPartyEmbeds } from "@/lib/gate-embeds";
 import { ClosingCta } from "@/components/site/closing-cta";
 import { OUTPUT_PARADOX_PATH } from "@/lib/site";
+import "../../v3-pass.css";
 
 async function getArchivePost(slug: string): Promise<ArchivePostData | null> {
   try {
@@ -81,9 +82,9 @@ export default async function ArchivePostPage({
   const published = formatDate(post.publishedAt);
 
   return (
-    <div className="v3 p-quill">
+    <div className="v3 p-quill v3-pass">
       <article>
-        <section>
+        <section className="band-chalk">
           <div className="wrap">
             <header>
               <h1>{post.title}</h1>
@@ -129,7 +130,7 @@ export default async function ArchivePostPage({
         </section>
       </article>
       <ClosingCta
-        className="pd-quill"
+        className="pd-quill band-cobalt"
         heading="Read the latest"
         copy="For Nic's current thinking on curiosity, innovation, AI, and building businesses, visit the blog."
         primaryHref="/blog"
