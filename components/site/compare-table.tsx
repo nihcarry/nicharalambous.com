@@ -38,10 +38,10 @@ const ROWS: { label: string; cells: string[] }[] = [
     ],
   },
   {
-    label: "What your people do",
+    label: "What your people\u00A0do",
     cells: [
       "Then we upgrade it together, on your real work, so you leave with the changes set up and running.",
-      "Watch me work and ask questions",
+      "Watch me work and ask\u00A0questions",
       "Build their own workflows with me",
     ],
   },

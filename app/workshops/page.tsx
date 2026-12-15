@@ -112,6 +112,15 @@ export default function WorkshopsPage() {
               <IntroCallLink />
             </div>
           </div>
+          <img
+            className="hub-nic"
+            src="/v3/new/hero-mywk-emoji.webp"
+            alt="Illustrated Nic pointing at a calendar, an email, a checklist and a speech bubble"
+            width={1024}
+            height={1024}
+            loading="eager"
+            decoding="async"
+          />
         </div>
       </section>
       <section className="ws-pick band-chalk" id="formats">
