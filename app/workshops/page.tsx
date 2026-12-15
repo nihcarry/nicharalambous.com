@@ -147,11 +147,7 @@ export default function WorkshopsPage() {
                   </div>
                 </dl>
                 <div className="ws-card-cta">
-                  <a
-                    id={session.id}
-                    className={session.flagship ? "btn btn-wrap" : "btn btn-wrap ws-outline"}
-                    href={session.enquire}
-                  >
+                  <a id={session.id} className="btn" href={session.enquire}>
                     Enquire about the workshop
                   </a>
                   <a className="ws-see" href={session.href}>

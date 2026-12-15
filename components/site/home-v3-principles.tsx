@@ -8,21 +8,16 @@ const ICON = "/v3/home";
 
 export function HomeV3Principles() {
   const baseId = useId();
-  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
+  const [open, setOpen] = useState<string | null>(null);
 
   function toggle(num: string) {
-    setOpen((current) => {
-      const next = new Set(current);
-      if (next.has(num)) next.delete(num);
-      else next.add(num);
-      return next;
-    });
+    setOpen((current) => (current === num ? null : num));
   }
 
   return (
     <ol className="principle-list">
       {PRINCIPLES.map((item) => {
-        const isOpen = open.has(item.num);
+        const isOpen = open === item.num;
         const buttonId = `${baseId}-${item.num}-button`;
         const panelId = `${baseId}-${item.num}-panel`;
         return (

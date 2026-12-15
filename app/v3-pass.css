@@ -458,10 +458,89 @@
   border-radius: 0;
 }
 
-.v3.workshop-v4.v3-pass .fmt .btn.ws-outline {
-  background: transparent !important;
-  color: var(--cobalt) !important;
-  border: 2px solid var(--cobalt);
+.v3.workshop-v4.v3-pass .fmt {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.v3.workshop-v4.v3-pass .fmt .ws-card-cta .btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  background: var(--yellow) !important;
+  color: var(--ink) !important;
+  border: 0;
+}
+
+@media (min-width: 1100px) {
+  .v3.workshop-v4.v3-pass .fmt .ws-card-cta .btn {
+    white-space: nowrap;
+  }
+}
+
+.v3.workshop-v4.v3-pass .ws-unsure,
+.v3.workshop-v4.v3-pass .ws-unsure .wrap,
+.v3.workshop-v4.v3-pass .ws-unsure h2,
+.v3.workshop-v4.v3-pass .ws-unsure .final-sub,
+.v3.workshop-v4.v3-pass .ws-unsure .acts {
+  text-align: center;
+}
+
+.v3.workshop-v4.v3-pass .ws-unsure h2 {
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.v3.workshop-v4.v3-pass .ws-unsure .final-sub {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.v3.workshop-v4.v3-pass .ws-unsure .acts {
+  justify-content: center;
+}
+
+.v3.human-edge.v3-pass .hero.op .photo img {
+  mix-blend-mode: normal;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.v3.human-edge.v3-pass .talk-details .td-grid {
+  column-gap: 32px;
+  row-gap: 0;
+}
+
+@media (min-width: 901px) {
+  .v3.human-edge.v3-pass .talk-details .td-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .v3.human-edge.v3-pass .talk-details .td-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .v3.human-edge.v3-pass .talk-details .td-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.v3.human-edge.v3-pass .talk-details .td-grid li,
+.v3.human-edge.v3-pass .band-cobalt .td-grid li + li {
+  border-top: 1px solid #f2f1ec;
+  padding-top: 18px;
+  padding-bottom: 20px;
+}
+
+.v3.human-edge.v3-pass .talk-details .td-ico {
+  color: var(--yellow);
 }
 
 .v3.p-quill.v3-pass .band-cobalt > .wrap > :is(h1, h2, p, .lead) {

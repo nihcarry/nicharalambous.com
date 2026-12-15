@@ -802,14 +802,22 @@ body:has(#home-v3) .consent {
     right: 0;
     bottom: 0;
     left: auto;
-    width: 48.611%;
+    width: min(48.611%, 760px);
     height: auto;
     aspect-ratio: auto;
   }
 
-  .hero-photo img {
-    left: 0;
-    width: 121.51%;
+  #home-v3 .hero-photo img {
+    top: auto;
+    bottom: 0;
+    left: auto;
+    right: 0;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: right bottom;
   }
 
   .stats {

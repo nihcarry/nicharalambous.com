@@ -74,7 +74,8 @@ test("principles open from the live homepage descriptions", () => {
   assert.match(source, /aria-expanded=\{isOpen\}/);
   assert.match(source, /aria-controls=\{panelId\}/);
   assert.match(source, /type="button"/);
-  assert.match(source, /new Set\(\)/);
+  assert.match(source, /useState<string \| null>\(null\)/);
+  assert.match(source, /current === num \? null : num/);
   assert.equal(PRINCIPLES.length, 6);
   assert.equal(
     PRINCIPLES[0].body,

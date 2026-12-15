@@ -217,14 +217,39 @@
   display: none;
 }
 
-.home-nav .menu a {
+.home-nav .menu a,
+.home-nav .nav-acc {
   display: flex;
   align-items: center;
+  width: 100%;
   min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
   font-weight: 600;
   font-size: 20px;
   line-height: 1;
   letter-spacing: -0.1px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-nav .nav-acc {
+  justify-content: space-between;
+}
+
+.home-nav .nav-sub a {
+  padding-left: 16px;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.home-nav .nav-acc:focus-visible,
+.home-nav .menu a:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
 }
 
 .home-nav .menu-cta {
@@ -419,19 +444,82 @@
 
   .home-nav .nav-links {
     display: flex;
-    align-items: center;
-    gap: 27px;
+    align-items: stretch;
+    align-self: stretch;
+    gap: 8px;
+    height: 100%;
   }
 
-  .home-nav .nav-links a {
+  .home-nav .nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .home-nav .nav-parent {
     display: inline-flex;
     align-items: center;
+    gap: 6px;
     min-height: 44px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
     font-weight: 600;
     font-size: 21px;
     line-height: 1;
     letter-spacing: -0.105px;
     white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .home-nav .nav-caret {
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .home-nav .nav-drop {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 40;
+    min-width: 240px;
+    background: var(--chalk);
+    border: 2px solid var(--ink);
+    padding: 6px 0;
+  }
+
+  .home-nav .nav-item:nth-last-child(-n + 2) .nav-drop {
+    left: auto;
+    right: 0;
+  }
+
+  .home-nav .nav-drop[hidden] {
+    display: none;
+  }
+
+  .home-nav .nav-links .nav-drop a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    white-space: normal;
+    color: var(--ink);
+  }
+
+  .home-nav .nav-links .nav-drop a:hover,
+  .home-nav .nav-links .nav-drop a:focus-visible,
+  .home-nav .nav-parent:hover,
+  .home-nav .nav-parent:focus-visible,
+  .home-nav .nav-item.is-open > .nav-parent {
+    background: var(--yellow);
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
   }
 
   .home-nav .nav-cta {

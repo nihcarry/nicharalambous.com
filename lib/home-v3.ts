@@ -13,13 +13,63 @@ export const ENQUIRE_HREF = "/contact";
 
 export const KEYNOTE_HREF = OUTPUT_PARADOX_PATH;
 
-export const NAV_LINKS = [
-  { href: OUTPUT_PARADOX_PATH, label: "Keynotes" },
-  { href: "/workshops", label: "Workshops" },
-  { href: "/coaching", label: "Coaching" },
-  { href: "/about", label: "About" },
-  { href: "/blog", label: "Blog" },
-] as const;
+export type NavChild = {
+  href: string;
+  label: string;
+  external?: boolean;
+};
+
+/** Same groups and links as the live site header. */
+export const NAV_GROUPS: readonly {
+  id: string;
+  label: string;
+  links: readonly NavChild[];
+}[] = [
+  {
+    id: "keynotes",
+    label: "Keynotes",
+    links: [
+      { href: OUTPUT_PARADOX_PATH, label: "How to Future" },
+      { href: `${OUTPUT_PARADOX_PATH}#enquire`, label: "Enquire" },
+    ],
+  },
+  {
+    id: "workshops",
+    label: "Workshops",
+    links: [
+      { href: "/workshops", label: "All Workshops" },
+      { href: "/workshops/my-week-with-ai", label: "My week with AI" },
+      { href: "/workshops/executive-workflow-upgrade", label: "CEO Workflows" },
+      { href: "/workshops/team-workflow-upgrade", label: "Exec Teams" },
+    ],
+  },
+  {
+    id: "coaching",
+    label: "Coaching",
+    links: [
+      { href: "/coaching", label: "Accountability" },
+      { href: "/coaching/apply", label: "Pay What You Can" },
+    ],
+  },
+  {
+    id: "content",
+    label: "Content",
+    links: [
+      { href: "/blog", label: "Blog" },
+      { href: "/#newsletter", label: "Newsletter" },
+      { href: SOCIAL.youtube, label: "YouTube", external: true },
+      { href: "/books", label: "Books" },
+    ],
+  },
+  {
+    id: "about",
+    label: "About",
+    links: [
+      { href: "/about", label: "About" },
+      { href: "/media", label: "Media and press" },
+    ],
+  },
+];
 
 export const SPEAKER_REEL_HREF = "https://www.youtube.com/watch?v=aQ6UsPH4wKk";
 export const TEDX_HREF = "https://www.youtube.com/watch?v=SopFDmbznws";
