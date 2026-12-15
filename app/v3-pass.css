@@ -502,27 +502,9 @@
 }
 
 .v3.workshop-v4.v3-pass .fmt {
-  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
-}
-
-.v3.workshop-v4.v3-pass .fmt .fmt-hit::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.v3.workshop-v4.v3-pass .fmt .ws-see {
-  position: relative;
-  z-index: 2;
-}
-
-.v3.workshop-v4.v3-pass .fmt:has(.fmt-hit:focus-visible) {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
 }
 
 .v3.workshop-v4.v3-pass .ws-compare a.cmp-link {

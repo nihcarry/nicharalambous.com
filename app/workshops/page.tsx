@@ -149,14 +149,11 @@ export default function WorkshopsPage() {
                 <div className="ws-card-cta">
                   <a
                     id={session.id}
-                    className="btn fmt-hit"
+                    className="btn"
                     href={session.href}
                     aria-label={`Find out more about ${session.title}`}
                   >
                     Find out more
-                  </a>
-                  <a className="ws-see" href={session.href}>
-                    See the full session
                   </a>
                 </div>
               </article>
@@ -172,16 +169,6 @@ export default function WorkshopsPage() {
           </div>
         </div>
       </section>
-      <div className="ip pd-calendar band-chalk">
-        <div className="wrap">
-          <span>
-            <b>Accountability business coaching.</b> Two calls a month, plus chat in between.
-          </span>
-          <a className="link" href="/coaching" style={{ color: "#fff" }}>
-            See coaching
-          </a>
-        </div>
-      </div>
       <section className="ws-unsure band-cobalt">
         <div className="wrap">
           <h2>Not sure which{"\u00A0"}one?</h2>

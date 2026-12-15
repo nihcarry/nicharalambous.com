@@ -157,7 +157,9 @@ test("workshop pages carry the new copy, cross-links and no banned phrasing", ()
   assert.match(index, /href: "\/workshops\/executive-workflow-upgrade"/);
   assert.match(index, /href: "\/workshops\/team-workflow-upgrade"/);
   assert.match(index, /href: "\/workshops\/my-week-with-ai"/);
-  assert.match(index, /See the full session/);
+  assert.doesNotMatch(index, /See the full session/);
+  assert.doesNotMatch(index, /fmt-hit/);
+  assert.doesNotMatch(index, /See coaching/);
   assert.match(compare, /PATHS\.executive/);
   assert.match(compare, /PATHS\.grokWeek/);
   assert.match(compare, /PATHS\.team/);
