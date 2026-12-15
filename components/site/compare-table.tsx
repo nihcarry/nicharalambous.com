@@ -1,9 +1,14 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
+import { PATHS } from "@/lib/offers";
 
 /** Content Studio comparison. data-col drives the stacked mobile layout. */
-const COLS = ["The CEO AI Session", "My week with AI", "Senior Leaders AI Lab"] as const;
+const COLS = [
+  { title: "The CEO AI Session", href: PATHS.executive },
+  { title: "My week with AI", href: PATHS.grokWeek },
+  { title: "Senior Leaders AI Lab", href: PATHS.team },
+] as const;
 const TAB_IDS = ["exec", "my-week", "team"] as const;
 const TAB_LABELS = ["CEO", "My week", "Leaders"] as const;
 const ROWS: { label: string; cells: string[] }[] = [
@@ -33,10 +38,10 @@ const ROWS: { label: string; cells: string[] }[] = [
     ],
   },
   {
-    label: "What your people do",
+    label: "What your people\u00A0do",
     cells: [
       "Then we upgrade it together, on your real work, so you leave with the changes set up and running.",
-      "Watch me work and ask questions",
+      "Watch me work and ask\u00A0questions",
       "Build their own workflows with me",
     ],
   },
@@ -103,7 +108,11 @@ export function CompareTable({ highlight }: { highlight?: string }) {
               inert={selected ? undefined : true}
             >
               <div className="cmp-session">
-                <h3>{col}</h3>
+                <h3>
+                  <a className="cmp-link" href={col.href}>
+                    {col.title}
+                  </a>
+                </h3>
                 <dl>
                   {ROWS.map((row) => (
                     <div className="cmp-row" key={row.label}>
@@ -123,8 +132,10 @@ export function CompareTable({ highlight }: { highlight?: string }) {
             <tr>
               <th />
               {COLS.map((col) => (
-                <th key={col} className={col === highlight ? "hl" : undefined}>
-                  {col}
+                <th key={col.href} className={col.title === highlight ? "hl" : undefined}>
+                  <a className="cmp-link" href={col.href}>
+                    {col.title}
+                  </a>
                 </th>
               ))}
             </tr>
@@ -134,7 +145,7 @@ export function CompareTable({ highlight }: { highlight?: string }) {
               <tr key={row.label}>
                 <th>{row.label}</th>
                 {row.cells.map((cell, index) => (
-                  <td key={COLS[index]} className={COLS[index] === highlight ? "hl" : undefined} data-col={COLS[index]}>
+                  <td key={COLS[index].href} className={COLS[index].title === highlight ? "hl" : undefined} data-col={COLS[index].title}>
                     {cell}
                   </td>
                 ))}

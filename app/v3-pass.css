@@ -386,6 +386,49 @@
   color: var(--yellow);
 }
 
+.v3.workshop-v4.v3-pass .hero.hub .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 420px);
+  align-items: center;
+  gap: 40px;
+  min-height: 0;
+}
+
+.v3.workshop-v4.v3-pass .hero.hub .copy {
+  max-width: 40rem;
+  padding-top: 0;
+}
+
+.v3.workshop-v4.v3-pass .hero.hub .hub-nic {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  justify-self: end;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  cursor: default;
+}
+
+@media (max-width: 900px) {
+  .v3.workshop-v4.v3-pass .hero.hub .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .v3.workshop-v4.v3-pass .hero.hub .copy {
+    padding-top: 0;
+    max-width: none;
+  }
+
+  .v3.workshop-v4.v3-pass .hero.hub .hub-nic {
+    justify-self: center;
+    width: min(100%, 320px);
+  }
+}
+
 .v3.workshop-landing.v3-pass .hero.ws-hero :is(h1, .ws-sub, .ws-format-d, .ws-format-m, .ws-points li),
 .v3.workshop-landing.v3-pass .hero.ws-hero .ws-leave h2,
 .v3.workshop-v4.v3-pass .hero.hub :is(h1, .say),
@@ -462,6 +505,19 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+}
+
+.v3.workshop-v4.v3-pass .ws-compare a.cmp-link {
+  color: var(--cobalt);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.v3.workshop-v4.v3-pass .ws-compare a.cmp-link:hover,
+.v3.workshop-v4.v3-pass .ws-compare a.cmp-link:focus-visible {
+  color: #08241c;
+  text-decoration-thickness: 2px;
 }
 
 .v3.workshop-v4.v3-pass .fmt .ws-card-cta .btn {

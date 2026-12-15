@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { CompareTable } from "@/components/site/compare-table";
 import { IntroCallLink } from "@/components/site/checkout-cta";
-import { WorkflowMap } from "@/components/site/workflow-map";
 import { StickyBookBar } from "@/components/site/sticky-book";
 import { breadcrumbJsonLd } from "@/lib/metadata";
 import { PATHS, executiveWorkshopJsonLd, teamWorkshopJsonLd } from "@/lib/offers";
@@ -65,9 +64,7 @@ const SESSIONS = [
     length: "3 hours",
     who: "One to one, plus one exec\u00A0free",
     href: "/workshops/executive-workflow-upgrade",
-    enquire: "/workshops/executive-workflow-upgrade#enquire",
     id: "buy-exec-hub",
-    flagship: true,
   },
   {
     title: "Senior Leaders AI Lab",
@@ -76,9 +73,7 @@ const SESSIONS = [
     length: "Half a day",
     who: "Up to 10 senior leaders from one company",
     href: "/workshops/team-workflow-upgrade",
-    enquire: "/workshops/team-workflow-upgrade#enquire",
     id: "buy-team-hub",
-    flagship: false,
   },
   {
     title: "My week with AI",
@@ -87,9 +82,7 @@ const SESSIONS = [
     length: "90 minutes",
     who: "Up to 20 people",
     href: "/workshops/my-week-with-ai",
-    enquire: "/workshops/my-week-with-ai#enquire",
     id: "buy-my-week-hub",
-    flagship: false,
   },
 ] as const;
 
@@ -103,9 +96,7 @@ export default function WorkshopsPage() {
           { name: "Workshops", path: PATH },
         ])}
       />
-      <section className="hero hub wf band-cobalt">
-        <WorkflowMap />
-        <div className="hub-fade" aria-hidden="true" />
+      <section className="hero hub band-cobalt">
         <div className="wrap">
           <div className="copy">
             <h1>
@@ -121,6 +112,15 @@ export default function WorkshopsPage() {
               <IntroCallLink />
             </div>
           </div>
+          <img
+            className="hub-nic"
+            src="/v3/new/hero-mywk-emoji-cutout.webp"
+            alt="Illustrated Nic pointing at a calendar, an email, a checklist and a speech bubble"
+            width={1024}
+            height={1024}
+            loading="eager"
+            decoding="async"
+          />
         </div>
       </section>
       <section className="ws-pick band-chalk" id="formats">
@@ -128,7 +128,7 @@ export default function WorkshopsPage() {
           <h2>Pick the session that{"\u00A0"}fits</h2>
           <div className="formats">
             {SESSIONS.map((session) => (
-              <article className={session.flagship ? "fmt fmt-flag" : "fmt"} key={session.href}>
+              <article className="fmt" key={session.href}>
                 <h3>{session.title}</h3>
                 <p className="ws-aud">{session.audience}</p>
                 <p className="ws-desc">{session.description}</p>
@@ -147,11 +147,13 @@ export default function WorkshopsPage() {
                   </div>
                 </dl>
                 <div className="ws-card-cta">
-                  <a id={session.id} className="btn" href={session.enquire}>
-                    Enquire about the workshop
-                  </a>
-                  <a className="ws-see" href={session.href}>
-                    See the full session
+                  <a
+                    id={session.id}
+                    className="btn"
+                    href={session.href}
+                    aria-label={`Find out more about ${session.title}`}
+                  >
+                    Find out more
                   </a>
                 </div>
               </article>
@@ -167,16 +169,6 @@ export default function WorkshopsPage() {
           </div>
         </div>
       </section>
-      <div className="ip pd-calendar band-chalk">
-        <div className="wrap">
-          <span>
-            <b>Accountability business coaching.</b> Two calls a month, plus chat in between.
-          </span>
-          <a className="link" href="/coaching" style={{ color: "#fff" }}>
-            See coaching
-          </a>
-        </div>
-      </div>
       <section className="ws-unsure band-cobalt">
         <div className="wrap">
           <h2>Not sure which{"\u00A0"}one?</h2>

@@ -866,11 +866,6 @@
   box-shadow: none;
 }
 
-.v3.workshop-v4 .fmt-flag {
-  border: 2px solid var(--ws-accent);
-  box-shadow: 0 20px 40px rgba(12, 50, 38, 0.12);
-}
-
 .v3.workshop-v4 .fmt h3 {
   margin: 0;
   font-family: var(--sans);
