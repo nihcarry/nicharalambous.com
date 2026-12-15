@@ -16,7 +16,7 @@ import "../../app/v3-pass.css";
 function Check() {
   return (
     <svg className="ws-check" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-      <circle cx="9" cy="9" r="9" fill="#1D4ED8" />
+      <circle cx="9" cy="9" r="9" fill="#0C3226" />
       <path d="M5 9.2 L7.7 11.8 L13 6.2" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );

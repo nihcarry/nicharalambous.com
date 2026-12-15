@@ -34,7 +34,7 @@ test("embed url adds display params and stays empty without a base url", () => {
   assert.equal(url.searchParams.get("hide_event_type_details"), "1");
   assert.equal(url.searchParams.get("background_color"), "fbf9f4");
   assert.equal(url.searchParams.get("text_color"), "16181d");
-  assert.equal(url.searchParams.get("primary_color"), "2563eb");
+  assert.equal(url.searchParams.get("primary_color"), "0F3D2E");
   assert.equal(url.searchParams.get("hide_gdpr_banner"), null);
 });
 

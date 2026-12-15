@@ -138,7 +138,7 @@
 .v3.human-edge.v3-pass .enq input:focus,
 .v3.human-edge.v3-pass .enq textarea:focus {
   border-color: var(--cobalt);
-  box-shadow: 0 0 0 3px rgba(1, 42, 247, 0.25);
+  box-shadow: 0 0 0 3px rgba(15, 61, 46, 0.25);
 }
 
 .v3.human-edge.v3-pass .enq .enq-err {
