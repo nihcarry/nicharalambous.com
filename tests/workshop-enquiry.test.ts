@@ -150,12 +150,18 @@ test("workshop pages carry the new copy, cross-links and no banned phrasing", ()
   assert.match(landing, /id="enquire"|WorkshopEnquiryForm/);
   assert.doesNotMatch(landing, /Three ways to work with/);
 
-  assert.match(index, /Enquire about the workshop/);
-  assert.equal((index.match(/#enquire/g) || []).length, 3);
-  assert.match(index, /\/workshops\/executive-workflow-upgrade#enquire/);
-  assert.match(index, /\/workshops\/team-workflow-upgrade#enquire/);
-  assert.match(index, /\/workshops\/my-week-with-ai#enquire/);
+  assert.match(index, />\s*Find out more\s*</);
+  assert.doesNotMatch(index, /WorkflowMap/);
+  assert.doesNotMatch(index, /Enquire about the workshop/);
+  assert.doesNotMatch(index, /#enquire/);
+  assert.match(index, /href: "\/workshops\/executive-workflow-upgrade"/);
+  assert.match(index, /href: "\/workshops\/team-workflow-upgrade"/);
+  assert.match(index, /href: "\/workshops\/my-week-with-ai"/);
   assert.match(index, /See the full session/);
+  assert.match(compare, /PATHS\.executive/);
+  assert.match(compare, /PATHS\.grokWeek/);
+  assert.match(compare, /PATHS\.team/);
+  assert.match(compare, /className="cmp-link"/);
   assert.match(compare, /Virtual\./);
   assert.doesNotMatch(all, /Virtual by default/);
   assert.doesNotMatch(`${index}\n${compare}`, /in person|travel/i);
