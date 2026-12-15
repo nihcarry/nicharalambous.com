@@ -40,14 +40,14 @@ interface ThemeColors {
  */
 const FIXED_THEMES: Record<"default" | "ocean" | "forest" | "sunset", ThemeColors> = {
   default: {
-    swatch: "#2563eb",
+    swatch: "#0f3d2e",
     vars: {
-      "--color-accent-600": "#2563eb",
-      "--color-accent-500": "#3b82f6",
-      "--color-accent-400": "#60a5fa",
-      "--color-accent-100": "#dbeafe",
-      "--color-accent-50": "#eff6ff",
-      "--color-accent-800": "#1e40af",
+      "--color-accent-600": "#0f3d2e",
+      "--color-accent-500": "#1a5c45",
+      "--color-accent-400": "#2f6e56",
+      "--color-accent-100": "#d7ebe2",
+      "--color-accent-50": "#f1f7f4",
+      "--color-accent-800": "#08241c",
     },
   },
   ocean: {
@@ -87,7 +87,7 @@ const FIXED_THEMES: Record<"default" | "ocean" | "forest" | "sunset", ThemeColor
 
 /** 25 palettes complementary to nav/slate brand — used by shuffle. */
 const RANDOM_PALETTES: ThemeColors[] = [
-  { swatch: "#2563eb", vars: { "--color-accent-600": "#2563eb", "--color-accent-500": "#3b82f6", "--color-accent-400": "#60a5fa", "--color-accent-100": "#dbeafe", "--color-accent-50": "#eff6ff", "--color-accent-800": "#1e40af" } },
+  { swatch: "#0f3d2e", vars: { "--color-accent-600": "#0f3d2e", "--color-accent-500": "#1a5c45", "--color-accent-400": "#2f6e56", "--color-accent-100": "#d7ebe2", "--color-accent-50": "#f1f7f4", "--color-accent-800": "#08241c" } },
   { swatch: "#4f46e5", vars: { "--color-accent-600": "#4f46e5", "--color-accent-500": "#6366f1", "--color-accent-400": "#818cf8", "--color-accent-100": "#e0e7ff", "--color-accent-50": "#eef2ff", "--color-accent-800": "#3730a3" } },
   { swatch: "#7c3aed", vars: { "--color-accent-600": "#7c3aed", "--color-accent-500": "#8b5cf6", "--color-accent-400": "#a78bfa", "--color-accent-100": "#ede9fe", "--color-accent-50": "#f5f3ff", "--color-accent-800": "#5b21b6" } },
   { swatch: "#9333ea", vars: { "--color-accent-600": "#9333ea", "--color-accent-500": "#a855f7", "--color-accent-400": "#c084fc", "--color-accent-100": "#f3e8ff", "--color-accent-50": "#faf5ff", "--color-accent-800": "#6b21a8" } },
@@ -105,7 +105,7 @@ const RANDOM_PALETTES: ThemeColors[] = [
   { swatch: "#0891b2", vars: { "--color-accent-600": "#0891b2", "--color-accent-500": "#06b6d4", "--color-accent-400": "#22d3ee", "--color-accent-100": "#cffafe", "--color-accent-50": "#ecfeff", "--color-accent-800": "#155e75" } },
   { swatch: "#0284c7", vars: { "--color-accent-600": "#0284c7", "--color-accent-500": "#0ea5e9", "--color-accent-400": "#38bdf8", "--color-accent-100": "#e0f2fe", "--color-accent-50": "#f0f9ff", "--color-accent-800": "#0369a1" } },
   { swatch: "#0369a1", vars: { "--color-accent-600": "#0369a1", "--color-accent-500": "#0284c7", "--color-accent-400": "#0ea5e9", "--color-accent-100": "#e0f2fe", "--color-accent-50": "#f0f9ff", "--color-accent-800": "#075985" } },
-  { swatch: "#1d4ed8", vars: { "--color-accent-600": "#1d4ed8", "--color-accent-500": "#2563eb", "--color-accent-400": "#3b82f6", "--color-accent-100": "#dbeafe", "--color-accent-50": "#eff6ff", "--color-accent-800": "#1e40af" } },
+  { swatch: "#0c3226", vars: { "--color-accent-600": "#0c3226", "--color-accent-500": "#0f3d2e", "--color-accent-400": "#1a5c45", "--color-accent-100": "#d7ebe2", "--color-accent-50": "#f1f7f4", "--color-accent-800": "#08241c" } },
   { swatch: "#4338ca", vars: { "--color-accent-600": "#4338ca", "--color-accent-500": "#4f46e5", "--color-accent-400": "#6366f1", "--color-accent-100": "#e0e7ff", "--color-accent-50": "#eef2ff", "--color-accent-800": "#3730a3" } },
   { swatch: "#6d28d9", vars: { "--color-accent-600": "#6d28d9", "--color-accent-500": "#7c3aed", "--color-accent-400": "#8b5cf6", "--color-accent-100": "#ede9fe", "--color-accent-50": "#f5f3ff", "--color-accent-800": "#5b21b6" } },
   { swatch: "#be185d", vars: { "--color-accent-600": "#be185d", "--color-accent-500": "#db2777", "--color-accent-400": "#ec4899", "--color-accent-100": "#fce7f3", "--color-accent-50": "#fdf2f8", "--color-accent-800": "#9d174d" } },

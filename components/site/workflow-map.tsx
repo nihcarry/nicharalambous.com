@@ -75,7 +75,7 @@ export function WorkflowMap() {
       </div>
       <div className="wf-cursor" aria-hidden="true">
         <svg width="18" height="20" viewBox="0 0 18 20">
-          <path d="M1 1 L16 10 L9 11.5 L6 19 Z" fill="#2563eb" stroke="#fff" strokeWidth="1.2" />
+          <path d="M1 1 L16 10 L9 11.5 L6 19 Z" fill="#0f3d2e" stroke="#fff" strokeWidth="1.2" />
         </svg>
         <span>Nic</span>
       </div>

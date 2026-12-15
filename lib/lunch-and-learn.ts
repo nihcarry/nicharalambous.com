@@ -55,7 +55,7 @@ const DISPLAY_PARAMS: Record<string, string> = {
   hide_event_type_details: "1",
   background_color: "fbf9f4",
   text_color: "16181d",
-  primary_color: "2563eb",
+  primary_color: "0F3D2E",
 };
 
 /**

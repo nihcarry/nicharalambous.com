@@ -13,8 +13,8 @@
   --text: #16181d;
   --muted: #5e6270;
   --mutedd: #9aa0ae;
-  --blue: #2563eb;
-  --blue2: #7fa4ff;
+  --blue: #0f3d2e;
+  --blue2: #c5e0d4;
   --nbs: #dc2828;
   --serif: var(--font-inter), sans-serif;
   --sans: var(--font-inter), sans-serif;
@@ -806,7 +806,7 @@ html[data-nh-consent] .consent {
   justify-content: center;
   width: auto;
   height: auto;
-  background: var(--blue, #2563eb);
+  background: var(--blue, #0f3d2e);
   color: #fff;
   font-weight: 600;
   font-size: 16px;
@@ -1164,7 +1164,7 @@ html[data-nh-consent] .consent {
 /* Home */
 .v3 .hero {
   background-color: var(--ink);
-  background-image: radial-gradient(closest-side, rgba(37, 99, 235, 0.26), transparent);
+  background-image: radial-gradient(closest-side, rgba(15, 61, 46, 0.26), transparent);
   background-repeat: no-repeat;
   background-size: 860px 860px;
   background-position: right -160px bottom -240px;
@@ -4571,11 +4571,11 @@ html.fullshot .sticky-book{display:none!important}
 
 .v3 .wf-map tr.is-on th,
 .v3 .wf-map tr.is-on td {
-  background: rgba(37, 99, 235, 0.12);
+  background: rgba(15, 61, 46, 0.12);
 }
 
 .v3 .wf-map tr.is-on th {
-  box-shadow: inset 3px 0 0 #2563eb;
+  box-shadow: inset 3px 0 0 #0f3d2e;
 }
 
 .v3 .wf-short {
@@ -4587,7 +4587,7 @@ html.fullshot .sticky-book{display:none!important}
   width: 2px;
   height: 16px;
   margin-left: 3px;
-  background: #3b82f6;
+  background: #1a5c45;
   vertical-align: text-bottom;
   animation: wf-caret 1s steps(1) infinite;
 }
@@ -4620,7 +4620,7 @@ html.fullshot .sticky-book{display:none!important}
 
 .v3 .wf-cursor span {
   margin-left: 12px;
-  background: #2563eb;
+  background: #0f3d2e;
   color: #fff;
   font-size: 12px;
   font-weight: 600;

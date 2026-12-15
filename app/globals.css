@@ -24,12 +24,12 @@
   --color-brand-50: #f8fafc;
 
   /* Accent — used for CTAs, links, highlights */
-  --color-accent-600: #2563eb;
-  --color-accent-500: #3b82f6;
-  --color-accent-400: #60a5fa;
-  --color-accent-100: #dbeafe;
-  --color-accent-50: #eff6ff;
-  --color-accent-800: #1e40af;
+  --color-accent-600: #0f3d2e;
+  --color-accent-500: #1a5c45;
+  --color-accent-400: #2f6e56;
+  --color-accent-100: #d7ebe2;
+  --color-accent-50: #f1f7f4;
+  --color-accent-800: #08241c;
 
   /* Surface colors */
   --color-surface: #ffffff;
@@ -68,7 +68,7 @@
   --color-nav-bg: #232323;
   --color-nav-text: #f1f5f9;
   --color-nav-green: #00dc82;
-  --color-nav-blue: #0d6efd;
+  --color-nav-blue: #0f3d2e;
   --color-nav-red: #dc3545;
 
   /* Fixed header height — used for main content top padding so H1s aren’t covered */

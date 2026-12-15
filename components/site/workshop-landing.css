@@ -10,8 +10,8 @@
   --ws-line: #e4e0d7;
   --ws-card: #f8fafc;
   --ws-card-line: #e2e8f0;
-  --ws-accent: #1d4ed8;
-  --ws-accent-hover: #1e40af;
+  --ws-accent: #0c3226;
+  --ws-accent-hover: #08241c;
   --ws-on-dark: #c9ced8;
   --ws-on-dark-muted: #a3aab8;
   --ws-on-dark-soft: #dde1e8;
@@ -55,7 +55,7 @@
 
 .v3.workshop-landing .hero.ws-hero {
   background-color: var(--ws-ink);
-  background-image: radial-gradient(900px 500px at 10% 0%, rgba(37, 99, 235, 0.16), transparent 70%);
+  background-image: radial-gradient(900px 500px at 10% 0%, rgba(15, 61, 46, 0.16), transparent 70%);
   background-repeat: no-repeat;
   background-size: auto;
   background-position: 0 0;
@@ -93,7 +93,7 @@
   width: 48px;
   height: 3px;
   margin: 20px 0;
-  background: #3b82f6;
+  background: #1a5c45;
 }
 
 .v3.workshop-landing .ws-sub {
@@ -739,7 +739,7 @@
 /* Closing CTA */
 .v3.workshop-landing .ws-finale {
   background-color: var(--ws-ink);
-  background-image: radial-gradient(900px 500px at 100% 100%, rgba(37, 99, 235, 0.16), transparent 70%);
+  background-image: radial-gradient(900px 500px at 100% 100%, rgba(15, 61, 46, 0.16), transparent 70%);
   background-repeat: no-repeat;
   color: #fff;
 }
@@ -868,7 +868,7 @@
 
 .v3.workshop-v4 .fmt-flag {
   border: 2px solid var(--ws-accent);
-  box-shadow: 0 20px 40px rgba(29, 78, 216, 0.12);
+  box-shadow: 0 20px 40px rgba(12, 50, 38, 0.12);
 }
 
 .v3.workshop-v4 .fmt h3 {
