@@ -1,0 +1,713 @@
+/* Pass 1 restyle for the keynote page and the contact page. */
+.v3-pass {
+  background: var(--chalk);
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
+}
+
+.v3-pass h1,
+.v3-pass h2,
+.v3-pass h3,
+.v3.human-edge.v3-pass h1,
+.v3.human-edge.v3-pass h2,
+.v3.human-edge.v3-pass h3 {
+  font-family: var(--font-inter), sans-serif !important;
+  font-weight: 900;
+  text-wrap: pretty;
+}
+
+.v3-pass .band-cobalt {
+  background-color: var(--cobalt) !important;
+  background-image: none !important;
+  color: #fff;
+}
+
+.v3-pass .band-chalk {
+  background-color: var(--chalk) !important;
+  background-image: none !important;
+  color: var(--ink);
+}
+
+.v3.human-edge.v3-pass .band-cobalt h1,
+.v3.human-edge.v3-pass .band-cobalt h2,
+.v3.human-edge.v3-pass .band-cobalt h3,
+.v3.human-edge.v3-pass .band-cobalt p,
+.v3.human-edge.v3-pass .band-cobalt li,
+.v3.human-edge.v3-pass .band-cobalt em {
+  color: #fff !important;
+}
+
+.v3.human-edge.v3-pass .band-chalk h1,
+.v3.human-edge.v3-pass .band-chalk h2,
+.v3.human-edge.v3-pass .band-chalk h3,
+.v3.human-edge.v3-pass .band-chalk p,
+.v3.human-edge.v3-pass .band-chalk li,
+.v3.human-edge.v3-pass .band-chalk .big {
+  color: var(--ink) !important;
+}
+
+.v3.human-edge.v3-pass .band-chalk .pull em {
+  color: var(--cobalt) !important;
+}
+
+.v3.human-edge.v3-pass .band-cobalt .cover-n,
+.v3.human-edge.v3-pass .band-cobalt .arch .mono,
+.v3.human-edge.v3-pass .band-cobalt .shifts .n,
+.v3.human-edge.v3-pass .band-cobalt .leaves .mono {
+  color: var(--yellow) !important;
+}
+
+.v3.human-edge.v3-pass .band-cobalt .leaves,
+.v3.human-edge.v3-pass .band-cobalt .leaves div {
+  color: #fff !important;
+  border-top-color: #f2f1ec;
+}
+
+.v3.human-edge.v3-pass .band-cobalt .nums span {
+  color: var(--chalk) !important;
+}
+
+.v3.human-edge.v3-pass .band-cobalt .nums {
+  border-top-color: #f2f1ec;
+}
+
+/* Dark pixel art on the cobalt Apathy Trap band. Labels stay below, on cobalt.
+   .v3 .arch img uses mix-blend-mode: multiply, which tints the tile and the art blue. */
+.v3.human-edge.v3-pass .covers .arch img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 88px;
+  padding: 8px 6px;
+  background-color: #f2f1ec;
+  opacity: 1;
+  mix-blend-mode: normal;
+  filter: none;
+}
+
+.v3.human-edge.v3-pass .enquire .enq-head p,
+.v3.human-edge.v3-pass .enquire .quiet-link {
+  color: var(--ink) !important;
+}
+
+.v3.human-edge.v3-pass .enq,
+.v3.human-edge.v3-pass .enq-done {
+  background: #fbf9f4;
+  border: 1px solid #d8d1c2;
+  color: var(--ink);
+  box-shadow: 0 30px 60px rgba(10, 12, 16, 0.12);
+}
+
+.v3.human-edge.v3-pass .enq legend,
+.v3.human-edge.v3-pass .enq label.l,
+.v3.human-edge.v3-pass .enq .enq-note,
+.v3.human-edge.v3-pass .enq-done h3,
+.v3.human-edge.v3-pass .enq-done p,
+.v3.human-edge.v3-pass .enq .enq-opt span {
+  color: var(--ink) !important;
+}
+
+.v3.human-edge.v3-pass .enq .enq-opts {
+  background: #fff;
+  border-color: var(--cobalt);
+}
+
+.v3.human-edge.v3-pass .enq .enq-opt + .enq-opt {
+  border-color: var(--cobalt);
+}
+
+.v3.human-edge.v3-pass .enq .enq-opt input:checked + span {
+  background: var(--cobalt);
+  color: #fff !important;
+}
+
+.v3.human-edge.v3-pass .enq .enq-opt input:focus-visible + span {
+  outline-color: var(--ink);
+}
+
+.v3.human-edge.v3-pass .enq input[type="text"],
+.v3.human-edge.v3-pass .enq input[type="email"],
+.v3.human-edge.v3-pass .enq input[type="date"],
+.v3.human-edge.v3-pass .enq textarea {
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--cobalt);
+  color-scheme: light;
+}
+
+.v3.human-edge.v3-pass .enq input:focus,
+.v3.human-edge.v3-pass .enq textarea:focus {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(1, 42, 247, 0.25);
+}
+
+.v3.human-edge.v3-pass .enq .enq-err {
+  color: #9f1239;
+}
+
+.v3.human-edge.v3-pass .enq .enq-err a,
+.v3.human-edge.v3-pass .enq-done a {
+  color: var(--cobalt);
+}
+
+@media (max-width: 700px) {
+  .v3.human-edge.v3-pass .covers .arch img {
+    height: 64px;
+    padding: 4px;
+  }
+
+  .v3.human-edge.v3-pass .enq .enq-opt + .enq-opt {
+    border-top-color: var(--cobalt);
+  }
+}
+
+.v3.human-edge.v3-pass .band-cobalt .edge-q::before {
+  background: var(--yellow);
+}
+
+.v3-pass .band-cobalt h1,
+.v3-pass .band-cobalt p,
+.v3-pass .band-cobalt .lead,
+.v3-pass .band-cobalt .sub,
+.v3-pass .band-cobalt .talk-line,
+.v3-pass .band-cobalt .hero-for,
+.v3-pass .band-cobalt li,
+.v3-pass .band-chalk h1,
+.v3-pass .band-chalk h2,
+.v3-pass .band-chalk h3,
+.v3-pass .band-chalk .lead {
+  color: inherit;
+}
+
+.v3-pass .band-cobalt .hero-for::before {
+  background: #fff;
+}
+
+.v3-pass .band-cobalt .td-k,
+.v3-pass .band-cobalt .mono {
+  color: var(--yellow);
+}
+
+.v3-pass .band-cobalt .td-grid li + li {
+  border-top: 1px solid #f2f1ec;
+}
+
+.v3-pass .glow {
+  display: none;
+}
+
+.v3-pass .main::before {
+  content: none;
+}
+
+.v3-pass .btn,
+.v3-pass button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.v3-pass .btn:focus-visible,
+.v3-pass button.btn:focus-visible,
+.v3-pass input:focus-visible,
+.v3-pass textarea:focus-visible,
+.v3-pass select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.v3-pass input,
+.v3-pass textarea,
+.v3-pass select {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--cobalt);
+  font-size: 16px;
+}
+
+.v3-pass .band-cobalt a {
+  color: #fff;
+}
+
+.v3-pass .band-chalk a {
+  color: var(--cobalt);
+}
+
+.v3-pass .band-cobalt a.btn,
+.v3-pass .band-chalk a.btn,
+.v3-pass .band-cobalt button.btn,
+.v3-pass .band-chalk button.btn {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+@media (max-width: 767px) {
+  .v3-pass .top .lead a,
+  .v3-pass .micro a {
+    display: inline-block;
+    padding: 10px 0;
+    line-height: 24px;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+}
+
+/* Pass 2. Workshops, coaching, about, and blog. */
+.v3.v3-pass .band-cobalt .quiet-link,
+.v3.v3-pass .band-chalk .quiet-link,
+.v3.v3-pass .band-chalk a.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.v3.v3-pass .band-cobalt .quiet-link {
+  color: #fff !important;
+}
+
+.v3.v3-pass .band-chalk .quiet-link {
+  color: var(--cobalt) !important;
+}
+
+.v3.v3-pass .ip.band-chalk {
+  background: var(--chalk) !important;
+  color: var(--ink) !important;
+  border-top: 1px solid var(--cobalt);
+  border-bottom: 1px solid var(--cobalt);
+}
+
+.v3.v3-pass .ip.band-chalk b,
+.v3.v3-pass .ip.band-chalk span {
+  color: var(--ink) !important;
+}
+
+.v3.v3-pass .ip.band-chalk a {
+  color: var(--cobalt) !important;
+}
+
+.v3-inner.v3-pass .band-cobalt :is(h1, h2, h3, p, li, summary, .say, .lead, .body, .meta) {
+  color: #fff !important;
+}
+
+.v3-inner.v3-pass .band-chalk :is(h1, h2, h3, p, li, .lead, .body) {
+  color: var(--ink);
+}
+
+.v3.v3-pass .band-cobalt h1 em {
+  color: var(--yellow) !important;
+}
+
+.v3.v3-pass .band-cobalt .book {
+  background: var(--chalk);
+  border-color: #d8d1c2;
+  color: var(--ink);
+}
+
+.v3.v3-pass .band-cobalt .book :is(h2, h3, p, .price, small) {
+  color: var(--ink) !important;
+}
+
+.v3.v3-pass .band-cobalt .book .quiet-link {
+  color: var(--cobalt) !important;
+}
+
+.v3.v3-pass .band-cobalt .meter {
+  border-top-color: #f2f1ec;
+}
+
+.v3.v3-pass .band-cobalt .meter div {
+  color: var(--chalk) !important;
+}
+
+.v3.v3-pass .band-cobalt .meter b {
+  color: #fff !important;
+}
+
+.v3.v3-pass .band-cobalt .incl > div,
+.v3.v3-pass .band-cobalt .plain-card,
+.v3.v3-pass .band-cobalt .card {
+  background: var(--chalk) !important;
+  border-color: #d8d1c2 !important;
+  color: var(--ink) !important;
+}
+
+.v3.v3-pass .band-cobalt .incl :is(p, .mono),
+.v3.v3-pass .band-cobalt .plain-card :is(h2, h3, p, b, li),
+.v3.v3-pass .band-cobalt .card :is(h2, h3, p, li) {
+  color: var(--ink) !important;
+}
+
+.v3.v3-pass .band-cobalt .incl .mono,
+.v3.v3-pass .band-cobalt .plain-card .mono,
+.v3.v3-pass .band-cobalt .card .mono {
+  color: var(--cobalt) !important;
+}
+
+.v3.v3-pass .band-cobalt .about-books img {
+  background: var(--chalk);
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.v3.v3-pass .plain-card .btn.ghost {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.v3.workshop-landing.v3-pass .ws-proof .ws-h {
+  text-wrap: pretty;
+  max-width: 9.2em;
+}
+
+.v3.workshop-landing.v3-pass .ws-rule {
+  background: var(--yellow);
+}
+
+.v3.workshop-landing.v3-pass .ws-chip {
+  border-radius: 0;
+  background: transparent;
+  color: var(--yellow);
+  padding: 0;
+}
+
+.v3.workshop-landing.v3-pass .band-cobalt .ws-chip {
+  color: var(--yellow);
+}
+
+.v3.workshop-landing.v3-pass .hero.ws-hero :is(h1, .ws-sub, .ws-format-d, .ws-format-m, .ws-points li),
+.v3.workshop-landing.v3-pass .hero.ws-hero .ws-leave h2,
+.v3.workshop-v4.v3-pass .hero.hub :is(h1, .say),
+.v3.workshop-v4.v3-pass .band-cobalt > .wrap > h2,
+.v3.workshop-v4.v3-pass .ws-unsure :is(h2, .final-sub) {
+  color: #fff !important;
+}
+
+.v3.workshop-landing.v3-pass .band-cobalt .ws-h,
+.v3.workshop-landing.v3-pass .band-cobalt .ws-bio,
+.v3.workshop-landing.v3-pass .band-cobalt .ws-stats b,
+.v3.workshop-landing.v3-pass .band-cobalt .ws-stats span,
+.v3.workshop-landing.v3-pass .band-cobalt .ws-creds li,
+.v3.workshop-landing.v3-pass .band-cobalt .ws-map figcaption,
+.v3.workshop-landing.v3-pass .band-cobalt .ws-love,
+.v3.workshop-landing.v3-pass .ws-proof.band-cobalt .ws-body,
+.v3.workshop-landing.v3-pass .ws-proof.band-cobalt .ws-body a,
+.v3.workshop-landing.v3-pass .band-cobalt .faq summary,
+.v3.workshop-landing.v3-pass .band-cobalt .faq summary::after,
+.v3.workshop-landing.v3-pass .band-cobalt .faq details p {
+  color: #fff !important;
+}
+
+.v3.workshop-landing.v3-pass .band-cobalt .faq a {
+  color: var(--yellow) !important;
+}
+
+.v3.workshop-landing.v3-pass .band-cobalt .faq details {
+  border-color: #f2f1ec;
+}
+
+.v3.workshop-landing.v3-pass .band-cobalt .ws-steps .ws-num,
+.v3.workshop-landing.v3-pass .ws-qs .ws-num {
+  color: var(--cobalt) !important;
+}
+
+.v3.workshop-landing.v3-pass .band-cobalt .ws-outcome {
+  background: var(--chalk);
+  border-color: #d8d1c2;
+}
+
+.v3.workshop-landing.v3-pass .band-cobalt .ws-outcome :is(h3, p, .ws-num) {
+  color: var(--ink) !important;
+}
+
+.v3.workshop-landing.v3-pass .ws-quote :is(p, strong) {
+  color: var(--ink) !important;
+}
+
+.v3.workshop-landing.v3-pass .ws-quote-who span {
+  color: #3a3f4b !important;
+}
+
+.v3.workshop-landing.v3-pass .band-chalk :is(h2, .ws-h, .ws-body, .ws-payoff),
+.v3.workshop-landing.v3-pass .band-chalk .ws-points li,
+.v3.workshop-landing.v3-pass .band-chalk .ws-cta-alt {
+  color: var(--ink) !important;
+}
+
+.v3.workshop-landing.v3-pass .band-chalk .ws-cta-alt a,
+.v3.workshop-landing.v3-pass .band-chalk .ws-follow,
+.v3.workshop-landing.v3-pass .band-chalk .ws-follow a {
+  color: var(--cobalt) !important;
+}
+
+.v3.workshop-landing.v3-pass .btn,
+.v3.workshop-v4.v3-pass .btn {
+  background: var(--yellow) !important;
+  color: var(--ink) !important;
+  border-radius: 0;
+}
+
+.v3.workshop-v4.v3-pass .fmt {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.v3.workshop-v4.v3-pass .fmt .ws-card-cta .btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  background: var(--yellow) !important;
+  color: var(--ink) !important;
+  border: 0;
+}
+
+@media (min-width: 1100px) {
+  .v3.workshop-v4.v3-pass .fmt .ws-card-cta .btn {
+    white-space: nowrap;
+  }
+}
+
+.v3.workshop-v4.v3-pass .ws-unsure,
+.v3.workshop-v4.v3-pass .ws-unsure .wrap,
+.v3.workshop-v4.v3-pass .ws-unsure h2,
+.v3.workshop-v4.v3-pass .ws-unsure .final-sub,
+.v3.workshop-v4.v3-pass .ws-unsure .acts {
+  text-align: center;
+}
+
+.v3.workshop-v4.v3-pass .ws-unsure h2 {
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.v3.workshop-v4.v3-pass .ws-unsure .final-sub {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.v3.workshop-v4.v3-pass .ws-unsure .acts {
+  justify-content: center;
+}
+
+.v3.human-edge.v3-pass .hero.op .photo img {
+  mix-blend-mode: normal;
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.v3.human-edge.v3-pass .talk-details .td-grid {
+  column-gap: 32px;
+  row-gap: 0;
+}
+
+@media (min-width: 901px) {
+  .v3.human-edge.v3-pass .talk-details .td-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .v3.human-edge.v3-pass .talk-details .td-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .v3.human-edge.v3-pass .talk-details .td-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.v3.human-edge.v3-pass .talk-details .td-grid li,
+.v3.human-edge.v3-pass .band-cobalt .td-grid li + li {
+  border-top: 1px solid #f2f1ec;
+  padding-top: 18px;
+  padding-bottom: 20px;
+}
+
+.v3.human-edge.v3-pass .talk-details .td-ico {
+  color: var(--yellow);
+}
+
+.v3.p-quill.v3-pass .band-cobalt > .wrap > :is(h1, h2, p, .lead) {
+  color: #fff !important;
+}
+
+.v3.p-quill.v3-pass .band-chalk > .wrap > :is(h1, h2, p, .lead) {
+  color: var(--ink) !important;
+}
+
+.v3.v3-pass .news.band-chalk,
+.v3.p-quill.v3-pass .news.band-chalk,
+.v3.v3-pass .news.band-chalk :is(h2, .lead, label, label em, p, a),
+.v3.p-quill.v3-pass .news.band-chalk :is(h2, .lead, label, label em, p, a) {
+  color: var(--cobalt) !important;
+}
+
+.v3.v3-pass .news.band-chalk input,
+.v3.p-quill.v3-pass .news.band-chalk input {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--cobalt);
+  font-size: 16px;
+}
+
+.v3.v3-pass .news.band-chalk .btn,
+.v3.p-quill.v3-pass .news.band-chalk .btn {
+  background: var(--cobalt) !important;
+  color: #fff !important;
+}
+
+.v3.v3-pass .news.band-cobalt :is(h2, .lead, label, p),
+.v3.p-quill.v3-pass .news.band-cobalt :is(h2, .lead, label, p) {
+  color: #fff !important;
+}
+
+.v3.p-quill.v3-pass .closing.band-chalk,
+.v3.v3-pass .closing.band-chalk,
+.v3.v3-pass .closing.band-chalk :is(h2, .lead) {
+  color: var(--ink) !important;
+}
+
+.v3.p-quill.v3-pass .closing.band-cobalt,
+.v3.p-quill.v3-pass .closing.band-cobalt :is(h2, .lead) {
+  color: #fff !important;
+}
+
+.v3.v3-pass .pager a,
+.v3.v3-pass .pager span,
+.v3.v3-pass .topic-chips a {
+  color: var(--ink);
+  background: #fff;
+}
+
+.v3.v3-pass .pager a.is-on,
+.v3.v3-pass .topic-chips a.is-on {
+  background: var(--cobalt);
+  color: #fff;
+  border-color: var(--cobalt);
+}
+
+.v3.blog-post.v3-pass .band-chalk + .band-chalk {
+  border-top: 1px solid var(--cobalt);
+}
+
+.v3.blog-post.v3-pass .band-cobalt h2 {
+  color: #fff !important;
+}
+
+.v3.blog-post.v3-pass .band-cobalt .plain-card :is(h2, h3),
+.v3.blog-post.v3-pass .related a,
+.v3.blog-post.v3-pass .related a h3,
+.v3.blog-post.v3-pass .plain-card :is(h2, h3, p, li) {
+  color: var(--ink) !important;
+}
+
+.v3.blog-post.v3-pass .related a p,
+.v3.blog-post.v3-pass .plain-card p {
+  color: #3a3f4b !important;
+}
+
+.v3.v3-pass .post-card,
+.v3.v3-pass .feature-card,
+.v3.v3-pass .post-card :is(h3, p),
+.v3.v3-pass .feature-card :is(h3, p),
+.v3.v3-pass .band-cobalt a.group,
+.v3.v3-pass .band-cobalt a.group :is(h3, p) {
+  color: var(--ink) !important;
+}
+
+.v3.v3-pass .band-cobalt .biz-card,
+.v3.v3-pass .band-cobalt .biz-card :is(h3, p) {
+  color: var(--ink) !important;
+}
+
+.v3-inner.v3-pass .band-cobalt .on-band,
+.v3-inner.v3-pass .band-cobalt .on-band span {
+  color: #fff !important;
+}
+
+.v3.v3-pass .faq summary {
+  min-height: 44px;
+  align-items: center;
+}
+
+.v3.v3-pass .media-chips button,
+.v3.v3-pass .tag {
+  min-height: 44px;
+}
+
+.v3.blog-post.v3-pass > article,
+.v3.blog-post.v3-pass > article section {
+  background: var(--chalk);
+  color: var(--ink);
+}
+
+.v3.blog-post.v3-pass .prose-col,
+.v3.blog-post.v3-pass .prose-imported {
+  max-width: 68ch;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.v3.blog-post.v3-pass .prose-col :is(p, li),
+.v3.blog-post.v3-pass .prose-imported :is(p, li) {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink) !important;
+}
+
+.v3.blog-post.v3-pass .prose-col :is(h1, h2, h3, h4),
+.v3.blog-post.v3-pass .prose-imported :is(h1, h2, h3, h4) {
+  font-family: var(--font-inter), sans-serif !important;
+  font-weight: 900 !important;
+  color: var(--ink) !important;
+  text-wrap: pretty;
+  line-height: 1.2;
+}
+
+.v3.blog-post.v3-pass .prose-col a:not(.prose-cta):not(.btn),
+.v3.blog-post.v3-pass .prose-imported a:not(.prose-cta):not(.btn) {
+  color: var(--cobalt) !important;
+}
+
+.v3.blog-post.v3-pass .band-chalk > .wrap > :is(h2, p, .lead) {
+  color: var(--ink) !important;
+}
+
+.v3.blog-post.v3-pass .keynote-promo.band-cobalt .plain-card {
+  background: transparent !important;
+  border: 0;
+  color: #fff !important;
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.v3.blog-post.v3-pass .keynote-promo.band-cobalt .plain-card :is(h2, p) {
+  color: #fff !important;
+}
+
+.v3.blog-post.v3-pass .keynote-promo.band-cobalt .btn {
+  background: var(--yellow) !important;
+  color: var(--ink) !important;
+}
+
+.v3.blog-post.v3-pass .keynote-promo.band-cobalt .prose-col a.quiet-link {
+  color: #fff !important;
+}

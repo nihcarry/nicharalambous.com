@@ -8,6 +8,7 @@ import { breadcrumbJsonLd } from "@/lib/metadata";
 import { PATHS, executiveWorkshopJsonLd, teamWorkshopJsonLd } from "@/lib/offers";
 import { SITE_URL } from "@/lib/site";
 import "@/components/site/workshop-landing.css";
+import "../v3-pass.css";
 
 const PATH = PATHS.workshops;
 const URL = `https://www.nicharalambous.com${PATH}`;
@@ -62,7 +63,7 @@ const SESSIONS = [
     description:
       "For the CEO: a briefing call, then a custom session built for you. If the leader doesn't get AI, nobody else in the organisation will.",
     length: "3 hours",
-    who: "One to one, plus one exec free",
+    who: "One to one, plus one exec\u00A0free",
     href: "/workshops/executive-workflow-upgrade",
     enquire: "/workshops/executive-workflow-upgrade#enquire",
     id: "buy-exec-hub",
@@ -94,7 +95,7 @@ const SESSIONS = [
 
 export default function WorkshopsPage() {
   return (
-    <div className="v3 has-sticky workshop-v4" data-no-orphan-opt-out="true">
+    <div className="v3 has-sticky workshop-v4 v3-pass" data-no-orphan-opt-out="true">
       <JsonLd data={hubWorkshopsJsonLd()} />
       <JsonLd
         data={breadcrumbJsonLd([
@@ -102,7 +103,7 @@ export default function WorkshopsPage() {
           { name: "Workshops", path: PATH },
         ])}
       />
-      <section className="hero hub wf">
+      <section className="hero hub wf band-cobalt">
         <WorkflowMap />
         <div className="hub-fade" aria-hidden="true" />
         <div className="wrap">
@@ -122,7 +123,7 @@ export default function WorkshopsPage() {
           </div>
         </div>
       </section>
-      <section className="ws-pick" id="formats">
+      <section className="ws-pick band-chalk" id="formats">
         <div className="wrap">
           <h2>Pick the session that{"\u00A0"}fits</h2>
           <div className="formats">
@@ -146,11 +147,7 @@ export default function WorkshopsPage() {
                   </div>
                 </dl>
                 <div className="ws-card-cta">
-                  <a
-                    id={session.id}
-                    className={session.flagship ? "btn btn-wrap" : "btn btn-wrap ws-outline"}
-                    href={session.enquire}
-                  >
+                  <a id={session.id} className="btn" href={session.enquire}>
                     Enquire about the workshop
                   </a>
                   <a className="ws-see" href={session.href}>
@@ -162,7 +159,7 @@ export default function WorkshopsPage() {
           </div>
         </div>
       </section>
-      <section className="ws-compare">
+      <section className="ws-compare band-cobalt">
         <div className="wrap">
           <h2>How the sessions{"\u00A0"}compare</h2>
           <div className="cmp-panel">
@@ -170,7 +167,7 @@ export default function WorkshopsPage() {
           </div>
         </div>
       </section>
-      <div className="ip pd-calendar">
+      <div className="ip pd-calendar band-chalk">
         <div className="wrap">
           <span>
             <b>Accountability business coaching.</b> Two calls a month, plus chat in between.
@@ -180,7 +177,7 @@ export default function WorkshopsPage() {
           </a>
         </div>
       </div>
-      <section className="ws-unsure">
+      <section className="ws-unsure band-cobalt">
         <div className="wrap">
           <h2>Not sure which{"\u00A0"}one?</h2>
           <p className="final-sub">Book a free 20-minute intro call and we&apos;ll pick the session that fits.</p>

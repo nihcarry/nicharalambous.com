@@ -17,6 +17,7 @@ import {
 import { ClosingCta } from "@/components/site/closing-cta";
 import { JsonLd } from "@/components/json-ld";
 import { collectionPageJsonLd } from "@/lib/metadata";
+import "../v3-pass.css";
 
 /* ---------- Data fetching ---------- */
 
@@ -97,16 +98,16 @@ export default async function TopicsPage() {
   })).filter((slide) => slide.topics.length > 0);
 
   return (
-    <div className="v3 p-compass">
+    <div className="v3 p-compass v3-pass v3-inner">
       <JsonLd
         data={collectionPageJsonLd({
-          name: "Topics — Nic Haralambous",
+          name: "Topics, Nic Haralambous",
           description:
             "Explore core topics: curiosity, innovation, AI, entrepreneurship, focus, agency, and failure.",
           url: "https://www.nicharalambous.com/topics",
         })}
       />
-      <section>
+      <section className="band-cobalt">
         <div className="wrap">
           <h1>Topics</h1>
           <p className="lead">
@@ -115,8 +116,8 @@ export default async function TopicsPage() {
           <p className="lead">Explore each topic hub for related articles and keynote pathways.</p>
         </div>
       </section>
-      {slides.map((slide) => (
-        <section key={slide.id} id={slide.id}>
+      {slides.map((slide, index) => (
+        <section key={slide.id} id={slide.id} className={index % 2 === 0 ? "band-chalk" : "band-cobalt"}>
           <div className="wrap">
             <h2>{slide.heading}</h2>
             <p className="lead">{slide.description}</p>
@@ -132,7 +133,7 @@ export default async function TopicsPage() {
         </section>
       ))}
       <ClosingCta
-        className="pd-compass"
+        className="pd-compass band-cobalt"
         heading="The themes that run through Nic's keynotes"
         copy="Explore each topic hub for related articles and keynote pathways."
         primaryHref="/keynotes/output-paradox-reengage-teams"
@@ -150,7 +151,7 @@ const FALLBACK_TOPICS: TopicHubListItem[] = [
     title: "Curiosity",
     slug: "curiosity",
     oneSentenceSummary:
-      "Curiosity is the god particle of innovation — the fundamental force that drives experimentation, learning, and breakthrough thinking.",
+      "Curiosity is the god particle of innovation, the fundamental force that drives experimentation, learning, and breakthrough thinking.",
     relatedKeynotes: [],
     seo: null,
   },
@@ -168,7 +169,7 @@ const FALLBACK_TOPICS: TopicHubListItem[] = [
     title: "Entrepreneurship",
     slug: "entrepreneurship",
     oneSentenceSummary:
-      "Building businesses from scratch — the Do/Fail/Learn/Repeat cycle, resilience, and why 'just avoid dying' is sometimes the best strategy.",
+      "Building businesses from scratch, the Do/Fail/Learn/Repeat cycle, resilience, and why 'just avoid dying' is sometimes the best strategy.",
     relatedKeynotes: [],
     seo: null,
   },
@@ -195,7 +196,7 @@ const FALLBACK_TOPICS: TopicHubListItem[] = [
     title: "Agency",
     slug: "agency",
     oneSentenceSummary:
-      "High agency — the belief that you can influence outcomes — separates breakthrough teams from stagnant ones.",
+      "High agency, the belief that you can influence outcomes, separates breakthrough teams from stagnant ones.",
     relatedKeynotes: [],
     seo: null,
   },

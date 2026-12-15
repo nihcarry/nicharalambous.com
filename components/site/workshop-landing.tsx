@@ -11,6 +11,7 @@ import {
   type WorkshopPageData,
 } from "@/lib/workshop-pages";
 import "./workshop-landing.css";
+import "../../app/v3-pass.css";
 
 function Check() {
   return (
@@ -53,7 +54,7 @@ export function WorkshopLanding({ page }: { page: WorkshopPageData }) {
   const fiveSteps = page.steps.length === 5;
 
   return (
-    <div className="v3 has-sticky workshop-landing" data-no-orphan-opt-out="true">
+    <div className="v3 has-sticky workshop-landing v3-pass" data-no-orphan-opt-out="true">
       <JsonLd data={page.jsonLd} />
       <JsonLd
         data={breadcrumbJsonLd([
@@ -63,7 +64,7 @@ export function WorkshopLanding({ page }: { page: WorkshopPageData }) {
         ])}
       />
 
-      <section className="hero ws-hero">
+      <section className="hero ws-hero band-cobalt">
         <div className="wrap">
           <div className="ws-copy">
             <h1>{page.h1}</h1>
@@ -100,7 +101,7 @@ export function WorkshopLanding({ page }: { page: WorkshopPageData }) {
         </div>
       </section>
 
-      <section className="ws-questions">
+      <section className="ws-questions band-chalk">
         <div className="wrap">
           <h2 className="ws-h">Three questions</h2>
           <ol className="ws-qs">
@@ -115,7 +116,7 @@ export function WorkshopLanding({ page }: { page: WorkshopPageData }) {
         </div>
       </section>
 
-      <section className="ws-proof">
+      <section className="ws-proof band-cobalt">
         <div className="wrap">
           <div className="ws-proof-top">
             <div>
@@ -150,7 +151,7 @@ export function WorkshopLanding({ page }: { page: WorkshopPageData }) {
         </div>
       </section>
 
-      <section className="ws-callout-band">
+      <section className="ws-callout-band band-chalk">
         <div className="wrap">
           <div className="ws-callout">
             <h2 className="ws-h">{page.interruptLead}</h2>
@@ -159,7 +160,7 @@ export function WorkshopLanding({ page }: { page: WorkshopPageData }) {
         </div>
       </section>
 
-      <section className="ws-session">
+      <section className="ws-session band-cobalt">
         <div className="wrap">
           <div className="ws-section-head">
             <h2 className="ws-h">{page.stepsHeading}</h2>
@@ -180,14 +181,14 @@ export function WorkshopLanding({ page }: { page: WorkshopPageData }) {
         </div>
       </section>
 
-      <section className="ws-audience">
+      <section className="ws-audience band-chalk">
         <div className="wrap">
           <h2 className="ws-h">{page.audienceHeading}</h2>
           {page.audience}
         </div>
       </section>
 
-      <section className="ws-runner">
+      <section className="ws-runner band-cobalt">
         <div className="wrap ws-runner-grid">
           <h2 className="ws-h ws-runner-title">Who&apos;s running it</h2>
           <img className="ws-photo" src={page.photo} alt={page.photoAlt} width={1000} height={1250} />
@@ -210,7 +211,7 @@ export function WorkshopLanding({ page }: { page: WorkshopPageData }) {
         </div>
       </section>
 
-      <section className="ws-finale">
+      <section className="ws-finale band-chalk">
         <div className="wrap ws-finale-grid">
           <div className="ws-finale-copy">
             <h2>{page.ctaTitle}</h2>
@@ -234,7 +235,7 @@ export function WorkshopLanding({ page }: { page: WorkshopPageData }) {
         </div>
       </section>
 
-      <section className="ws-faq">
+      <section className="ws-faq band-cobalt">
         <div className="wrap">
           <h2 className="ws-h">FAQ</h2>
           <div className="faq">

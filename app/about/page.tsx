@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { personJsonLd } from "@/lib/metadata";
 import { ClosingCta } from "@/components/site/closing-cta";
 import { OUTPUT_PARADOX_PATH } from "@/lib/site";
+import "../v3-pass.css";
 
 export const metadata: Metadata = {
   title: "About",
@@ -24,12 +25,12 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="v3 p-person">
+    <div className="v3 p-person v3-pass v3-inner">
       <JsonLd data={personJsonLd()} />
-      <section>
+      <section className="band-cobalt">
         <div className="wrap about-hero">
           <div>
-            <h1>I am Nic Haralambous</h1>
+            <h1>I am Nic&nbsp;Haralambous</h1>
             <p className="lead">
               I am a keynote speaker, entrepreneur, product builder, and best-selling author. I have been building businesses since I was 16. I have had 4 exits, and I have spent more than 20 years learning lessons through failure and success.
             </p>
@@ -46,7 +47,7 @@ export default function AboutPage() {
           />
         </div>
       </section>
-      <section>
+      <section className="band-chalk">
         <div className="wrap">
           <div className="prose-col story">
           <p>
@@ -63,7 +64,7 @@ export default function AboutPage() {
             , coaching, or building products.
           </p>
           <blockquote style={{ margin: "36px 0", paddingLeft: 18, borderLeft: "4px solid var(--blue)" }}>
-            <p style={{ fontFamily: "var(--serif)", fontSize: 32, lineHeight: 1.15, color: "var(--text)" }}>
+            <p style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 32, lineHeight: 1.15, color: "var(--text)" }}>
               &ldquo;Plan in decades. Think in years. Work in months. Live in days.&rdquo;
             </p>
             <p className="meta">Nic Haralambous</p>
@@ -71,7 +72,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="dark pd-person">
+      <section className="dark pd-person band-cobalt">
         <div className="wrap">
           <h2>Career</h2>
           <div className="career" style={{ marginTop: 28 }}>
@@ -92,7 +93,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section>
+      <section className="band-chalk">
         <div className="wrap">
           <h2>Businesses</h2>
           <p className="lead">What I&apos;m building now.</p>
@@ -111,7 +112,7 @@ export default function AboutPage() {
           </p>
         </div>
       </section>
-      <section>
+      <section className="band-cobalt">
         <div className="wrap">
           <h2>Books</h2>
           <div className="about-books">
@@ -127,9 +128,9 @@ export default function AboutPage() {
         </div>
       </section>
       <ClosingCta
-        className="pd-person"
+        className="pd-person band-chalk"
         heading="Want Nic at your next event?"
-        copy="Virtual keynotes for conferences, corporate events, team offsites, and webinars. 45 minutes, including Q&A."
+        copy="Virtual keynotes for conferences, corporate events, team sessions, and webinars. 45 minutes, including Q&A."
         primaryHref={OUTPUT_PARADOX_PATH}
         primaryLabel="See the keynote"
         secondaryHref="/contact?interest=keynote"

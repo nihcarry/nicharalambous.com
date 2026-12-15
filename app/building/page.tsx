@@ -24,6 +24,7 @@ import { Section } from "@/components/section";
 import { JsonLd } from "@/components/json-ld";
 import { collectionPageJsonLd } from "@/lib/metadata";
 import { ArrowRight, Crosshair } from "lucide-react";
+import "../v3-pass.css";
 
 /* ---------- Data fetching ---------- */
 
@@ -126,7 +127,7 @@ export default async function BusinessesPage() {
   const { exits, deadpool } = partitionBusinesses(all);
 
   return (
-    <div className="v3 p-gear">
+    <div className="v3 p-gear v3-pass v3-inner">
       <JsonLd
         data={collectionPageJsonLd({
           name: "Businesses by Nic Haralambous",
@@ -136,7 +137,7 @@ export default async function BusinessesPage() {
         })}
       />
 
-      <section id="hero">
+      <section id="hero" className="band-cobalt">
         <div className="wrap">
           <h1>Building</h1>
           <p className="lead">
@@ -148,7 +149,7 @@ export default async function BusinessesPage() {
         </div>
       </section>
 
-      <Section id="active" width="wide" className="relative z-10">
+      <Section id="active" width="wide" className="relative z-10 band-chalk">
         <div className="mb-8">
           <h2>What I&apos;m Building Now</h2>
           <p className="lead">Live products I&apos;m actively shipping right now.</p>
@@ -177,7 +178,7 @@ export default async function BusinessesPage() {
                 <p className="mt-1 font-mono text-sm uppercase tracking-[0.16em] text-brand-500">
                   {getHostname(build.url)}
                 </p>
-                <p className="mt-2 flex-1 font-mono text-sm leading-snug text-brand-600">
+                <p className="mt-2 flex-1 text-sm leading-snug text-brand-600">
                   {build.summary}
                 </p>
                 <div className="mt-3 flex justify-end">
@@ -190,7 +191,7 @@ export default async function BusinessesPage() {
       </Section>
 
       {exits.length > 0 && (
-        <Section id="past-startups" width="wide" className="relative z-10">
+        <Section id="past-startups" width="wide" className="relative z-10 band-cobalt">
           <div className="mb-8">
             <h2>Past Startups</h2>
             <p className="lead">Businesses I co-founded and have exited.</p>
@@ -208,7 +209,7 @@ export default async function BusinessesPage() {
       )}
 
       {deadpool.length > 0 && (
-        <Section id="deadpool" width="wide" className="relative z-10">
+        <Section id="deadpool" width="wide" className="relative z-10 band-chalk">
           <div className="mb-8">
             <h2>Deadpool</h2>
             <p className="lead">Businesses that didn&apos;t make it.</p>
@@ -251,8 +252,8 @@ function BusinessCard({ business, variant }: BusinessCardProps) {
     ? "text-base font-extrabold tracking-tight uppercase text-brand-700"
     : "text-lg font-extrabold tracking-tight uppercase text-brand-900";
   const cardClassName = deadpool
-    ? "border border-[#d8d1c2] bg-[#fbf9f4] p-4"
-    : "flex h-full flex-col overflow-hidden border border-[#d8d1c2] bg-[#fbf9f4]";
+    ? "biz-card border border-[#d8d1c2] bg-[#fbf9f4] p-4"
+    : "biz-card flex h-full flex-col overflow-hidden border border-[#d8d1c2] bg-[#fbf9f4]";
 
   const statusBadge = active ? (
     <span className="shrink-0 bg-accent-100 px-2.5 py-0.5 text-sm font-semibold text-accent-600">Active</span>
@@ -295,7 +296,7 @@ function BusinessCard({ business, variant }: BusinessCardProps) {
           <p className="mt-1 font-mono text-sm text-brand-500">{business.role}</p>
         )}
         {business.description && (
-          <p className="mt-3 flex-1 font-mono text-sm leading-relaxed text-brand-600">
+          <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-600">
             {business.description}
           </p>
         )}

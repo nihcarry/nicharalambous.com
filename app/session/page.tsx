@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "../v3-pass.css";
 
 export const metadata: Metadata = {
   title: "Accountability business coaching",
@@ -9,10 +10,10 @@ export const metadata: Metadata = {
 /** Static-export stand-in for the CloudFront redirect. The live 301 is set at deploy. */
 export default function SessionRedirect() {
   return (
-    <div className="v3 p-person">
+    <div className="v3 p-person v3-pass v3-inner">
       <meta httpEquiv="refresh" content="0;url=/coaching" />
       <link rel="canonical" href="https://www.nicharalambous.com/coaching" />
-      <section className="top">
+      <section className="top band-cobalt">
         <div className="wrap">
           <h1>This page has moved</h1>
           <p className="lead">

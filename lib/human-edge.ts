@@ -81,7 +81,7 @@ export const HUMAN_EDGE_PROBLEM = {
   source: "Source: ActivTrak State of the Workplace",
   pullBefore:
     "Artificial Intelligence won't kill your business. The other AI you should be worried about is",
-  pullEm: "Apathy and Indifference.",
+  pullEm: "Apathy and\u00A0Indifference.",
 } as const;
 
 export const HUMAN_EDGE_COVERS = {
@@ -120,7 +120,7 @@ export const HUMAN_EDGE_COVERS = {
       },
       {
         number: "02",
-        heading: "Fix placement, not performance",
+        heading: "Fix placement, not\u00A0performance",
         body: "Most disengagement isn't a person problem. It's a seat problem.",
       },
       {
@@ -148,7 +148,7 @@ export const HUMAN_EDGE_COVERS = {
       },
       {
         number: "04",
-        text: "One change your team can make in the room, before the applause stops",
+        text: "One change your team can make in the room, before the call ends",
       },
     ],
   },
@@ -172,7 +172,7 @@ export const HUMAN_EDGE_TESTIMONIALS = [
   {
     initial: "D",
     quote:
-      "\u201cNic is a successful serial entrepreneur and a great communicator who tells it like it is. His keynotes are always engaging and keep the attendees captivated.\u201d",
+      "\u201cNic is a successful serial entrepreneur and a great communicator who tells it like it is. His keynotes are always engaging and keep the attendees\u00A0captivated.\u201d",
     name: "Don Weiss",
     role: "Columbia Business School",
   },
@@ -217,7 +217,7 @@ export const KEYNOTE_ENQUIRY_FORMATS: readonly {
   {
     value: "virtual",
     label: "Virtual keynote",
-    note: "Price on request. 45 minutes, including Q&A, for an all-hands, offsite or webinar.",
+    note: "Price on request. 45 minutes, including Q&A, for an all-hands, team session or webinar.",
   },
 ];
 

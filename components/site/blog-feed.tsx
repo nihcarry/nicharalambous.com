@@ -1,4 +1,5 @@
 import type { BlogPostListItem } from "@/lib/sanity/queries";
+import { keepLastPair } from "@/lib/keep-last-pair";
 import { BLOG_PAGE_SIZE, blogPagePath } from "@/lib/blog-index";
 import { NewsletterBlock } from "@/components/site/newsletter-block";
 import { TopicChips } from "@/components/site/topic-chips";
@@ -39,7 +40,7 @@ export function BlogFeed({
     <>
       {prev ? <link rel="prev" href={prev} /> : null}
       {next ? <link rel="next" href={next} /> : null}
-      <section>
+      <section className="band-cobalt">
         <div className="wrap">
           <h1>Blog</h1>
           <p className="lead">
@@ -52,7 +53,7 @@ export function BlogFeed({
         </div>
       </section>
       {latest ? (
-        <section>
+        <section className="band-chalk">
           <div className="wrap">
             <h2>Latest</h2>
             <a className="feature-card" href={`/blog/${latest.slug}`}>
@@ -68,14 +69,14 @@ export function BlogFeed({
               )}
               <span>
                 {metaLine(latest) ? <span className="meta">{metaLine(latest)}</span> : null}
-                <h3>{latest.title}</h3>
+                <h3>{keepLastPair(latest.title)}</h3>
                 {latest.excerpt ? <p>{latest.excerpt}</p> : null}
               </span>
             </a>
           </div>
         </section>
       ) : null}
-      <section>
+      <section className={latest ? "band-cobalt" : "band-chalk"}>
         <div className="wrap">
           {cards.length > 0 ? (
             <div className="post-grid">
@@ -88,8 +89,8 @@ export function BlogFeed({
           ) : null}
         </div>
       </section>
-      {cards.length > 0 ? <NewsletterBlock /> : null}
-      <section>
+      {cards.length > 0 ? <NewsletterBlock className={latest ? "band-chalk" : "band-cobalt"} /> : null}
+      <section className={latest ? "band-cobalt" : "band-chalk"}>
         <div className="wrap">
           {second.length > 0 ? (
             <div className="post-grid">
@@ -127,7 +128,7 @@ function PostCard({ post }: { post: BlogPostListItem }) {
   const topic = post.topics?.[0];
   return (
     <a className="post-card" href={`/blog/${post.slug}`}>
-      <h3>{post.title}</h3>
+      <h3>{keepLastPair(post.title)}</h3>
       {post.excerpt ? <p>{post.excerpt}</p> : null}
       <span className="meta">
         {topic ? topic.title : "Blog"}

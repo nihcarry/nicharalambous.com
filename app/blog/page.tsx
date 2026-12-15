@@ -8,6 +8,7 @@ import { ClosingCta } from "@/components/site/closing-cta";
 import { blogPageCount, getBlogPosts } from "@/lib/blog-index";
 import { collectionPageJsonLd } from "@/lib/metadata";
 import { OUTPUT_PARADOX_PATH } from "@/lib/site";
+import "../v3-pass.css";
 
 const URL = "https://www.nicharalambous.com/blog";
 
@@ -29,7 +30,7 @@ export default async function BlogPage() {
   const pageCount = blogPageCount(posts.length);
 
   return (
-    <div className="v3 p-quill">
+    <div className="v3 p-quill v3-pass">
       <JsonLd
         data={collectionPageJsonLd({
           name: "Blog | Nic Haralambous",
@@ -39,8 +40,8 @@ export default async function BlogPage() {
       />
       <BlogFeed posts={posts} page={1} pageCount={pageCount} />
       <ClosingCta
-        className="pd-quill"
-        heading="Want these ideas as a keynote?"
+        className="pd-quill band-chalk"
+        heading="Want these ideas as a&nbsp;keynote?"
         copy="The ideas on this blog come alive in Nic's virtual keynotes. 45 minutes, including Q&A. Real stories, actionable frameworks, tailored to your team."
         primaryHref={OUTPUT_PARADOX_PATH}
         primaryLabel="See the keynote"

@@ -315,7 +315,7 @@ export const leadersWorkshop: WorkshopPageData = {
         />
       </ul>
       <p className="ws-follow">
-        It isn&apos;t for a whole department or an all-hands; for a bigger room, the{" "}
+        It isn&apos;t for a whole department or an all-hands; for a bigger group, the{" "}
         <WLink href={LUNCH_AND_LEARN_PATH}>lunch and learn</WLink> or a{" "}
         <WLink href={KEYNOTE_PATH}>keynote</WLink> is the better fit. For the CEO&apos;s own week, one to one, that&apos;s{" "}
         <WLink href={PATHS.executive}>The CEO AI Session</WLink>.
@@ -327,7 +327,7 @@ export const leadersWorkshop: WorkshopPageData = {
       question: "How is this different from the lunch and learn?",
       answer: (
         <>
-          The <WLink href={LUNCH_AND_LEARN_PATH}>lunch and learn</WLink> is a 45-minute How to Future slot for a wider room: a 20-minute talk plus Q&amp;A. This is a half day of building on their own work.
+          The <WLink href={LUNCH_AND_LEARN_PATH}>lunch and learn</WLink> is a 45-minute How to Future slot for a wider group: a 20-minute talk plus Q&amp;A. This is a half day of building on their own work.
         </>
       ),
     },

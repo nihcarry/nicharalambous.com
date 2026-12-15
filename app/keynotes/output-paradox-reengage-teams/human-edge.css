@@ -20,7 +20,7 @@
   color: #fff;
   margin-top: 20px;
   max-width: 640px;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .v3.human-edge .hero .talk-line {
@@ -97,7 +97,7 @@
   letter-spacing: -0.025em;
   color: var(--text);
   max-width: 980px;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .v3.human-edge .edge .edge-more {
@@ -410,7 +410,7 @@
 .v3.human-edge .enquire .enq-head h2 {
   font-size: 42px;
   line-height: 1.14;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .v3.human-edge .enquire .enq-head p {

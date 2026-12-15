@@ -48,6 +48,8 @@ import {
   rawHtmlToPlainText,
   splitLeadingRawHtmlH1,
 } from "@/lib/blog/split-leading-heading";
+import { keepLastPair } from "@/lib/keep-last-pair";
+import "../../v3-pass.css";
 
 const OUTPUT_PARADOX_PATH = "/keynotes/output-paradox-reengage-teams";
 
@@ -180,7 +182,7 @@ export default async function BlogPostPage({
   const hasVideo = post.videoEmbed && post.videoEmbed.trim().length > 0;
 
   return (
-    <div className="v3 p-quill blog-post">
+    <div className="v3 p-quill blog-post v3-pass">
       {/* Article JSON-LD */}
       <JsonLd
         data={articleJsonLd({
@@ -198,11 +200,11 @@ export default async function BlogPostPage({
 
       {/* Article header */}
       <article>
-      <section>
+      <section className="band-chalk">
         <div className="wrap">
         <header>
           <h1>
-            {post.title}
+            {keepLastPair(post.title)}
           </h1>
 
           <div className="article-meta">
@@ -329,7 +331,7 @@ export default async function BlogPostPage({
 
       {/* FAQ section */}
       {hasFaq && (
-        <section>
+        <section className="band-cobalt">
           <div className="wrap">
             <div className="plain-card prose-col">
               <FaqSection faqs={post.faq!} headingClassName="side-title" />
@@ -340,7 +342,7 @@ export default async function BlogPostPage({
 
       {/* Topic hub links */}
       {hasTopics && (
-        <section>
+        <section className="band-chalk">
           <div className="wrap">
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-sm font-medium text-brand-500">
@@ -361,14 +363,14 @@ export default async function BlogPostPage({
       )}
 
       {relatedPosts.length > 0 && (
-        <section>
+        <section className="band-cobalt">
           <div className="wrap">
             <RelatedPosts posts={relatedPosts} />
           </div>
         </section>
       )}
 
-      <section>
+      <section className="keynote-promo band-cobalt">
         <div className="wrap">
           <div className="prose-col">
             <ContextualCta relatedKeynote={post.relatedKeynote} />
@@ -376,7 +378,7 @@ export default async function BlogPostPage({
         </div>
       </section>
 
-      <NewsletterBlock />
+      <NewsletterBlock className="band-chalk" />
     </div>
   );
 }

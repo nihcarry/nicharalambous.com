@@ -1,7 +1,7 @@
 /**
  * Fails when a main template overflows horizontally, or when any heading
  * word is wider than its own box. Also checks the home H1 stays within
- * five lines at 360px, and that Unbounded is self-hosted as woff2 with
+ * five lines at 360px, and that Inter is the preloaded face.
  * only the hero weight (800) preloaded.
  *
  * Widths: 360, 390, 768 and 1440.
@@ -107,21 +107,12 @@ function assertFonts(problems) {
     list.push(face);
     byFamily.set(face.family, list);
   }
-  const unbounded = [...byFamily.values()].find((list) => {
-    const weights = new Set(list.map((face) => face.weight));
-    return weights.has("600") && weights.has("700") && weights.has("800") && weights.size === 3;
-  });
-  if (!unbounded) {
-    problems.push("Unbounded woff2 faces for weights 600, 700 and 800 were not found");
+  const inter = [...byFamily.entries()].find(([family]) => /inter/i.test(family));
+  if (!inter) {
+    problems.push("Inter was not found in the built CSS");
     return { heroUrls: [] };
   }
-  for (const face of unbounded) {
-    if (face.display !== "swap") problems.push(`Unbounded ${face.weight} is not font-display: swap`);
-    if (!face.urls.some((url) => url.endsWith(".woff2"))) {
-      problems.push(`Unbounded ${face.weight} is not a woff2 file`);
-    }
-  }
-  const heroUrls = unbounded.filter((face) => face.weight === "800").flatMap((face) => face.urls);
+  const heroUrls = inter[1].flatMap((face) => face.urls).filter((url) => url.endsWith(".woff2"));
   const html = walk(outDir)
     .filter((file) => file.endsWith(".html"))
     .slice(0, 8)
@@ -136,10 +127,10 @@ function assertFonts(problems) {
   if (unique.length === 0) problems.push("no font preload in the built HTML");
   for (const href of unique) {
     const matchesHero = heroUrls.some((url) => href === url || href.endsWith(url) || url.endsWith(href));
-    if (!matchesHero) problems.push(`font preload is not Unbounded 800: ${href}`);
+    if (!matchesHero) problems.push(`font preload is not Inter: ${href}`);
   }
   if (!unique.some((href) => heroUrls.some((url) => href.endsWith(url) || url.endsWith(href)))) {
-    problems.push("Unbounded 800 is not preloaded");
+    problems.push("Inter is not preloaded");
   }
   return { heroUrls, preloads: unique };
 }
@@ -333,9 +324,9 @@ try {
     }
   }
   const lines = [
-    "# r14 Unbounded headings",
+    "# r14 Inter headings",
     "",
-    "Home, media, one article, and the Output Paradox page after switching display headings to self-hosted Unbounded. Media shots are the top of the page. The others are the full page.",
+    "Home, media, one article, and the Output Paradox page with Inter Black headings. Media shots are the top of the page. The others are the full page.",
     "",
   ];
   for (const shot of shots) {

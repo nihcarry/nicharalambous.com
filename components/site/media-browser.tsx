@@ -178,7 +178,7 @@ export function MediaBrowser({
 
   return (
     <div data-media-ready={ready ? "true" : "false"}>
-      <section>
+      <section className="band-chalk">
         <div className="wrap">
           {showFeatured ? (
             <>

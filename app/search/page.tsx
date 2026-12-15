@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SearchUI } from "./search-ui";
+import "../v3-pass.css";
 
 export const metadata: Metadata = {
   title: "Search | Nic Haralambous",
@@ -12,8 +13,8 @@ export const metadata: Metadata = {
 
 export default function SearchPage() {
   return (
-    <div className="v3 p-quill">
-      <section>
+    <div className="v3 p-quill v3-pass v3-inner">
+      <section className="band-cobalt">
         <div className="wrap">
           <h1>Search</h1>
           <p className="lead">Find articles, keynotes, and topics across the site.</p>

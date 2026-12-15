@@ -4,8 +4,8 @@
  *   node scripts/preview-static.mjs --skip-build --port 4173
  *   node scripts/shoot-r15.mjs
  *
- * The closed state used to be captured on DOMContentLoaded, while Unbounded
- * and Geist were still showing their Arial fallbacks. Every shot now waits
+ * The closed state used to be captured on DOMContentLoaded, while Inter
+ * was still showing its fallback. Every shot now waits
  * for document.fonts.ready and a short settle.
  */
 import { chromium } from "playwright";
@@ -45,10 +45,8 @@ async function fontState(page) {
       h2: h2 ? getComputedStyle(h2).fontFamily : null,
       card: card ? getComputedStyle(card).fontFamily : null,
       checks: {
-        "1em Unbounded": check("1em Unbounded"),
-        "1em Geist": check("1em Geist"),
-        "700 1em unbounded": check("700 1em unbounded"),
-        '400 17px "NH Geist"': check('400 17px "NH Geist"'),
+        "1em Inter": check("1em Inter"),
+        "900 1em Inter": check("900 1em Inter"),
       },
       faces,
     };
@@ -77,11 +75,10 @@ try {
         await page.goto(base + route, { waitUntil: "domcontentloaded", timeout: 45000 });
         await page.locator("#what-people-say").waitFor();
         const state = await fontState(page);
-        const unbounded700 = faceReport(state.faces, "unbounded", "700");
-        const geist = faceReport(state.faces, "NH Geist");
-        if (!unbounded700.includes("loaded") || !geist.includes("loaded")) {
+        const inter = faceReport(state.faces, "Inter");
+        if (!inter.includes("loaded")) {
           throw new Error(
-            `${name} ${width} ${consent ? "consent" : "no-consent"} fonts not ready: unbounded 700 ${unbounded700.join(",") || "missing"}, NH Geist ${geist.join(",") || "missing"}`,
+            `${name} ${width} ${consent ? "consent" : "no-consent"} fonts not ready: Inter ${inter.join(",") || "missing"}`,
           );
         }
         const label = consent ? "consent" : "no-consent";
@@ -132,20 +129,9 @@ try {
           h2: state.h2,
           card: state.card,
           checks: state.checks,
-          unbounded700,
-          geist: geist.includes("loaded") ? "loaded" : geist.join(",") || "missing",
+          inter: inter.includes("loaded") ? "loaded" : inter.join(",") || "missing",
         });
-        console.log(
-          file,
-          "Unbounded",
-          state.checks["1em Unbounded"],
-          "Geist",
-          state.checks["1em Geist"],
-          "unbounded700",
-          unbounded700.join(","),
-          "NH Geist",
-          rows.at(-1).geist,
-        );
+        console.log(file, "Inter", rows.at(-1).inter);
         await context.close();
       }
     }
@@ -159,13 +145,13 @@ const lines = [
   "",
   "Native quote cards in the cream \"What people say\" section. No-consent shots are the whole section. Consent shots are the viewport, scrolled so the cards and the top of the wall are both in frame.",
   "",
-  "Each shot waits for `document.fonts.ready` and 250ms. The H2 family is `unbounded` (next/font's name for Unbounded). Card text is `NH Geist`. `document.fonts.check('1em Unbounded')` is false because that exact family name is not registered. `document.fonts.check('1em Geist')` is not the face the cards use.",
+  "Each shot waits for `document.fonts.ready` and 250ms. Headings and body use Inter.",
   "",
 ];
 for (const row of rows) {
   lines.push(`- ${row.route} at ${row.width}, ${row.consent}: docs/qa/r15/${row.file}`);
-  lines.push(`  - H2: \`${row.h2}\`. unbounded 700: ${row.unbounded700.join(", ")}. check('1em Unbounded') ${row.checks["1em Unbounded"]}. check('700 1em unbounded') ${row.checks["700 1em unbounded"]}.`);
-  lines.push(`  - Card: \`${row.card}\`. NH Geist: ${row.geist}. check('1em Geist') ${row.checks["1em Geist"]}. check('400 17px \"NH Geist\"') ${row.checks['400 17px "NH Geist"']}.`);
+  lines.push(`  - H2: \`${row.h2}\`. Inter: ${row.inter}.`);
+  lines.push(`  - Card: \`${row.card}\`.`);
 }
 lines.push("");
 await writeFile(path.join(shotDir, "INDEX.md"), lines.join("\n"));

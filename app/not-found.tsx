@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { bookOfferHref } from "@/lib/site";
+import "./v3-pass.css";
 
 export const metadata: Metadata = {
   title: { absolute: "Page not found | Nic Haralambous" },
@@ -9,8 +10,8 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="v3" data-no-orphan-opt-out="true">
-      <section className="top pd-person not-found" style={{ paddingBottom: 120 }}>
+    <div className="v3 v3-pass v3-inner" data-no-orphan-opt-out="true">
+      <section className="top pd-person not-found band-cobalt" style={{ paddingBottom: 120 }}>
         <div className="wrap">
           <h1>That page is not here</h1>
           <p className="lead">
