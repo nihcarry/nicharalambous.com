@@ -114,7 +114,7 @@ export default function WorkshopsPage() {
           </div>
           <img
             className="hub-nic"
-            src="/v3/new/hero-mywk-emoji.webp"
+            src="/v3/new/hero-mywk-emoji-cutout.webp"
             alt="Illustrated Nic pointing at a calendar, an email, a checklist and a speech bubble"
             width={1024}
             height={1024}
