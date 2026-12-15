@@ -63,7 +63,7 @@ const SESSIONS = [
     description:
       "For the CEO: a briefing call, then a custom session built for you. If the leader doesn't get AI, nobody else in the organisation will.",
     length: "3 hours",
-    who: "One to one, plus one exec free",
+    who: "One to one, plus one exec\u00A0free",
     href: "/workshops/executive-workflow-upgrade",
     enquire: "/workshops/executive-workflow-upgrade#enquire",
     id: "buy-exec-hub",

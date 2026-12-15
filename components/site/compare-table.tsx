@@ -19,7 +19,7 @@ const ROWS: { label: string; cells: string[] }[] = [
   {
     label: "Who's in the room",
     cells: [
-      "CEOs, and founders running a company. One leader per session, plus one exec free.",
+      "CEOs, and founders running a company. One leader per session, plus one exec\u00A0free.",
       "Up to 20 people",
       "Up to 10 senior leaders from one company. Senior leaders only.",
     ],

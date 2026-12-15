@@ -81,7 +81,7 @@ export const HUMAN_EDGE_PROBLEM = {
   source: "Source: ActivTrak State of the Workplace",
   pullBefore:
     "Artificial Intelligence won't kill your business. The other AI you should be worried about is",
-  pullEm: "Apathy and Indifference.",
+  pullEm: "Apathy and\u00A0Indifference.",
 } as const;
 
 export const HUMAN_EDGE_COVERS = {
@@ -172,7 +172,7 @@ export const HUMAN_EDGE_TESTIMONIALS = [
   {
     initial: "D",
     quote:
-      "\u201cNic is a successful serial entrepreneur and a great communicator who tells it like it is. His keynotes are always engaging and keep the attendees captivated.\u201d",
+      "\u201cNic is a successful serial entrepreneur and a great communicator who tells it like it is. His keynotes are always engaging and keep the attendees\u00A0captivated.\u201d",
     name: "Don Weiss",
     role: "Columbia Business School",
   },
