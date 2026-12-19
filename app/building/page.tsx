@@ -236,7 +236,7 @@ export default function BuildingPage() {
             <article>
               <small className="building-meta">SOLD 2018 · FEATURED EXIT</small>
               <h3>Nic Harry</h3>
-              <small>2012-2019 / CEO &amp; FOUNDER</small>
+              <small>2012-2018 / CEO &amp; FOUNDER</small>
               <p>
                 I started Nic Harry Socks with R5,000 and a six-week deadline. We grew it into a
                 fashion business with five retail stores and an online shop that shipped worldwide. I
