@@ -19,7 +19,8 @@
   width: min(88%, 1216px);
   max-width: none;
   margin: 0 auto;
-  padding: 0;
+  padding-left: 0;
+  padding-right: 0;
 }
 
 .building-page h1,
@@ -134,7 +135,7 @@
   color: var(--building-yellow);
 }
 
-.building-page section.building-section {
+.v3.building-page section.building-section {
   padding: 68px 0;
 }
 
@@ -576,7 +577,7 @@
     gap: 6px;
   }
 
-  .building-page section.building-section {
+  .v3.building-page section.building-section {
     padding: 46px 0;
   }
 
