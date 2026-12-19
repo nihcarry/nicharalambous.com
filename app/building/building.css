@@ -1,0 +1,725 @@
+/* /building: Option 1 Round 2. Scoped so V3 chrome stays intact. */
+
+.building-page {
+  --building-green: #0f3d2e;
+  --building-yellow: #fcf039;
+  --building-ink: #111613;
+  --building-line: #d6d3c8;
+  --building-muted: #4e5953;
+  --building-paper: #faf9f5;
+  --building-chalk: #f2f1ec;
+  background: var(--building-chalk);
+  color: var(--building-ink);
+  font-family: var(--font-inter), Inter, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.v3.building-page .wrap {
+  width: min(88%, 1216px);
+  max-width: none;
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.building-page h1,
+.building-page h2,
+.building-page h3,
+.building-page p,
+.building-page figure {
+  margin: 0;
+}
+
+.building-page h1,
+.building-page h2,
+.building-page h3 {
+  font-family: var(--font-inter), Inter, Arial, sans-serif !important;
+  text-wrap: balance;
+  line-height: 1.06;
+  font-weight: 800;
+  letter-spacing: -0.052em;
+}
+
+.building-page h1 {
+  font-size: clamp(52px, 6.65vw, 93px);
+  line-height: 1.01;
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  color: #fff;
+}
+
+.building-page h2 {
+  font-size: clamp(36px, 3.8vw, 56px);
+  color: var(--building-green);
+  margin-bottom: 30px;
+  max-width: none;
+}
+
+.building-page h3 {
+  font-size: clamp(22px, 2vw, 29px);
+  letter-spacing: -0.043em;
+  line-height: 1.12;
+}
+
+.building-page small,
+.building-page .building-go,
+.building-page figcaption,
+.building-page .building-meta {
+  font-family: var(--font-plex), "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.building-hero-band {
+  background: var(--building-green);
+  color: #fff;
+}
+
+.building-hero {
+  position: relative;
+  padding: clamp(54px, 5.5vw, 86px) 0 52px;
+}
+
+.building-hero p {
+  margin-top: 24px;
+  color: #e0e9e3;
+  font-size: clamp(17px, 1.45vw, 21px);
+  max-width: 575px;
+  letter-spacing: -0.018em;
+}
+
+.building-art {
+  position: absolute;
+  width: 31%;
+  height: 90%;
+  right: 0;
+  top: 6%;
+}
+
+.building-stats {
+  border-top: 1px solid #ffffff47;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 30px 0 34px;
+}
+
+.building-stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-left: 1px solid #ffffff40;
+  padding-left: 13%;
+  color: #fff;
+}
+
+.building-stat:first-child {
+  padding: 0;
+  border: 0;
+}
+
+.building-stat strong {
+  font-family: var(--font-plex), "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: clamp(31px, 3vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: var(--building-yellow);
+}
+
+.building-stat:hover small,
+.building-stat:focus-visible small {
+  color: var(--building-yellow);
+}
+
+.v3.building-page section.building-section {
+  padding: 68px 0;
+}
+
+.building-page section.building-section + section.building-section.wrap,
+.building-page section.building-wrap + section.building-wrap {
+  border-top: 1px solid var(--building-line);
+}
+
+.building-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.building-lead {
+  grid-template-columns: 1.4fr 1fr;
+}
+
+.building-page h1,
+.building-lead h3,
+.building-sales h3,
+.building-exits h2 {
+  white-space: nowrap;
+}
+
+.building-card,
+.building-copy {
+  min-width: 0;
+}
+
+.building-card {
+  background: var(--building-paper);
+  border: 1px solid var(--building-line);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s;
+}
+
+.building-card:hover {
+  border-color: var(--building-green);
+}
+
+.building-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.building-visual {
+  border-bottom: 1px solid var(--building-line);
+  position: relative;
+}
+
+.building-lead .building-visual {
+  height: clamp(180px, 21vw, 290px);
+  object-fit: cover;
+  object-position: center top;
+}
+
+.building-logo {
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.building-logo img {
+  width: min(52%, 184px);
+}
+
+.building-logo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: linear-gradient(
+    115deg,
+    #111613 17%,
+    #ffb81c 17% 29%,
+    #007749 29% 56%,
+    white 56% 59%,
+    #de3831 59% 79%,
+    #002395 79%
+  );
+}
+
+.building-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.building-card-body {
+  padding: 24px;
+}
+
+.building-lead .building-card-body {
+  padding: 30px;
+}
+
+.building-card small,
+.building-ledger small {
+  color: var(--building-muted);
+}
+
+.building-card small {
+  margin-bottom: 10px;
+  font-size: 11px;
+}
+
+.building-lead h3 {
+  font-size: clamp(23px, 2.4vw, 34px);
+}
+
+.building-page article p {
+  color: var(--building-muted);
+  margin: 12px 0 24px;
+  max-width: 57ch;
+  text-wrap: pretty;
+}
+
+.building-copy a {
+  margin-top: auto;
+}
+
+.building-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--building-green);
+  border-bottom: 1px solid;
+  padding-bottom: 3px;
+}
+
+.building-go::after,
+.building-btn::after {
+  content: "↗";
+  font: bold 18px/1 Arial, sans-serif;
+}
+
+.building-go:hover,
+.building-go:focus-visible {
+  background: var(--building-yellow);
+  color: var(--building-ink);
+}
+
+.building-lead .building-go {
+  margin-bottom: 11px;
+}
+
+.building-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--building-yellow);
+  color: var(--building-ink);
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  border-radius: 2px;
+  transition: background 0.18s;
+}
+
+.building-btn:hover,
+.building-btn:focus-visible {
+  background: #fff;
+  outline: 1px solid currentColor;
+}
+
+.building-exits {
+  background: var(--building-green);
+  color: #fff;
+}
+
+.building-exits h2 {
+  color: #fff;
+}
+
+.building-feature {
+  display: grid;
+  grid-template-columns: 1.32fr 1fr;
+  gap: 5%;
+  align-items: center;
+  margin-bottom: 44px;
+}
+
+.building-page figure {
+  background: #fff;
+  padding: 9px;
+  color: var(--building-green);
+}
+
+.building-page figure img {
+  border: 1px solid var(--building-line);
+}
+
+.building-page figure a {
+  display: block;
+}
+
+.building-page figure a:hover,
+.building-page figure a:focus-visible {
+  outline: 2px solid var(--building-yellow);
+}
+
+.building-page figcaption {
+  padding: 8px 0 0;
+  font-size: 10px;
+}
+
+.building-feature h3 {
+  font-size: clamp(40px, 4.2vw, 62px);
+  margin: 14px 0 10px;
+  color: #fff;
+}
+
+.building-exits article p {
+  color: #d7e3dd;
+  margin-bottom: 0;
+}
+
+.building-exits article small {
+  display: block;
+  color: #cadbd3;
+}
+
+.building-exits article .building-meta {
+  color: var(--building-yellow) !important;
+  font-weight: 600;
+}
+
+.building-feature p {
+  font-size: clamp(16px, 1.3vw, 18px);
+  margin-top: 16px;
+}
+
+.building-sales article,
+.building-ledger article {
+  border-top: 1px solid;
+  padding-top: 18px;
+}
+
+.building-sales article {
+  border-color: #ffffff60;
+  display: flex;
+  flex-direction: column;
+}
+
+.building-sales h3,
+.building-ledger h3 {
+  margin: 14px 0 8px;
+}
+
+.building-sales h3 {
+  color: #fff;
+}
+
+.building-sales .building-meta {
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.building-sales figure {
+  margin-top: 16px;
+  max-width: 310px;
+}
+
+.building-sales img {
+  aspect-ratio: 2.45;
+  object-fit: cover;
+  object-position: top;
+}
+
+.building-sales figure a {
+  cursor: zoom-in;
+}
+
+.building-duo {
+  grid-template-columns: 1fr 1fr;
+}
+
+.building-duo .building-card {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+}
+
+.building-duo img {
+  padding-left: 18px;
+  align-self: center;
+}
+
+.building-duo .building-copy {
+  padding: 22px;
+}
+
+.building-duo p,
+.building-ledger p {
+  font-size: 15px;
+}
+
+.building-ledger {
+  row-gap: 32px;
+}
+
+.building-ledger article {
+  border-color: var(--building-green);
+  padding-top: 14px;
+}
+
+.building-ledger h3 {
+  font-size: clamp(20px, 1.8vw, 24px);
+  margin-bottom: 0;
+}
+
+.building-ledger p {
+  margin-bottom: 0;
+}
+
+.building-ledger .building-role {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.building-page .building-section,
+.building-page .building-hero-band {
+  scroll-margin-top: 88px;
+}
+
+@media (min-width: 921px) and (max-width: 1100px) {
+  .building-card h3 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .v3.building-page .wrap {
+    width: 92%;
+  }
+
+  .building-grid {
+    gap: 16px;
+  }
+
+  .building-stat {
+    gap: 10px;
+    padding-left: 8%;
+  }
+
+  .building-duo .building-card {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .building-duo img {
+    padding: 0;
+  }
+}
+
+@media (max-width: 920px) {
+  .building-hero p {
+    max-width: 63%;
+  }
+
+  .building-stat {
+    display: grid;
+  }
+
+  .building-grid:not(.building-lead, .building-duo, .building-ledger) {
+    grid-template-columns: 1fr;
+  }
+
+  .building-sales figure {
+    max-width: 360px;
+  }
+
+  .building-try .building-card {
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    align-items: center;
+  }
+
+  .building-lead .building-card-body {
+    padding: 28px;
+  }
+
+  .building-lead {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .building-feature {
+    gap: 4%;
+  }
+
+  .building-feature p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .v3.building-page .wrap {
+    width: 89%;
+  }
+
+  .building-art {
+    display: none;
+  }
+
+  .building-hero {
+    padding: 48px 0 34px;
+  }
+
+  .building-page h1 {
+    font-size: 9.5vw;
+    white-space: normal;
+  }
+
+  .building-hero p {
+    max-width: none;
+    font-size: 16px;
+  }
+
+  .building-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 0;
+    padding: 24px 0;
+  }
+
+  .building-stat:nth-child(odd) {
+    padding: 0;
+    border: none;
+  }
+
+  .building-stat {
+    gap: 6px;
+  }
+
+  .v3.building-page section.building-section {
+    padding: 46px 0;
+  }
+
+  .building-page h2 {
+    margin-bottom: 24px;
+    font-size: min(8.7vw, 34px);
+  }
+
+  .building-grid:is(.building-lead, .building-duo),
+  .building-grid:not(.building-lead, .building-duo),
+  .building-feature {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .building-grid.building-try .building-card {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .building-lead img.building-visual {
+    height: auto;
+  }
+
+  .building-logo img {
+    width: 155px;
+  }
+
+  .building-logo {
+    min-height: 220px;
+  }
+
+  .building-feature article {
+    grid-row: 1;
+  }
+
+  .building-feature {
+    margin-bottom: 32px;
+  }
+
+  .building-feature p {
+    margin-bottom: 6px;
+  }
+
+  .building-page figcaption {
+    font-size: 10px;
+  }
+
+  .building-lead h3,
+  .building-sales h3,
+  .building-exits h2 {
+    white-space: normal;
+  }
+
+  .building-lead h3 {
+    font-size: min(6.6vw, 30px);
+  }
+
+  .building-lead .building-go {
+    margin-bottom: 0;
+  }
+
+  .building-sales img {
+    aspect-ratio: auto;
+  }
+
+  .building-sales figure {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .building-lead h3 {
+    font-size: 6.4vw;
+  }
+
+  .building-go {
+    font-size: 11px;
+  }
+}
+
+/* /about handoff strip */
+.about-building-teaser {
+  padding: 36px 0 68px;
+}
+
+.about-building-teaser .about-building-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #0f3d2e;
+  color: #fff;
+  padding: 38px;
+}
+
+.about-building-teaser h3 {
+  margin: 0 0 8px;
+  color: #fff !important;
+  font-size: clamp(22px, 2vw, 29px);
+  letter-spacing: -0.043em;
+  line-height: 1.12;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.about-building-teaser p {
+  margin: 0;
+  color: #d7e3dd !important;
+  max-width: none;
+}
+
+.about-building-teaser .building-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  flex: none;
+  background: #fcf039;
+  color: #111613;
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.about-building-teaser .building-btn::after {
+  content: "↗";
+  font: bold 18px/1 Arial, sans-serif;
+}
+
+.about-building-teaser .building-btn:hover,
+.about-building-teaser .building-btn:focus-visible {
+  background: #fff;
+  outline: 1px solid currentColor;
+}
+
+@media (max-width: 760px) {
+  .about-building-teaser .about-building-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px;
+  }
+}
