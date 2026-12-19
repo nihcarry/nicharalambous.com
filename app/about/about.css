@@ -299,37 +299,55 @@
   margin-bottom: 0;
 }
 
-.v3.about-page a.about-btn {
+.v3.about-page a.about-btn,
+.v3.about-page a.about-btn:link,
+.v3.about-page a.about-btn:visited,
+.v3.about-page a.about-btn:active {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  background: #fcf039;
+  background-color: #FCF039;
   color: #111613;
   padding: 14px 20px;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   border-radius: 2px;
-  transition: background 0.18s;
+  transition: background-color 0.18s;
 }
 
-.v3.about-page a.about-btn:hover,
 .v3.about-page a.about-btn:focus-visible {
-  background: #fff;
+  background-color: #FCF039;
   color: #111613;
-  outline: 1px solid currentColor;
+  outline: 2px solid #111613;
+  outline-offset: 2px;
 }
 
-.v3.about-page a.about-btn-outline {
-  background: transparent;
+.v3.about-page a.about-btn-outline,
+.v3.about-page a.about-btn-outline:link,
+.v3.about-page a.about-btn-outline:visited,
+.v3.about-page a.about-btn-outline:active {
+  background-color: transparent;
   color: #fff;
   border: 1px solid #fff;
 }
 
-.v3.about-page a.about-btn-outline:hover,
 .v3.about-page a.about-btn-outline:focus-visible {
-  background: #fff;
-  color: #111613;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v3.about-page a.about-btn:hover {
+    background-color: #fff;
+    color: #111613;
+    outline: 1px solid currentColor;
+  }
+
+  .v3.about-page a.about-btn-outline:hover {
+    background-color: #fff;
+    color: #111613;
+  }
 }
 
 .about-exit-grid {

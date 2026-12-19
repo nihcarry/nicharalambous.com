@@ -153,7 +153,7 @@ export default function AboutPage() {
           <div className="about-band-head">
             <h2>Four Business Exits</h2>
             <a className="about-btn" href="/building">
-              See all 20 projects on /building <span aria-hidden="true">↗</span>
+              See all 20 projects <span aria-hidden="true">↗</span>
             </a>
           </div>
           <div className="about-exit-grid">
@@ -282,8 +282,8 @@ const CAREER_PILLARS = [
     title: "The Speaker & Coach",
     items: [
       { company: "Professional Speaker", role: "Keynote Speaker", dates: "Jan 2010 - Present" },
-      { company: "Business Coach & Consultant", role: "Coach", dates: "Mar 2019 - Dec 2022" },
-      { company: "Story to Stage", role: "Speaker Coach", dates: "Nov 2020 - Dec 2022" },
+      { company: "Business Coach & Consultant", role: "Coach", dates: "Mar 2019 - Present" },
+      { company: "Story to Stage", role: "Speaker Coach", dates: "Nov 2020 - Present" },
     ],
   },
   {
