@@ -8,6 +8,7 @@ import { personJsonLd } from "@/lib/metadata";
 import { ClosingCta } from "@/components/site/closing-cta";
 import { OUTPUT_PARADOX_PATH } from "@/lib/site";
 import "../v3-pass.css";
+import "../building/building.css";
 
 export const metadata: Metadata = {
   title: "About",
@@ -93,23 +94,17 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="band-chalk">
+      <section className="band-chalk about-building-teaser">
         <div className="wrap">
-          <h2>Businesses</h2>
-          <p className="lead">What I&apos;m building now.</p>
-          <div className="offer-grid" style={{ marginTop: 24 }}>
-            {CURRENT_BUILDS_PREVIEW.map((business) => (
-              <a className="plain-card" key={business.name} href={business.url} target="_blank" rel="noopener noreferrer">
-                <h3>{business.name}</h3>
-                <p>{business.summary}</p>
-              </a>
-            ))}
-          </div>
-          <p style={{ marginTop: 24 }}>
-            <a className="link" href="/building">
-              View all businesses
+          <div className="about-building-strip">
+            <div>
+              <h3>What I’m building</h3>
+              <p>Five live projects, four exits and everything I’ve put to rest along the way.</p>
+            </div>
+            <a className="building-btn" href="/building">
+              See all projects
             </a>
-          </p>
+          </div>
         </div>
       </section>
       <section className="band-cobalt">
@@ -151,33 +146,6 @@ const BOOK_COVER_IMAGES = [
   { src: "/slides/Do_Fail_Learn_repeate.jpg", alt: "Do. Fail. Learn. Repeat. book cover" },
   { src: "/slides/How_to_start_a_side_Hustle.jpg", alt: "How to Start a Side Hustle book cover" },
   { src: "/slides/Business_Builders_Toolkit.jpg", alt: "The Business Builder's Toolkit book cover" },
-];
-
-const CURRENT_BUILDS_PREVIEW = [
-  {
-    name: "No Bull Ship Academy",
-    url: "https://www.nobullship.co",
-    summary:
-      "An 8-week build sprint helping experienced professionals ship their first real product with ruthless scope, clarity, and weekly delivery.",
-  },
-  {
-    name: "BuyHomeHelper",
-    url: "https://buyhomehelper.com",
-    summary:
-      "A deadline-tracking assistant for Dutch home buyers to manage viewings, bids, and critical purchase milestones.",
-  },
-  {
-    name: "Savistash",
-    url: "https://savistash.com",
-    summary:
-      "A save-for-later tool that resurfaces links through scheduled digests, so useful content returns when you can use it.",
-  },
-  {
-    name: "GoodGoodWeeds",
-    url: "https://goodgoodweeds.com",
-    summary:
-      "A simple strain memory app that helps users track and remember cannabis experiences, effects, and favorites over time.",
-  },
 ];
 
 const CAREER_PILLARS = [

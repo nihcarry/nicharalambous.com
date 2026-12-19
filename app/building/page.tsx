@@ -1,556 +1,394 @@
 /**
- * Building — /building. /businesses 301s here.
+ * Building: /building. /businesses 301s here.
  *
- * Single-page entrepreneurial history:
- * 1. Hero narrative
- * 2. What I'm Building Now (active)
- * 3. Past Startups (exits)
- * 4. Deadpool (non-clickable archive)
- *
- * Decorative hero image is fixed bottom-right (md+); content scrolls above it.
- * Content is fetched from Sanity at build time and falls back to hardcoded
- * records when CMS content is unavailable.
- *
- * JSON-LD: CollectionPage
+ * Entrepreneurial history from the approved Option 1 Round 2 mockup:
+ * hero, current builds, things to try, exits, back burner, and Deadpool.
  */
 import type { Metadata } from "next";
-import { client } from "@/lib/sanity/client";
-import { urlFor } from "@/lib/sanity/image";
-import {
-  businessesQuery,
-  type BusinessData,
-} from "@/lib/sanity/queries";
-import { Section } from "@/components/section";
 import { JsonLd } from "@/components/json-ld";
 import { collectionPageJsonLd } from "@/lib/metadata";
-import { ArrowRight, Crosshair } from "lucide-react";
 import "../v3-pass.css";
-
-/* ---------- Data fetching ---------- */
-
-async function getBusinesses(): Promise<BusinessData[] | null> {
-  try {
-    const data = await client.fetch<BusinessData[]>(businessesQuery);
-    return data && data.length > 0 ? data : null;
-  } catch {
-    return null;
-  }
-}
-
-/* ---------- Helpers ---------- */
-
-function partitionBusinesses(businesses: BusinessData[]) {
-  const active: BusinessData[] = [];
-  const exits: BusinessData[] = [];
-  const deadpool: BusinessData[] = [];
-
-  for (const biz of businesses) {
-    if (biz.outcome === "active") {
-      active.push(biz);
-    } else if (
-      biz.outcome === "exit-acquired" ||
-      biz.outcome === "exit-sold"
-    ) {
-      exits.push(biz);
-    } else {
-      deadpool.push(biz);
-    }
-  }
-
-  return { active, exits, deadpool };
-}
-
-function isExternalUrl(url: string): boolean {
-  return /^https?:\/\//i.test(url);
-}
-
-function getHostname(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./i, "");
-  } catch {
-    return url;
-  }
-}
-
-function formatYears(startYear: number | null, endYear: number | null, active: boolean): string | null {
-  if (!startYear) return null;
-  if (active) return `${startYear}\u2013present`;
-  return endYear ? `${startYear}\u2013${endYear}` : `${startYear}`;
-}
-
-function formatOutcome(outcome: string): string {
-  switch (outcome) {
-    case "exit-acquired":
-      return "Acquired";
-    case "exit-sold":
-      return "Sold";
-    case "active":
-      return "Active";
-    case "closed":
-      return "Closed";
-    default:
-      return outcome;
-  }
-}
-
-function getBusinessVisualUrl(business: BusinessData): string | null {
-  if (business.screenshot?.asset) {
-    return urlFor(business.screenshot).width(1200).height(700).fit("crop").auto("format").url();
-  }
-  if (business.logo?.asset) {
-    return urlFor(business.logo).width(900).height(700).fit("max").auto("format").url();
-  }
-  return null;
-}
-
-/* ---------- Metadata ---------- */
+import "./building.css";
 
 export const metadata: Metadata = {
-  title: "Businesses",
+  title: "Building",
   description:
-    "Every business Nic Haralambous has started, sold, or shut down, from his first venture at 16 to building products today. Two decades of entrepreneurship.",
+    "From a pop-rock band to a sock company to an AI sprint. What Nic Haralambous is building, what he sold and what he shut down.",
   alternates: { canonical: "https://www.nicharalambous.com/building" },
   openGraph: {
     type: "website",
-    title: "Businesses | Nic Haralambous",
+    title: "Building | Nic Haralambous",
     description:
-      "Every business Nic Haralambous has started, sold, or shut down. Two decades of building, selling, and learning.",
+      "From a pop-rock band to a sock company to an AI sprint. What Nic Haralambous is building, what he sold and what he shut down.",
     url: "https://www.nicharalambous.com/building",
   },
 };
 
-/* ---------- Page ---------- */
+const ASSET = "/v3/building";
 
-export default async function BusinessesPage() {
-  const cmsBusinesses = await getBusinesses();
-  const all = cmsBusinesses || FALLBACK_BUSINESSES;
-  const { exits, deadpool } = partitionBusinesses(all);
-
+export default function BuildingPage() {
   return (
-    <div className="v3 p-gear v3-pass v3-inner">
+    <div className="v3 v3-pass v3-inner building-page">
       <JsonLd
         data={collectionPageJsonLd({
-          name: "Businesses by Nic Haralambous",
+          name: "Building by Nic Haralambous",
           description:
-            "Every business Nic Haralambous has started, sold, or shut down: 20+ ventures across two decades.",
+            "What Nic Haralambous is building now, the businesses he sold, and the projects he shut down.",
           url: "https://www.nicharalambous.com/building",
         })}
       />
 
-      <section id="hero" className="band-cobalt">
+      <div className="building-hero-band" id="hero">
         <div className="wrap">
-          <h1>Building</h1>
-          <p className="lead">
-            I started my first business at school at the age of 16. Since then I haven&apos;t gone a year in my life without a business being built.
-          </p>
-          <p className="lead">
-            Below you&apos;ll find my current projects, past exits, and a list of dead startups that I tried to get off the ground but didn&apos;t work for one reason or another.
-          </p>
+          <div className="building-hero">
+            <h1>
+              I build things.
+              <br />
+              Then I build more.
+            </h1>
+            <p>
+              From a pop-rock band to a sock company to an AI sprint. Here’s what I’m building, what I
+              sold and what I shut down.
+            </p>
+            <svg className="building-art" viewBox="0 0 380 340" fill="none" aria-hidden="true">
+              <defs>
+                <pattern id="building-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M20 0H0V20" stroke="#fff" opacity=".16" />
+                </pattern>
+                <g id="building-layer" strokeLinejoin="round" strokeWidth="1.5">
+                  <path d="M55 0 190 -68 325 0V17L190 85 55 17Z" fill="#0F3D2E" />
+                  <path d="M55 0 190 68 325 0M190 68V85" />
+                </g>
+                <path id="building-plus" d="M-6 0H6M0 -6V6" stroke="#d7e3dd" />
+              </defs>
+              <path fill="url(#building-grid)" d="M20 20H360V320H20Z" />
+              <use href="#building-plus" x="20" y="20" />
+              <use href="#building-plus" x="360" y="20" />
+              <use href="#building-plus" x="20" y="320" />
+              <use href="#building-plus" x="360" y="320" />
+              <g stroke="#c1d9cb">
+                <use href="#building-layer" y="215" />
+                <use href="#building-layer" y="160" />
+              </g>
+              <path stroke="#fcf039" strokeDasharray="4 4" d="M55 100V215M325 100V215M190 168V283" />
+              <use href="#building-layer" y="105" stroke="#fcf039" />
+              <path fill="#fcf039" d="M55 105 190 37 325 105 190 173Z" />
+              <path
+                stroke="#0f3d2e"
+                d="M100 82 235 151M145 60 280 128M100 128 235 60M145 151 280 82"
+              />
+            </svg>
+          </div>
+          <div className="building-stats">
+            <a className="building-stat" href="#now">
+              <strong>05</strong>
+              <small>Active Now</small>
+            </a>
+            <a className="building-stat" href="#exits">
+              <strong>04</strong>
+              <small>Business Exits</small>
+            </a>
+            <a className="building-stat" href="#paused">
+              <strong>02</strong>
+              <small>Paused &amp; Parked</small>
+            </a>
+            <a className="building-stat" href="#deadpool">
+              <strong>09</strong>
+              <small>In Deadpool</small>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <section className="wrap building-section building-wrap" id="now">
+        <h2>What&nbsp;I&apos;m Building&nbsp;Now</h2>
+        <div className="building-grid building-lead">
+          <article className="building-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="building-visual"
+              src={`${ASSET}/nobullship.png`}
+              alt="No Bull Ship build sprint homepage"
+            />
+            <div className="building-copy building-card-body">
+              <small>nobullship.co</small>
+              <h3>No Bull Ship</h3>
+              <p>
+                Eight weeks to build a side business and land your first customer. I help experienced
+                professionals use AI to get there alongside a full-time job.
+              </p>
+              <a className="building-btn" href="https://nobullship.co" target="_blank" rel="noopener noreferrer">
+                Join the sprint
+              </a>
+            </div>
+          </article>
+          <article className="building-card">
+            <div className="building-visual building-logo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${ASSET}/tln-logo.png`} alt="The Lekker Network" />
+            </div>
+            <div className="building-copy building-card-body">
+              <small>thelekkernetwork.com</small>
+              <h3>The Lekker Network</h3>
+              <p>
+                South Africans are South Africa’s most valuable export. We connect South African
+                professionals wherever they’ve landed in the world.
+              </p>
+              <a
+                className="building-go"
+                href="https://thelekkernetwork.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Explore the network
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 
-      <Section id="active" width="wide" className="relative z-10 band-chalk">
-        <div className="mb-8">
-          <h2>What I&apos;m Building Now</h2>
-          <p className="lead">Live products I&apos;m actively shipping right now.</p>
+      <section className="wrap building-section building-wrap">
+        <h2>Things&nbsp;You Can&nbsp;Try</h2>
+        <div className="building-grid building-try">
+          <article className="building-card">
+            <div className="building-visual">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${ASSET}/taxtherich.png`} alt="Tax The Rich game screen" />
+            </div>
+            <div className="building-copy building-card-body">
+              <small>taxtherichgame.com</small>
+              <h3>Tax The Rich</h3>
+              <p>
+                Run Yew Nork for ten years and see what happens when you tax the rich. The maths and
+                the feelings both get a vote.
+              </p>
+              <a
+                className="building-go"
+                href="https://taxtherichgame.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Play the game
+              </a>
+            </div>
+          </article>
+          <article className="building-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="building-visual"
+              src={`${ASSET}/ideareducer.png`}
+              alt="The Reducer product coach"
+            />
+            <div className="building-copy building-card-body">
+              <small>ideareducer.com</small>
+              <h3>The Reducer</h3>
+              <p>
+                Give this AI product coach an idea. It’ll pare it down to one user, one job, one
+                context and one measurable outcome.
+              </p>
+              <a
+                className="building-go"
+                href="https://ideareducer.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Reduce an idea
+              </a>
+            </div>
+          </article>
+          <article className="building-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="building-visual"
+              src={`${ASSET}/buyhomehelper.png`}
+              alt="BuyHomeHelper home-buying tracker"
+            />
+            <div className="building-copy building-card-body">
+              <small>buyhomehelper.com</small>
+              <h3>BuyHomeHelper</h3>
+              <p>
+                Buying a home in the Netherlands as an expat? Track viewings, bids and deadlines
+                alongside your makelaar.
+              </p>
+              <a
+                className="building-go"
+                href="https://buyhomehelper.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Try BuyHomeHelper
+              </a>
+            </div>
+          </article>
         </div>
-        <div className="mx-auto grid w-full max-w-4xl gap-6 md:grid-cols-2">
-          {CURRENT_BUILDS.map((build) => (
-            <a
-              key={build.url}
-              href={build.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex h-full flex-col overflow-hidden border border-[#d8d1c2] bg-[#fbf9f4]"
-            >
-              <div className="relative aspect-[16/8] border-b border-brand-200 bg-brand-100 md:aspect-[16/6]">
+      </section>
+
+      <section className="building-exits building-section" id="exits">
+        <div className="wrap">
+          <h2>Four Business Exits</h2>
+          <div className="building-feature">
+            <figure>
+              <a href={`${ASSET}/nicharry.png`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={build.screenshotSrc}
-                  alt={`${build.name} screenshot`}
-                  className="h-full w-full object-cover object-top"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <h3 className="text-base font-extrabold leading-tight tracking-tight text-brand-900 transition-colors group-hover:text-accent-600 md:text-lg">
-                  {build.name}
-                </h3>
-                <p className="mt-1 font-mono text-sm uppercase tracking-[0.16em] text-brand-500">
-                  {getHostname(build.url)}
-                </p>
-                <p className="mt-2 flex-1 text-sm leading-snug text-brand-600">
-                  {build.summary}
-                </p>
-                <div className="mt-3 flex justify-end">
-                  <ArrowRight className="h-4 w-4 text-accent-600 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </div>
-              </div>
-            </a>
-          ))}
+                <img src={`${ASSET}/nicharry.png`} alt="Nic Harry Socks online shop" />
+              </a>
+            </figure>
+            <article>
+              <small className="building-meta">SOLD 2018 · FEATURED EXIT</small>
+              <h3>Nic Harry</h3>
+              <small>2012-2019 / CEO &amp; FOUNDER</small>
+              <p>
+                I started Nic Harry Socks with R5,000 and a six-week deadline. We grew it into a
+                fashion business with five retail stores and an online shop that shipped worldwide. I
+                sold the business in 2018.
+              </p>
+            </article>
+          </div>
+          <div className="building-grid building-sales">
+            <article>
+              <small>2013–2014</small>
+              <h3>Resolve Mobile</h3>
+              <small>Director &amp; Co-Founder</small>
+              <p>
+                Our mobile consultancy helped telecoms operators and brands enter three African
+                markets. We worked in Kenya, Ghana and Nigeria.
+              </p>
+              <small className="building-meta">Sold to Imperial Logistics · 2014</small>
+            </article>
+            <article>
+              <small>2010–2012</small>
+              <h3>Motribe</h3>
+              <small>CEO &amp; Co-Founder</small>
+              <p>
+                We built a mobile platform that let people and brands create, manage and monetise
+                their own social communities.
+              </p>
+              <small className="building-meta">Sold to Mxit · 2011</small>
+            </article>
+            <article>
+              <small>2008</small>
+              <h3>Nudjit</h3>
+              <small>Co-Founder</small>
+              <p>Justin Hartman, Gregor Rohrig and I launched a South African gadget review site.</p>
+              <figure>
+                <a href={`${ASSET}/nudjit.jpg`} aria-label="View the full Nudjit launch screenshot">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`${ASSET}/nudjit.jpg`} alt="Nudjit’s launch homepage, ’Cause gadgets are kiff" />
+                </a>
+                <figcaption>4 FEB 2008 LAUNCH SCREENSHOT</figcaption>
+              </figure>
+              <small className="building-meta">Sold to Avusa Holdings · First Exit</small>
+            </article>
+          </div>
         </div>
-      </Section>
+      </section>
 
-      {exits.length > 0 && (
-        <Section id="past-startups" width="wide" className="relative z-10 band-cobalt">
-          <div className="mb-8">
-            <h2>Past Startups</h2>
-            <p className="lead">Businesses I co-founded and have exited.</p>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {exits.map((business, cardIndex) => (
-              <BusinessCard
-                key={business._id || `exit-${cardIndex}`}
-                business={business}
-                variant="exit"
-              />
-            ))}
-          </div>
-        </Section>
-      )}
+      <section className="wrap building-section building-wrap" id="paused">
+        <h2>On&nbsp;the Back&nbsp;Burner</h2>
+        <div className="building-grid building-duo">
+          <article className="building-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${ASSET}/savistash.png`} alt="Savistash homepage" />
+            <div className="building-copy building-card-body">
+              <small>Paused Oct 2026</small>
+              <h3>Savistash</h3>
+              <p>
+                Save links for later and get a daily email digest that brings them back when you can
+                use them.
+              </p>
+              <a className="building-go" href="https://savistash.com" target="_blank" rel="noopener noreferrer">
+                Visit Savistash
+              </a>
+            </div>
+          </article>
+          <article className="building-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${ASSET}/goodweed.png`} alt="GoodWeed journal homepage" />
+            <div className="building-copy building-card-body">
+              <small>Parked</small>
+              <h3>GoodWeed</h3>
+              <p>
+                A cannabis journal for tracking what you smoked, how it felt and which favourites
+                you’d try again.
+              </p>
+              <a className="building-go" href="https://goodweed.io" target="_blank" rel="noopener noreferrer">
+                Visit GoodWeed
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
 
-      {deadpool.length > 0 && (
-        <Section id="deadpool" width="wide" className="relative z-10 band-chalk">
-          <div className="mb-8">
-            <h2>Deadpool</h2>
-            <p className="lead">Businesses that didn&apos;t make it.</p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {deadpool.map((business, cardIndex) => (
-              <BusinessCard
-                key={business._id || `deadpool-${cardIndex}`}
-                business={business}
-                variant="deadpool"
-              />
-            ))}
-          </div>
-        </Section>
-      )}
+      <section className="wrap building-section building-wrap" id="deadpool">
+        <h2>Deadpool</h2>
+        <div className="building-grid building-ledger">
+          <article>
+            <small className="building-role">
+              <span>Founder</span>2021–2022
+            </small>
+            <h3>The Slow Fund</h3>
+            <p>With Nedbank, we helped 250+ founders launch. Over 20,000 applied in year one.</p>
+          </article>
+          <article>
+            <small className="building-role">
+              <span>Founder</span>2020–2022
+            </small>
+            <h3>Slow Hustle</h3>
+            <p>I built a community around taking your time, with courses, coaching and books.</p>
+          </article>
+          <article>
+            <small className="building-role">
+              <span>Founder</span>
+            </small>
+            <h3>BookSum.co</h3>
+            <p>Writing the book was only half the job. We helped authors promote it on social media.</p>
+          </article>
+          <article>
+            <small className="building-role">
+              <span>Host</span>2020–2021
+            </small>
+            <h3>The&nbsp;Curious Cult&nbsp;Podcast</h3>
+            <p>In lockdown, I asked founders, authors and leaders where curiosity took them.</p>
+          </article>
+          <article>
+            <small className="building-role">
+              <span>Founder</span>2020–2021
+            </small>
+            <h3>Remote Keynote</h3>
+            <p>When the stages closed, I matched speakers with remote teams for virtual gigs.</p>
+          </article>
+          <article>
+            <small className="building-role">
+              <span>Founder</span>
+            </small>
+            <h3>SA Rocks</h3>
+            <p>For six years I found a South African story worth sharing every day.</p>
+          </article>
+          <article>
+            <small className="building-role">
+              <span>Founder</span>2006
+            </small>
+            <h3>Digspot</h3>
+            <p>I tried to connect students living in digs around the world on one social network.</p>
+          </article>
+          <article>
+            <small className="building-role">
+              <span>Founder</span>2005–2008
+            </small>
+            <h3>Studentwire</h3>
+            <p>
+              We brought student reporting from more than ten South African campuses onto one site.
+            </p>
+          </article>
+          <article>
+            <small className="building-role">
+              <span>Co-Founder</span>2003–2005
+            </small>
+            <h3>Thus Far</h3>
+            <p>My first venture was a pop-rock band. We gave it two years and called it a day.</p>
+          </article>
+        </div>
+      </section>
     </div>
   );
 }
-
-interface BusinessCardProps {
-  business: BusinessData;
-  variant: "active" | "exit" | "deadpool";
-}
-
-interface CurrentBuild {
-  name: string;
-  url: string;
-  summary: string;
-  screenshotSrc: string;
-}
-
-function BusinessCard({ business, variant }: BusinessCardProps) {
-  const visualUrl = getBusinessVisualUrl(business);
-  const active = variant === "active";
-  const deadpool = variant === "deadpool";
-  const exit = variant === "exit";
-  const canLink = !deadpool && Boolean(business.url);
-  const dateLabel = formatYears(business.startYear, business.endYear, active);
-  const titleClassName = deadpool
-    ? "text-base font-extrabold tracking-tight uppercase text-brand-700"
-    : "text-lg font-extrabold tracking-tight uppercase text-brand-900";
-  const cardClassName = deadpool
-    ? "biz-card border border-[#d8d1c2] bg-[#fbf9f4] p-4"
-    : "biz-card flex h-full flex-col overflow-hidden border border-[#d8d1c2] bg-[#fbf9f4]";
-
-  const statusBadge = active ? (
-    <span className="shrink-0 bg-accent-100 px-2.5 py-0.5 text-sm font-semibold text-accent-600">Active</span>
-  ) : exit ? (
-    <span className="shrink-0 bg-green-100 px-2.5 py-0.5 text-sm font-semibold text-green-700">{formatOutcome(business.outcome || "exit-sold")}</span>
-  ) : deadpool ? (
-    <span className="shrink-0 bg-brand-200 px-2.5 py-0.5 text-sm font-semibold uppercase tracking-wider text-brand-600">Archived</span>
-  ) : null;
-
-  const content = (
-    <>
-      {active && (
-        <div className="relative aspect-[16/9] border-b border-brand-200 bg-brand-100">
-          {visualUrl ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={visualUrl}
-              alt={business.name}
-              className="h-full w-full object-cover object-top"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center bg-brand-100 text-center">
-              <div>
-                <p className="font-mono text-sm uppercase tracking-[0.2em] text-brand-400">
-                  Visual Coming Soon
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      <div className={deadpool ? "pt-4" : "flex flex-1 flex-col p-5"}>
-        <div className="flex justify-end">{statusBadge}</div>
-        <h3 className={titleClassName}>
-          {business.name}
-        </h3>
-
-        {business.role && (
-          <p className="mt-1 font-mono text-sm text-brand-500">{business.role}</p>
-        )}
-        {business.description && (
-          <p className="mt-3 flex-1 text-sm leading-relaxed text-brand-600">
-            {business.description}
-          </p>
-        )}
-        {dateLabel && (
-          <p className="mt-4 font-mono text-sm text-brand-400">{dateLabel}</p>
-        )}
-        {canLink && (
-          <div className="mt-auto pt-4 flex justify-end">
-            <ArrowRight className="h-4 w-4 text-accent-600 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </div>
-        )}
-      </div>
-    </>
-  );
-
-  if (!canLink) {
-    return (
-      <article className={cardClassName}>
-        {content}
-      </article>
-    );
-  }
-
-  return (
-    <a
-      href={business.url || "#"}
-      target={business.url && isExternalUrl(business.url) ? "_blank" : undefined}
-      rel={business.url && isExternalUrl(business.url) ? "noopener noreferrer" : undefined}
-      className={`${cardClassName} group transition-colors hover:bg-accent-50`}
-    >
-      {content}
-    </a>
-  );
-}
-
-/* ---------- Fallback data ---------- */
-
-const FALLBACK_BUSINESSES: BusinessData[] = [
-  /* ===== ACTIVE ===== */
-  {
-    _id: "fb-active-1",
-    name: "Professional Speaker",
-    role: "Keynote Speaker",
-    description:
-      "After more than 20 years of building startups and consulting with the biggest brands in the world, I deliver keynotes focused on helping businesses create more curious, entrepreneurial cultures.",
-    startYear: 2010,
-    endYear: null,
-    outcome: "active",
-    url: "/keynotes/output-paradox-reengage-teams",
-    logo: null,
-    screenshot: null,
-    order: 1,
-  },
-
-  /* ===== EXITS ===== */
-  {
-    _id: "fb-exit-1",
-    name: "Nic Harry Socks",
-    role: "CEO & Founder",
-    description:
-      "With R5,000 and a 6-week deadline to launch, I started a sock brand that grew into a fashion business with five retail stores and an online presence shipping worldwide. Successfully sold in 2018.",
-    startYear: 2012,
-    endYear: 2019,
-    outcome: "exit-sold",
-    url: null,
-    logo: null,
-    screenshot: null,
-    order: 10,
-  },
-  {
-    _id: "fb-exit-2",
-    name: "Resolve Mobile",
-    role: "Director & Co-Founder",
-    description:
-      "A mobile consulting firm helping clients enter the African continent. Worked with large telco companies to integrate innovative technology in markets like Kenya, Ghana, and Nigeria. Sold to Imperial Logistics in 2014.",
-    startYear: 2013,
-    endYear: 2014,
-    outcome: "exit-sold",
-    url: null,
-    logo: null,
-    screenshot: null,
-    order: 11,
-  },
-  {
-    _id: "fb-exit-3",
-    name: "Motribe",
-    role: "CEO & Co-Founder",
-    description:
-      "A platform that allowed users, brands, and businesses to build, manage, and generate revenue from their own mobile social communities. Sold to Mxit in 2011.",
-    startYear: 2010,
-    endYear: 2012,
-    outcome: "exit-sold",
-    url: null,
-    logo: null,
-    screenshot: null,
-    order: 12,
-  },
-
-  /* ===== CLOSED ===== */
-  {
-    _id: "fb-closed-1",
-    name: "The Slow Fund",
-    role: "Founder",
-    description:
-      "A non-profit that helped more than 250 entrepreneurs start their own businesses. Received over 20,000 applications in its first year. Personally coached each successful applicant with the help of Nedbank and other partners.",
-    startYear: 2021,
-    endYear: 2022,
-    outcome: "closed",
-    url: null,
-    logo: null,
-    screenshot: null,
-    order: 20,
-  },
-  {
-    _id: "fb-closed-2",
-    name: "Slow Hustle",
-    role: "Founder",
-    description:
-      "A community helping entrepreneurs, founders, and side-hustlers build things of value slowly, patiently, and consistently. Included eBooks, online courses, masterclasses, and one-on-one coaching.",
-    startYear: 2020,
-    endYear: 2022,
-    outcome: "closed",
-    url: null,
-    logo: null,
-    screenshot: null,
-    order: 21,
-  },
-  {
-    _id: "fb-closed-4",
-    name: "BookSum.co",
-    role: "Founder",
-    description:
-      "BookSum was a service helping authors promote their books on social media platforms.",
-    startYear: null,
-    endYear: null,
-    outcome: "closed",
-    url: null,
-    logo: null,
-    screenshot: null,
-    order: 22,
-  },
-  {
-    _id: "fb-closed-5",
-    name: "The Curious Cult Podcast",
-    role: "Host",
-    description:
-      "A COVID lockdown podcast with founders, authors, and leaders about curiosity, entrepreneurship, and how they choose to live and build.",
-    startYear: 2020,
-    endYear: 2021,
-    outcome: "closed",
-    url: null,
-    logo: null,
-    screenshot: null,
-    order: 23,
-  },
-  {
-    _id: "fb-closed-6",
-    name: "Remote Keynote",
-    role: "Founder",
-    description:
-      "A platform launched during lockdown to connect keynote speakers with remote teams for virtual speaking gigs.",
-    startYear: 2020,
-    endYear: 2021,
-    outcome: "closed",
-    url: null,
-    logo: null,
-    screenshot: null,
-    order: 24,
-  },
-  {
-    _id: "fb-closed-7",
-    name: "SA Rocks",
-    role: "Founder",
-    description:
-      "A South African blog that published content daily for six years to promote local stories and culture.",
-    startYear: null,
-    endYear: null,
-    outcome: "closed",
-    url: null,
-    logo: null,
-    screenshot: null,
-    order: 25,
-  },
-  {
-    _id: "fb-closed-8",
-    name: "Digspot",
-    role: "Founder",
-    description:
-      "A social network built for students living in digs around the world.",
-    startYear: 2006,
-    endYear: null,
-    outcome: "closed",
-    url: null,
-    logo: null,
-    screenshot: null,
-    order: 26,
-  },
-  {
-    _id: "fb-closed-3",
-    name: "Studentwire",
-    role: "Founder",
-    description:
-      "A news website gathering content from over 10 university campuses across South Africa. Closely involved in student media production and publishing student journalism online.",
-    startYear: 2005,
-    endYear: 2008,
-    outcome: "closed",
-    url: null,
-    logo: null,
-    screenshot: null,
-    order: 27,
-  },
-  {
-    _id: "fb-closed-9",
-    name: "Thus Far",
-    role: "Co-Founder",
-    description:
-      "A pop-rock band founded in 2003 and wrapped in 2005 when members moved into their professional careers.",
-    startYear: 2003,
-    endYear: 2005,
-    outcome: "closed",
-    url: null,
-    logo: null,
-    screenshot: null,
-    order: 28,
-  },
-];
-
-const CURRENT_BUILDS: CurrentBuild[] = [
-  {
-    name: "No Bull Ship Academy",
-    url: "https://www.nobullship.co",
-    summary:
-      "An 8-week build sprint helping experienced professionals ship their first real product with ruthless scope, clarity, and weekly delivery.",
-    screenshotSrc: "/slides/business-cards/nobullship.png",
-  },
-  {
-    name: "BuyHomeHelper",
-    url: "https://buyhomehelper.com",
-    summary:
-      "A deadline-tracking assistant for Dutch home buyers to manage viewings, bids, and critical purchase milestones across multiple homes.",
-    screenshotSrc: "/slides/business-cards/buyhomehelper-no-www.png",
-  },
-  {
-    name: "Savistash",
-    url: "https://savistash.com",
-    summary:
-      "A save-for-later tool that resurfaces links through scheduled digests, so useful content returns when you can actually use it.",
-    screenshotSrc: "/slides/business-cards/savistash.png",
-  },
-  {
-    name: "GoodGoodWeeds",
-    url: "https://goodgoodweeds.com",
-    summary:
-      "A simple strain memory app that helps users track and remember cannabis experiences, effects, and favorites over time.",
-    screenshotSrc: "/slides/business-cards/goodgoodweeds-no-www.png",
-  },
-];
