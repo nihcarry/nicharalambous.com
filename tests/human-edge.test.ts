@@ -172,8 +172,12 @@ test("keynote copy is virtual, 45 minutes, and names Vodafone", () => {
   assert.equal(footer.includes("In-person"), false);
   const about = readFileSync("app/about/page.tsx", "utf8");
   assert.match(about, /Standard Bank, Vodafone, Old Mutual/);
-  assert.match(about, /Virtual keynotes/);
-  assert.match(about, /\/contact\?interest=keynote/);
+  assert.match(about, /45-minute virtual keynotes/);
+  assert.match(about, /href="\/contact"/);
+  assert.equal(about.includes("Vodacom"), false);
+  assert.equal(about.toLowerCase().includes("quietly"), false);
+  assert.doesNotMatch(about, /\u2014|&mdash;|&#8212;|&#x2014;/);
+  assert.doesNotMatch(about, /Yoco[\s\S]{0,80}Present/);
 });
 
 test("inline keynote enquiry form reuses the existing enquiry handler", () => {
