@@ -1,0 +1,588 @@
+/* /about: Astra V3 Option B. Scoped so the live V3 header and footer stay intact. */
+
+.about-page {
+  --green: #0f3d2e;
+  --yellow: #fcf039;
+  --ink: #111613;
+  --line: #d6d3c8;
+  --muted: #4e5953;
+  --paper: #faf9f5;
+  --chalk: #f2f1ec;
+  background: #f2f1ec;
+  color: var(--ink);
+  font-family: var(--font-inter), Inter, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.v3.about-page .wrap {
+  width: min(88%, 1216px);
+  max-width: none;
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.v3.about-page section.about-section {
+  padding: 68px 0;
+  scroll-margin-top: 88px;
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page p,
+.about-page blockquote,
+.about-page figure {
+  margin: 0;
+}
+
+.about-page h1,
+.about-page h2,
+.about-page h3 {
+  font-family: var(--font-inter), Inter, Arial, sans-serif;
+  text-wrap: balance;
+  line-height: 1.06;
+  font-weight: 800;
+  letter-spacing: -0.052em;
+}
+
+.about-page h2 {
+  font-size: clamp(36px, 3.8vw, 56px);
+  color: var(--green);
+  margin-bottom: 30px;
+}
+
+.about-page h3 {
+  font-size: clamp(22px, 2vw, 29px);
+  letter-spacing: -0.043em;
+  line-height: 1.12;
+}
+
+.about-page img {
+  display: block;
+  max-width: 100%;
+}
+
+.about-hero-band {
+  background: #0f3d2e;
+  color: #fff;
+}
+
+.about-hero-band h1 {
+  color: #fff;
+  font-size: clamp(48px, 6.4vw, 88px);
+  line-height: 1.01;
+  font-weight: 900;
+  letter-spacing: -0.065em;
+}
+
+.about-iam {
+  display: block;
+  color: #fcf039;
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 58% 36%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+}
+
+.about-lead {
+  margin-top: 24px;
+  color: #e0e9e3;
+  font-size: clamp(17px, 1.45vw, 21px);
+  max-width: 38em;
+  letter-spacing: -0.018em;
+}
+
+.about-portrait {
+  width: 100%;
+  aspect-ratio: 1 / 1.04;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  margin-top: 42px;
+  padding-top: 28px;
+}
+
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #fff;
+  padding: 4px 12px 4px 0;
+}
+
+.about-stat strong {
+  font-family: var(--font-plex), "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: clamp(31px, 3vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: #fcf039;
+}
+
+.about-stat span {
+  font-family: var(--font-plex), "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.about-stat:hover span,
+.about-stat:focus-visible span {
+  color: #fcf039;
+}
+
+.about-story {
+  background: #f2f1ec;
+}
+
+.about-story-grid {
+  display: grid;
+  grid-template-columns: 53% 40%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+}
+
+.about-story-copy p {
+  color: var(--ink);
+  font-size: clamp(17px, 1.35vw, 20px);
+  max-width: 42em;
+}
+
+.about-story-copy p + p {
+  margin-top: 18px;
+}
+
+.v3.about-page a.about-keynotes {
+  color: #0f3d2e;
+  font-weight: 700;
+  border-bottom: 3px solid #fcf039;
+}
+
+.v3.about-page a.about-stat {
+  color: #fff;
+}
+
+.about-quote {
+  color: #0f3d2e;
+}
+
+.about-quote p {
+  font-weight: 800;
+  font-size: clamp(30px, 3.55vw, 49px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.about-swipe {
+  background-image: linear-gradient(transparent 62%, #fcf039 62%);
+}
+
+.about-quote cite {
+  display: block;
+  margin-top: 18px;
+  font-family: var(--font-plex), "IBM Plex Mono", ui-monospace, monospace;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: #0f3d2e;
+}
+
+.about-businesses,
+.about-career,
+.about-books-band {
+  background: #f2f1ec;
+}
+
+.about-businesses,
+.about-books-band {
+  border-top: 1px solid #d6d3c8;
+}
+
+.about-flagships {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.about-flagship {
+  display: flex;
+  flex-direction: column;
+  background: #faf9f5;
+  border: 1px solid #d6d3c8;
+  color: inherit;
+  min-width: 0;
+  transition: border-color 0.2s;
+}
+
+.about-flagship:hover,
+.about-flagship:focus-visible {
+  border-color: #0f3d2e;
+}
+
+.about-flagship-stage {
+  aspect-ratio: 1280 / 544;
+  overflow: hidden;
+  background: #eceae3;
+}
+
+.about-flagship-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.about-flagship-logo {
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+.about-flagship-logo img {
+  width: min(31%, 180px);
+  height: auto;
+  object-fit: contain;
+}
+
+.about-flagship-copy {
+  padding: 28px;
+}
+
+.about-flagship-copy h3 {
+  color: var(--ink);
+}
+
+.about-flagship-copy p {
+  margin-top: 12px;
+  color: var(--muted);
+  max-width: 57ch;
+}
+
+.about-exits,
+.about-speaking {
+  background: #0f3d2e;
+  color: #fff;
+}
+
+.about-exits h2,
+.about-speaking h2 {
+  color: #fff;
+}
+
+.about-band-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.about-band-head h2 {
+  margin-bottom: 0;
+}
+
+.v3.about-page a.about-btn,
+.v3.about-page a.about-btn:link,
+.v3.about-page a.about-btn:visited,
+.v3.about-page a.about-btn:active {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #FCF039;
+  color: #111613;
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  border-radius: 2px;
+  transition: background-color 0.18s;
+}
+
+.v3.about-page a.about-btn:focus-visible {
+  background-color: #FCF039;
+  color: #111613;
+  outline: 2px solid #111613;
+  outline-offset: 2px;
+}
+
+.v3.about-page a.about-btn-outline,
+.v3.about-page a.about-btn-outline:link,
+.v3.about-page a.about-btn-outline:visited,
+.v3.about-page a.about-btn-outline:active {
+  background-color: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+}
+
+.v3.about-page a.about-btn-outline:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v3.about-page a.about-btn:hover {
+    background-color: #fff;
+    color: #111613;
+    outline: 1px solid currentColor;
+  }
+
+  .v3.about-page a.about-btn-outline:hover {
+    background-color: #fff;
+    color: #111613;
+  }
+}
+
+.about-exit-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.about-exit {
+  border-top: 1px solid rgba(255, 255, 255, 0.31);
+  padding-top: 24px;
+  min-width: 0;
+}
+
+.about-exit img,
+.about-exit-initials {
+  width: 100%;
+  height: clamp(84px, 8vw, 112px);
+  object-fit: cover;
+  object-position: center top;
+}
+
+.about-exit-initials {
+  display: grid;
+  place-items: center;
+  background: #174e3c;
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.04em;
+}
+
+.about-exit h3 {
+  margin-top: 16px;
+  color: #fff;
+}
+
+.about-exit p {
+  margin-top: 8px;
+  color: #d7e3dd;
+}
+
+.about-exit-label {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--font-plex), "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: #fcf039;
+}
+
+.about-career-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.about-career-card {
+  background: #faf9f5;
+  border: 1px solid #d6d3c8;
+  padding: 28px;
+}
+
+.about-career-card h3 {
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.about-role {
+  padding: 16px 0;
+  border-top: 1px solid #d6d3c8;
+}
+
+.about-role b,
+.about-role span {
+  display: block;
+}
+
+.about-role b {
+  color: var(--ink);
+}
+
+.about-role span {
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.about-book-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.about-book {
+  background: #faf9f5;
+  border: 1px solid #d6d3c8;
+  min-width: 0;
+}
+
+.about-book-stage {
+  background: #e5e3d9;
+  padding: 36px;
+  display: grid;
+  place-items: center;
+}
+
+.about-book-stage img {
+  width: min(100%, 220px);
+  height: auto;
+  box-shadow: 0 18px 36px rgba(17, 22, 19, 0.18);
+}
+
+.about-book-copy {
+  padding: 24px 28px 28px;
+}
+
+.about-book-copy h3 {
+  color: var(--ink);
+}
+
+.about-book-copy p {
+  margin-top: 12px;
+  color: var(--muted);
+}
+
+.about-speaking-inner {
+  text-align: center;
+}
+
+.about-speaking-inner h2,
+.about-speaking-inner p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-speaking p {
+  margin: 0 auto;
+  max-width: 36em;
+  color: #e0e9e3;
+  font-size: clamp(17px, 1.45vw, 21px);
+}
+
+.about-speaking-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+@media (max-width: 1000px) {
+  .about-exit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-career-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-book {
+    display: grid;
+    grid-template-columns: minmax(140px, 34%) 1fr;
+    align-items: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .v3.about-page .wrap {
+    width: 89%;
+  }
+
+  .v3.about-page section.about-section {
+    padding: 46px 0;
+  }
+
+  .about-page h2 {
+    margin-bottom: 24px;
+    font-size: min(8.7vw, 34px);
+  }
+
+  .about-hero-grid,
+  .about-story-grid,
+  .about-flagships {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero-band h1 {
+    font-size: clamp(42px, 11vw, 64px);
+  }
+
+  .about-portrait {
+    width: min(100%, 410px);
+    margin: 0 auto;
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 16px;
+    margin-top: 32px;
+    padding-top: 24px;
+  }
+
+  .about-flagship-logo img {
+    width: 36%;
+  }
+
+  .about-book {
+    display: block;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-exit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-exit {
+    display: grid;
+    grid-template-columns: 28% 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .about-exit img,
+  .about-exit-initials {
+    height: 84px;
+  }
+
+  .about-exit h3 {
+    margin-top: 0;
+  }
+}

@@ -1,14 +1,12 @@
 /**
- * About — /about
- * Existing biography, career and current builds, in the v3 layout.
+ * About: /about
+ * Astra V3 Option B biography, businesses, exits, career, books and keynote CTA.
  */
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { personJsonLd } from "@/lib/metadata";
-import { ClosingCta } from "@/components/site/closing-cta";
 import { OUTPUT_PARADOX_PATH } from "@/lib/site";
-import "../v3-pass.css";
-import "../building/building.css";
+import "./about.css";
 
 export const metadata: Metadata = {
   title: "About",
@@ -26,165 +24,305 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="v3 p-person v3-pass v3-inner">
+    <div className="v3 about-page">
       <JsonLd data={personJsonLd()} />
-      <section className="band-cobalt">
-        <div className="wrap about-hero">
-          <div>
-            <h1>I am Nic&nbsp;Haralambous</h1>
-            <p className="lead">
-              I am a keynote speaker, entrepreneur, product builder, and best-selling author. I have been building businesses since I was 16. I have had 4 exits, and I have spent more than 20 years learning lessons through failure and success.
-            </p>
-            <p className="meta" style={{ marginTop: 18 }}>
-              {KEY_STATS.map((stat) => `${stat.value} ${stat.label}`).join(" · ")}
-            </p>
-          </div>
-          <img
-            src="/slides/Nic_Speaker_Photo.jpg"
-            alt="Nic Haralambous"
-            width={480}
-            height={640}
-            style={{ width: "min(100%, 320px)", height: "auto" }}
-          />
-        </div>
-      </section>
-      <section className="band-chalk">
+
+      <section className="about-section about-hero-band">
         <div className="wrap">
-          <div className="prose-col story">
-          <p>
-            I built my first website when I was 11 years old, my first business at 16, and a band that didn&apos;t go as far as I wanted.
-          </p>
-          <p>
-            My career has taken me from student journalism to mobile product management at Vodacom, to co-founding and selling Motribe to Mxit, launching a sock brand with R5,000 that grew into five retail stores, and eventually to keynote stages around the world, including SXSW, Standard Bank, Vodafone, Old Mutual, and Nedbank.
-          </p>
-          <p>
-            Through it all, I&apos;ve learned that above all else, culture creates change. My work today focuses on helping businesses build more curious, entrepreneurial cultures, whether through{" "}
-            <a className="link" href={OUTPUT_PARADOX_PATH}>
-              keynotes
-            </a>
-            , coaching, or building products.
-          </p>
-          <blockquote style={{ margin: "36px 0", paddingLeft: 18, borderLeft: "4px solid var(--blue)" }}>
-            <p style={{ fontFamily: "var(--font-inter), sans-serif", fontSize: 32, lineHeight: 1.15, color: "var(--text)" }}>
-              &ldquo;Plan in decades. Think in years. Work in months. Live in days.&rdquo;
-            </p>
-            <p className="meta">Nic Haralambous</p>
-          </blockquote>
+          <div className="about-hero-grid">
+            <div className="about-hero-copy">
+              <h1>
+                <span className="about-iam">I am</span>
+                Nic&nbsp;Haralambous
+              </h1>
+              <p className="about-lead">
+                I’m a keynote speaker, entrepreneur, product builder and best-selling author. I’ve
+                been building businesses since I was 16. In more than 20 years and four exits, I’ve
+                learnt as much from failure as from success.
+              </p>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="about-portrait"
+              src="/slides/Nic_Speaker_Photo.jpg"
+              alt="Nic Haralambous"
+              width={480}
+              height={500}
+            />
+          </div>
+          <div className="about-stats">
+            {KEY_STATS.map((stat) => (
+              <a className="about-stat" key={stat.href} href={stat.href}>
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </a>
+            ))}
           </div>
         </div>
       </section>
-      <section className="dark pd-person band-cobalt">
+
+      <section className="about-section about-story">
+        <div className="wrap about-story-grid">
+          <div className="about-story-copy">
+            <p>
+              I built my first website when I was 11 years old, my first business at 16, and a band
+              that didn’t go as far as I wanted.
+            </p>
+            <p>
+              My career has taken me from student journalism to mobile product management at
+              Vodafone, to co-founding and selling Motribe to Mxit, launching a sock brand with
+              R5,000 that grew into five retail stores, and eventually to keynote stages around the
+              world, including SXSW, Standard Bank, Vodafone, Old Mutual and Nedbank.
+            </p>
+            <p>
+              Through it all, I’ve learnt that above all else, culture creates change. My work today
+              focuses on helping businesses build more curious, entrepreneurial cultures, whether
+              through{" "}
+              <a className="about-keynotes" href={OUTPUT_PARADOX_PATH}>
+                keynotes
+              </a>
+              , coaching or building products.
+            </p>
+          </div>
+          <blockquote className="about-quote">
+            <p>
+              “Plan in decades.
+              <br />
+              Think in years.
+              <br />
+              Work in months.
+              <br />
+              <span className="about-swipe">Live in days.”</span>
+            </p>
+            <cite>Nic Haralambous</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section className="about-section about-businesses" id="businesses">
+        <div className="wrap">
+          <h2>What I&apos;m building now</h2>
+          <div className="about-flagships">
+            <a
+              className="about-flagship"
+              href="https://www.nobullship.co"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="about-flagship-stage">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/v3/building/nobullship.png" alt="No Bull Ship homepage" />
+              </div>
+              <div className="about-flagship-copy">
+                <h3>
+                  No Bull Ship <span aria-hidden="true">↗</span>
+                </h3>
+                <p>
+                  An 8-week build sprint for experienced professionals. We cut scope ruthlessly, get
+                  clear on what matters and ship something every week until your first real product
+                  is live.
+                </p>
+              </div>
+            </a>
+            <a
+              className="about-flagship"
+              href="https://thelekkernetwork.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="about-flagship-stage about-flagship-logo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/v3/building/tln-logo.png" alt="The Lekker Network" />
+              </div>
+              <div className="about-flagship-copy">
+                <h3>
+                  The Lekker Network <span aria-hidden="true">↗</span>
+                </h3>
+                <p>
+                  A private community where South African founders, operators and builders around the
+                  world meet, share advice and help each other grow their businesses.
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="about-section about-exits" id="exits">
+        <div className="wrap">
+          <div className="about-band-head">
+            <h2>Four Business Exits</h2>
+            <a className="about-btn" href="/building">
+              See all 20 projects <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div className="about-exit-grid">
+            {EXITS.map((exit) => (
+              <article className="about-exit" key={exit.name}>
+                {exit.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={exit.image} alt={exit.alt} />
+                ) : (
+                  <div className="about-exit-initials" aria-hidden="true">
+                    {exit.initials}
+                  </div>
+                )}
+                <div className="about-exit-copy">
+                  <h3>{exit.name}</h3>
+                  <p>{exit.meta}</p>
+                  <span className="about-exit-label">{exit.label}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="about-section about-career">
         <div className="wrap">
           <h2>Career</h2>
-          <div className="career" style={{ marginTop: 28 }}>
+          <div className="about-career-grid">
             {CAREER_PILLARS.map((pillar) => (
-              <article className="plain-card" key={pillar.title} style={{ background: "#12151c", borderColor: "#2e3442", color: "#edeef2" }}>
-                <h3 style={{ color: "#fff" }}>{pillar.title}</h3>
+              <article className="about-career-card" key={pillar.title}>
+                <h3>{pillar.title}</h3>
                 {pillar.items.map((item) => (
-                  <p key={`${item.company}-${item.role}`} style={{ color: "#c9cdd6" }}>
-                    <b style={{ color: "#fff" }}>{item.company}</b>
-                    {item.outcome ? ` · ${item.outcome}` : ""}
-                    <br />
-                    {item.role}
-                    {item.dates ? ` · ${item.dates}` : ""}
-                  </p>
+                  <div className="about-role" key={`${item.company}-${item.role}`}>
+                    <b>{item.company}</b>
+                    <span>{item.role}</span>
+                    {item.dates ? <span>{item.dates}</span> : null}
+                  </div>
                 ))}
               </article>
             ))}
           </div>
         </div>
       </section>
-      <section className="band-chalk about-building-teaser">
+
+      <section className="about-section about-books-band" id="books">
         <div className="wrap">
-          <div className="about-building-strip">
-            <div>
-              <h3>What I’m building</h3>
-              <p>Five live projects, four exits and everything I’ve put to rest along the way.</p>
-            </div>
-            <a className="building-btn" href="/building">
-              See all projects
+          <div className="about-band-head">
+            <h2>Books</h2>
+            <a className="about-btn" href="/books">
+              View all books <span aria-hidden="true">↗</span>
             </a>
           </div>
-        </div>
-      </section>
-      <section className="band-cobalt">
-        <div className="wrap">
-          <h2>Books</h2>
-          <div className="about-books">
-            {BOOK_COVER_IMAGES.map((book) => (
-              <img key={book.src} src={book.src} alt={book.alt} width={320} height={480} />
+          <div className="about-book-grid">
+            {BOOKS.map((book) => (
+              <article className="about-book" key={book.title}>
+                <div className="about-book-stage">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={book.src} alt={book.alt} width={320} height={480} />
+                </div>
+                <div className="about-book-copy">
+                  <h3>{book.title}</h3>
+                  <p>{book.copy}</p>
+                </div>
+              </article>
             ))}
           </div>
-          <p style={{ marginTop: 24 }}>
-            <a className="link" href="/books">
-              View all books
-            </a>
-          </p>
         </div>
       </section>
-      <ClosingCta
-        className="pd-person band-chalk"
-        heading="Want Nic at your next event?"
-        copy="Virtual keynotes for conferences, corporate events, team sessions, and webinars. 45 minutes, including Q&A."
-        primaryHref={OUTPUT_PARADOX_PATH}
-        primaryLabel="See the keynote"
-        secondaryHref="/contact?interest=keynote"
-        secondaryLabel="Book Nic"
-      />
+
+      <section className="about-section about-speaking" id="speaking">
+        <div className="wrap about-speaking-inner">
+          <h2>How to Future</h2>
+          <p>I deliver 45-minute virtual keynotes for global and remote teams.</p>
+          <div className="about-speaking-actions">
+            <a className="about-btn" href="/contact">
+              Enquire to book
+            </a>
+            <a className="about-btn about-btn-outline" href={OUTPUT_PARADOX_PATH}>
+              See the keynote
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
 
 const KEY_STATS = [
-  { value: "4", label: "Business Exits" },
-  { value: "3", label: "Books Published" },
-  { value: "20+", label: "Years Building" },
-  { value: "16+", label: "Years Speaking" },
+  { value: "04", label: "Business Exits", href: "#exits" },
+  { value: "03", label: "Books Published", href: "#books" },
+  { value: "20+", label: "Years Building", href: "#businesses" },
+  { value: "16+", label: "Years Speaking", href: "#speaking" },
 ];
 
-const BOOK_COVER_IMAGES = [
-  { src: "/slides/Do_Fail_Learn_repeate.jpg", alt: "Do. Fail. Learn. Repeat. book cover" },
-  { src: "/slides/How_to_start_a_side_Hustle.jpg", alt: "How to Start a Side Hustle book cover" },
-  { src: "/slides/Business_Builders_Toolkit.jpg", alt: "The Business Builder's Toolkit book cover" },
+const EXITS = [
+  {
+    name: "Nic Harry",
+    image: "/v3/building/nicharry.png",
+    alt: "Nic Harry",
+    meta: "2012-2018 · CEO & Founder",
+    label: "Sold",
+  },
+  {
+    name: "Resolve Mobile",
+    initials: "RM",
+    meta: "2013-2014 · Director & Co-Founder",
+    label: "Sold",
+  },
+  {
+    name: "Motribe",
+    initials: "M",
+    meta: "2010-2012 · CEO & Co-Founder",
+    label: "Sold to Mxit",
+  },
+  {
+    name: "Nudjit",
+    image: "/v3/building/nudjit.jpg",
+    alt: "Nudjit",
+    meta: "2008 · Founder",
+    label: "Sold to Avusa Holdings",
+  },
 ];
 
 const CAREER_PILLARS = [
   {
-    title: "The Entrepreneur",
-    items: [
-      { company: "Nic Harry", role: "CEO & Founder", dates: "Nov 2012 – Nov 2019", outcome: "Sold" },
-      { company: "Resolve Mobile", role: "Director & Co-Founder", dates: "2013 – 2014", outcome: "Sold" },
-      { company: "Motribe", role: "CEO & Co-Founder", dates: "Aug 2010 – Sep 2012", outcome: "Sold" },
-      { company: "The Slow Fund", role: "Founder", dates: "Jan 2021 – Dec 2022" },
-      { company: "Slow Hustle", role: "Founder", dates: "2020 – 2022" },
-      { company: "Coindirect", role: "COO", dates: "May 2018 – Apr 2020" },
-      { company: "Studentwire", role: "Founder", dates: "Aug 2005 – Jan 2008" },
-    ],
-  },
-  {
     title: "The Speaker & Coach",
     items: [
-      { company: "Professional Speaker", role: "Keynote Speaker", dates: "Jan 2010 – Present" },
-      { company: "Business Coach & Consultant", role: "Coach", dates: "Mar 2019 – Dec 2022" },
-      { company: "Story to Stage", role: "Speaker Coach", dates: "Nov 2020 – Dec 2022" },
+      { company: "Professional Speaker", role: "Keynote Speaker", dates: "Jan 2010 - Present" },
+      { company: "Business Coach & Consultant", role: "Coach", dates: "Mar 2019 - Present" },
+      { company: "Story to Stage", role: "Speaker Coach", dates: "Nov 2020 - Present" },
     ],
   },
   {
     title: "The Product Builder",
     items: [
-      { company: "Yoco", role: "Senior Product Manager", dates: "Jan 2023 – Present" },
-      { company: "Vodacom", role: "Product Manager: Social Networking", dates: "Jun 2009 – Jul 2010" },
+      { company: "Yoco", role: "Senior Product Manager" },
+      { company: "Vodafone", role: "Product Manager: Social Networking", dates: "Jun 2009 - Jul 2010" },
     ],
   },
   {
     title: "The Writer",
     items: [
-      { company: "Daily Maverick", role: "Columnist", dates: "Dec 2019 – Jan 2024" },
-      { company: "Courier", role: "Columnist", dates: "Jun 2021 – May 2023" },
-      { company: "Entrepreneur Magazine SA", role: "Columnist", dates: "2012 – 2015" },
-      { company: "Mail & Guardian Online", role: "Mobile Manager", dates: "Apr 2008 – Aug 2008" },
-      { company: "Financial Mail", role: "Campus Editor", dates: "Jun 2007 – May 2008" },
-      { company: "702 Talk Radio", role: "Junior Journalist/Intern", dates: "May 2003 – Jul 2003" },
+      { company: "Daily Maverick", role: "Columnist", dates: "Dec 2019 - Jan 2024" },
+      { company: "Courier", role: "Columnist", dates: "Jun 2021 - May 2023" },
+      { company: "Entrepreneur Magazine SA", role: "Columnist", dates: "2012 - 2015" },
+      { company: "Mail & Guardian Online", role: "Mobile Manager", dates: "Apr 2008 - Aug 2008" },
+      { company: "Financial Mail", role: "Campus Editor", dates: "Jun 2007 - May 2008" },
+      { company: "702 Talk Radio", role: "Junior Journalist/Intern", dates: "May 2003 - Jul 2003" },
     ],
+  },
+];
+
+const BOOKS = [
+  {
+    title: "Do. Fail. Learn. Repeat.",
+    src: "/slides/Do_Fail_Learn_repeate.jpg",
+    alt: "Do. Fail. Learn. Repeat. book cover",
+    copy: "A candid account of the mistakes I made building businesses and what they taught me.",
+  },
+  {
+    title: "How to Start a Side Hustle",
+    src: "/slides/How_to_start_a_side_Hustle.jpg",
+    alt: "How to Start a Side Hustle book cover",
+    copy: "Learn how to test an idea and find your first paying customers while keeping your day job.",
+  },
+  {
+    title: "The Business Builder’s Toolkit",
+    src: "/slides/Business_Builders_Toolkit.jpg",
+    alt: "The Business Builder’s Toolkit book cover",
+    copy: "Practical tools to help you turn an idea into a business and manage its growth.",
   },
 ];
