@@ -78,7 +78,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="legal">
-          <span>© 2026 Nic Haralambous</span>
+          <span>© {new Date().getFullYear()} Nic Haralambous</span>
           <nav aria-label="Legal">
             <a href="/privacy">Privacy policy</a>
             <CookieSettingsButton />
